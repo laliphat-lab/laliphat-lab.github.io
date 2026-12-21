@@ -17,7 +17,6 @@ SINGULAR = {'journal': ('Journal article', 'บทความวารสาร
 MAIL = 'mailto:' + SITE['email']
 LEGACY_RESEARCH = 'https://sites.google.com/view/laliphatlab/upcoming-and-past-research'
 CC = 'https://creativecommons.org/licenses/by/4.0/'
-MARK = '<span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>'
 def e(value):
     return escape(str(value), quote=True)
 def arrow(direction='right'):
@@ -53,7 +52,7 @@ class Page:
         return f'<img class="{e(cls)}" src="{e(self.asset(name))}" alt="{e(alt)}" {dims} {loading} decoding="async">'
 
     def brand(self):
-        return f'<a class="brand" href="{self.url("index.html")}" aria-label="{e(SITE["name"])}">{MARK}<span class="brand-words"><b>Multiscale Robotics</b><small>Applied Edge AI Lab</small></span></a>'
+        return f'<a class="brand" href="{self.url("index.html")}" aria-label="{e(SITE["name"])}">{self.img("MRL.png", cls="brand-logo", lazy=False, dims='width="890" height="831"')}<span class="brand-words"><b>Multiscale Robotics</b><small>Applied Edge AI Lab</small></span></a>'
 
     def header(self):
         t = self.t
@@ -170,7 +169,7 @@ class Page:
     def people(self):
         t=self.t
         photo=self.img('laliphat.webp',t('Portrait of Laliphat Manamanchaiyaporn','ภาพ รศ. ดร. ลลิต์ภัทร มานะมั่นชัยพร'),'portrait',False,dims='width="570" height="619"')
-        return f'''<div class="wrap inner-page"><div class="page-intro"><p class="eyebrow location"><span class="blue-rule"></span>{t('Thammasat University','มหาวิทยาลัยธรรมศาสตร์')}</p><h1>{t('People','ทีมวิจัย')}</h1></div>
+        return f'''<div class="wrap inner-page"><div class="page-intro identity-intro"><div><p class="eyebrow location"><span class="blue-rule"></span>{t('Thammasat University','มหาวิทยาลัยธรรมศาสตร์')}</p><h1>{t('People','ทีมวิจัย')}</h1></div><a class="identity-logo" href="{self.asset('MRL.png')}" aria-label="{t('View the official lab logo','ดูโลโก้ทางการของแล็บ')}">{self.img("MRL.png", t("Official logo of the Multiscale Robotics & Applied Edge AI Lab","โลโก้ทางการของแล็บ Multiscale Robotics & Applied Edge AI"), lazy=False,dims='width="890" height="831"')}</a></div>
         <section class="person-feature">{photo}<div><p class="eyebrow">{t('Lab lead','หัวหน้าหน่วยวิจัย')}</p><h2>{t('Laliphat Manamanchaiyaporn','ลลิต์ภัทร มานะมั่นชัยพร')}</h2><p class="role">{t('Associate Professor of Mechanical Engineering','รองศาสตราจารย์ ภาควิชาวิศวกรรมเครื่องกล')}</p>
         <p>{t('Laliphat leads the Research Unit in Multiscale Robotics at Thammasat University. His work brings together electromagnetic actuation, robot control and applied AI. He earned his PhD in Robotics Engineering at the Shenzhen Institutes of Advanced Technology.','รศ. ดร. ลลิต์ภัทร เป็นหัวหน้าหน่วยวิจัยหุ่นยนต์หลากสเกล มหาวิทยาลัยธรรมศาสตร์ งานวิจัยเชื่อมโยงการขับเคลื่อนด้วยแม่เหล็กไฟฟ้า การควบคุมหุ่นยนต์ และ AI ประยุกต์ สำเร็จปริญญาเอกด้านวิศวกรรมหุ่นยนต์จาก Shenzhen Institutes of Advanced Technology')}</p>
         <div class="person-links">{link(SITE['faculty'],t('Faculty profile','ประวัติอาจารย์'),'text-link','out')}{link(MAIL,SITE['email'],'text-link','out')}</div></div></section>
@@ -194,7 +193,7 @@ class Page:
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="{theme_color}">{alt_links}
-<link rel="icon" href="{self.asset('mark.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')}"><script src="{self.asset('site.js')}" defer></script></head>
+<link rel="icon" href="{self.asset('MRL.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')}"><script src="{self.asset('site.js')}" defer></script></head>
 <body class="{body_class}">{self.header()}<main id="main" tabindex="-1">{content}</main>{self.footer()}</body></html>'''
 
 def build():
