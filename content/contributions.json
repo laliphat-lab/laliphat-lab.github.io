@@ -1,0 +1,288 @@
+[
+  {
+    "id": "risk-perception",
+    "type": "journal",
+    "year": 2026,
+    "title": "Risk-Assessment and Visual Perception of Autonomous Microrobots Using Model-Free Reinforcement Learning to Cope With Multi-Challenging Environments",
+    "authors": "T. Radomngam, X. Tang, L. Manamanchaiyaporn",
+    "venue": "IEEE Access",
+    "doi": "10.1109/ACCESS.2026.3686841",
+    "link": "https://doi.org/10.1109/ACCESS.2026.3686841",
+    "source": "publisher"
+  },
+  {
+    "id": "soft-film",
+    "type": "journal",
+    "year": 2024,
+    "title": "Investigation into Effect of Magnetic Moments to Swimming Behavior and Performance of the Soft Milli-Film Robots",
+    "authors": "X. Tang, L. Manamanchaiyaporn",
+    "venue": "Engineered Science",
+    "doi": "10.30919/es1135",
+    "link": "https://doi.org/10.30919/es1135",
+    "source": "publisher"
+  },
+  {
+    "id": "tiny-machines",
+    "type": "journal",
+    "year": 2024,
+    "title": "Electromechanical Energy-Based 3D-Controllable Motion of Small Matter toward Tiny Machines",
+    "authors": "L. Manamanchaiyaporn, X. Tang",
+    "venue": "Energies",
+    "doi": "10.3390/en17051155",
+    "link": "https://doi.org/10.3390/en17051155",
+    "source": "publisher"
+  },
+  {
+    "id": "soft-milli",
+    "type": "journal",
+    "year": 2023,
+    "title": "Magnetic-Powered Soft Swimming Milli-Robot",
+    "authors": "X. Tang, L. Manamanchaiyaporn",
+    "venue": "Mechatronic Systems and Control",
+    "doi": "10.2316/J.2023.201-0306",
+    "link": "https://doi.org/10.2316/J.2023.201-0306",
+    "source": "publisher"
+  },
+  {
+    "id": "enzyme-swarms",
+    "type": "journal",
+    "year": 2022,
+    "title": "Synergistic Integration and Pharmacomechanical Function of Enzyme‐Magnetite Nanoparticle Swarms for Low‐Dose Fast Thrombolysis",
+    "authors": "X. Tang, L. Manamanchaiyaporn, Q. Zhou, C. Huang, L. Li, Z. Li, L. Wang, J. Wang, L. Ren, T. Xu, X. Yan, Y. Zheng",
+    "venue": "Small",
+    "doi": "10.1002/smll.202202848",
+    "link": "https://doi.org/10.1002/smll.202202848",
+    "source": "publisher"
+  },
+  {
+    "id": "swarm-transport",
+    "type": "journal",
+    "year": 2021,
+    "title": "Molecular Transport of a Magnetic Nanoparticle Swarm Towards Thrombolytic Therapy",
+    "authors": "L. Manamanchaiyaporn, X. Tang, Y. Zheng, X. Yan",
+    "venue": "IEEE Robotics and Automation Letters",
+    "doi": "10.1109/LRA.2021.3068978",
+    "link": "https://doi.org/10.1109/LRA.2021.3068978",
+    "source": "publisher"
+  },
+  {
+    "id": "helical-control",
+    "type": "journal",
+    "year": 2021,
+    "title": "3-D Autonomous Manipulation System of Helical Microswimmers With Online Compensation Update",
+    "authors": "J. Liu, X. Wu, C. Huang, L. Manamanchaiyaporn, W. Shang, X. Yan, T. Xu",
+    "venue": "IEEE Transactions on Automation Science and Engineering",
+    "doi": "10.1109/TASE.2020.3006131",
+    "link": "https://doi.org/10.1109/TASE.2020.3006131",
+    "source": "publisher"
+  },
+  {
+    "id": "soft-tail",
+    "type": "journal",
+    "year": 2020,
+    "title": "Magnetic Soft Robot With the Triangular Head–Tail Morphology Inspired By Lateral Undulation",
+    "authors": "L. Manamanchaiyaporn, T. Xu, X. Wu",
+    "venue": "IEEE/ASME Transactions on Mechatronics",
+    "doi": "10.1109/TMECH.2020.2988718",
+    "link": "https://doi.org/10.1109/TMECH.2020.2988718",
+    "source": "publisher"
+  },
+  {
+    "id": "hybrid-coils",
+    "type": "journal",
+    "year": 2020,
+    "title": "An Optimal Design of an Electromagnetic Actuation System towards a Large Homogeneous Magnetic Field and Accessible Workspace for Magnetic Manipulation",
+    "authors": "L. Manamanchaiyaporn, T. Xu, X. Wu",
+    "venue": "Energies",
+    "doi": "10.3390/en13040911",
+    "link": "https://doi.org/10.3390/en13040911",
+    "source": "publisher"
+  },
+  {
+    "id": "magnetic-strength",
+    "type": "journal",
+    "year": 2020,
+    "title": "Roles of Magnetic Strength in Magneto-Elastomer Towards Swimming Mechanism and Performance of Miniature Robots",
+    "authors": "L. Manamanchaiyaporn, T. Xu, X. Wu, H. Qian",
+    "venue": "International Journal of Robotics and Automation",
+    "doi": "10.2316/J.2020.206-0300",
+    "link": "https://doi.org/10.2316/J.2020.206-0300",
+    "source": "publisher"
+  },
+  {
+    "id": "film-servo",
+    "type": "journal",
+    "year": 2019,
+    "title": "Visual Servoing of Miniature Magnetic Film Swimming Robots for 3-D Arbitrary Path Following",
+    "authors": "C. Huang, T. Xu, J. Liu, L. Manamanchaiyaporn, X. Wu",
+    "venue": "IEEE Robotics and Automation Letters",
+    "doi": "10.1109/LRA.2019.2931234",
+    "link": "https://doi.org/10.1109/LRA.2019.2931234",
+    "source": "publisher"
+  },
+  {
+    "id": "sign-ai",
+    "type": "journal",
+    "year": 2007,
+    "title": "Artificial Intelligence for Thai Sign Language",
+    "authors": "Laliphat M., Supattra P., Kitti W., Pramin A.",
+    "venue": "KKU Research Journal",
+    "link": "https://sites.google.com/view/laliphatlab/contributions",
+    "source": "archive"
+  },
+  {
+    "id": "squeezing-soft-robot",
+    "type": "conference",
+    "year": 2026,
+    "title": "Magnetically Actuated Sub-Millimeter Squeezing Soft Robot Toward Targeted Therapy",
+    "authors": "X. Tang, T. Radomngam, I. Thaneeyatrerawong, L. Manamanchaiyaporn",
+    "venue": "CoDIT · International Conference on Control, Decision and Information Technologies",
+    "doi": "10.1109/CoDIT70676.2026.11630834",
+    "link": "https://doi.org/10.1109/CoDIT70676.2026.11630834",
+    "source": "publisher"
+  },
+  {
+    "id": "swimming-moments",
+    "type": "conference",
+    "year": 2023,
+    "title": "Effect of Magnetic Moments Towards Swimming Behavior and Performance of the Soft Milli-Robots",
+    "authors": "X. Tang, L. Manamanchaiyaporn",
+    "venue": "CoDIT · International Conference on Control, Decision and Information Technologies",
+    "doi": "10.1109/CoDIT58514.2023.10284243",
+    "link": "https://doi.org/10.1109/CoDIT58514.2023.10284243",
+    "source": "publisher"
+  },
+  {
+    "id": "soft-noninvasive",
+    "type": "conference",
+    "year": 2022,
+    "title": "Magnetic-Powered Swimming Soft-Milli Robot Towards Non-Invasive Applications",
+    "authors": "X. Tang, L. Manamanchaiyaporn",
+    "venue": "CoDIT · International Conference on Control, Decision and Information Technologies",
+    "doi": "10.1109/CoDIT55151.2022.9804108",
+    "link": "https://doi.org/10.1109/CoDIT55151.2022.9804108",
+    "source": "publisher"
+  },
+  {
+    "id": "swarm-icra",
+    "type": "conference",
+    "year": 2021,
+    "title": "Molecular Transport of a Magnetic Nanoparticle Swarm Towards Thrombolytic Therapy",
+    "authors": "L. Manamanchaiyaporn, X. Tang, Y. Zheng, X. Yan",
+    "venue": "ICRA · IEEE International Conference on Robotics and Automation",
+    "link": "https://sites.google.com/view/laliphatlab/contributions",
+    "source": "archive"
+  },
+  {
+    "id": "film-iros",
+    "type": "conference",
+    "year": 2019,
+    "title": "Visual Servoing of Miniature Magnetic Film Swimming Robots for 3-D Arbitrary Path Following",
+    "authors": "C. Huang, T. Xu, J. Liu, L. Manamanchaiyaporn, X. Wu",
+    "venue": "IROS · IEEE/RSJ International Conference on Intelligent Robots and Systems",
+    "link": "https://sites.google.com/view/laliphatlab/contributions",
+    "source": "archive"
+  },
+  {
+    "id": "lotus-fiber",
+    "type": "conference",
+    "year": 2018,
+    "title": "Manipulation of Lotus-root Fiber Based Soft Helical Microswimmers Using Rotating Gradient Field",
+    "authors": "M. Su, T. Xu, J. Liu, L. Manamanchaiyaporn, Y. Guan, Z. Hao, X. Wu",
+    "venue": "ICARCV · International Conference on Control, Automation, Robotics and Vision",
+    "doi": "10.1109/ICARCV.2018.8581209",
+    "link": "https://doi.org/10.1109/ICARCV.2018.8581209",
+    "source": "publisher"
+  },
+  {
+    "id": "hybrid-iros",
+    "type": "conference",
+    "year": 2017,
+    "title": "The HyBrid system with a large workspace towards magnetic micromanipulation within the human head",
+    "authors": "L. Manamanchaiyaporn, T. Xu, X. Wu",
+    "venue": "IROS · IEEE/RSJ International Conference on Intelligent Robots and Systems",
+    "doi": "10.1109/IROS.2017.8202186",
+    "link": "https://doi.org/10.1109/IROS.2017.8202186",
+    "source": "publisher"
+  },
+  {
+    "id": "sign-hand-2006",
+    "type": "conference",
+    "year": 2006,
+    "title": "Thai Sign Language Robot Hand",
+    "authors": "Laliphat M., Supattra P., Kitti W., Pramin A.",
+    "venue": "20th National Mechanical Engineering Conference, Thailand",
+    "link": "https://sites.google.com/view/laliphatlab/contributions",
+    "source": "archive"
+  },
+  {
+    "id": "magnetic-force",
+    "type": "prototype",
+    "year": 2020,
+    "title": "Magnetic force for micro/nanomanipulation",
+    "authors": "",
+    "venue": "",
+    "link": "https://sites.google.com/view/laliphatlab/contributions",
+    "source": "archive"
+  },
+  {
+    "id": "anisotropic-film",
+    "type": "prototype",
+    "year": 2019,
+    "title": "Soft robotic film with anisotropic magnetic properties",
+    "authors": "",
+    "venue": "",
+    "link": "https://sites.google.com/view/laliphatlab/contributions",
+    "source": "archive"
+  },
+  {
+    "id": "hybrid-prototype",
+    "type": "prototype",
+    "year": 2019,
+    "title": "The HyBrid large-bore electromagnetic coil system",
+    "authors": "",
+    "venue": "",
+    "link": "https://sites.google.com/view/laliphatlab/contributions",
+    "source": "archive"
+  },
+  {
+    "id": "octa-coils",
+    "type": "prototype",
+    "year": 2019,
+    "title": "Octa double-loop solenoids for magnetic micro/nanomanipulation",
+    "authors": "",
+    "venue": "",
+    "link": "https://sites.google.com/view/laliphatlab/contributions",
+    "source": "archive"
+  },
+  {
+    "id": "sign-education",
+    "type": "prototype",
+    "year": null,
+    "title": "Multimedia software for teaching and learning Thai Sign Language",
+    "authors": "",
+    "venue": "The 9th Bureau of Special Education, Khon Kaen, Thailand",
+    "link": "https://sites.google.com/view/laliphatlab/contributions",
+    "source": "archive"
+  },
+  {
+    "id": "sign-hand-prototype",
+    "type": "prototype",
+    "year": null,
+    "title": "Thai Sign Language Robot Hand",
+    "authors": "",
+    "venue": "Khon Kaen University, Thailand",
+    "link": "https://sites.google.com/view/laliphatlab/contributions",
+    "source": "archive"
+  },
+  {
+    "id": "pilot-transport",
+    "type": "prototype",
+    "year": null,
+    "title": "Pilot transportation vehicle",
+    "authors": "",
+    "venue": "Nakhon Ratchasima, Thailand",
+    "link": "https://sites.google.com/view/laliphatlab/contributions",
+    "source": "archive"
+  }
+]

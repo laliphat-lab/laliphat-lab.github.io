@@ -1,0 +1,77 @@
+[
+  {
+    "id": "micro-nanorobotics",
+    "title": ["Micro/nanorobotics", "หุ่นยนต์ไมโครและนาโน"],
+    "short": ["Steering microswimmers and particle swarms with magnetic fields.", "ใช้สนามแม่เหล็กนำทางหุ่นยนต์ว่ายน้ำขนาดจิ๋วและควบคุมการเคลื่อนที่ของฝูงอนุภาค"],
+    "question": ["How can we guide a swimmer through fluid when its body is too small to carry a motor?", "เราจะนำทางหุ่นยนต์ในของไหลได้อย่างไร เมื่อตัวหุ่นยนต์เล็กเกินกว่าจะติดตั้งมอเตอร์ได้?"],
+    "body": ["We build coil systems that let us change a magnetic field around a robot. Cameras track the robot as it moves. Together, the field and the images let us steer helical swimmers and study how groups of magnetic particles move as a swarm.", "เราสร้างชุดขดลวดเพื่อปรับสนามแม่เหล็กรอบหุ่นยนต์ และใช้กล้องติดตามตำแหน่งระหว่างการเคลื่อนที่ เมื่อทราบว่าหุ่นยนต์อยู่ที่ไหน เราจึงปรับสนามเพื่อนำทางหุ่นยนต์ว่ายน้ำทรงเกลียว และศึกษาว่าอนุภาคแม่เหล็กเคลื่อนที่รวมกันเป็นฝูงอย่างไร"],
+    "methods": [
+      ["Field generation", "การสร้างสนามแม่เหล็ก", "We vary coil geometry and current, then map the usable workspace and the uniformity of the field.", "เราเปลี่ยนรูปทรงขดลวดและกระแสที่จ่าย แล้ววัดขอบเขตพื้นที่ใช้งานและความสม่ำเสมอของสนาม"],
+      ["Closed-loop navigation", "การนำทางแบบป้อนกลับ", "We track swimmers along prescribed paths and use the difference between measured and target positions to update the command.", "เรากำหนดเส้นทาง วัดตำแหน่งจริงของหุ่นยนต์ แล้วนำความคลาดเคลื่อนจากตำแหน่งเป้าหมายมาปรับคำสั่งสนามแม่เหล็ก"]
+    ],
+    "records": ["hybrid-coils", "helical-control", "risk-perception", "swarm-transport"],
+    "link": ["Microswimmer experiments", "วิดีโอการทดลองหุ่นยนต์ว่ายน้ำ", "https://sites.google.com/view/laliphatlab/upcoming-and-past-research"]
+  },
+  {
+    "id": "humanoid-robots",
+    "title": ["Humanoid robots", "หุ่นยนต์ฮิวแมนนอยด์"],
+    "short": ["Coordinating vision, hands and arms for object handling.", "ประสานการมองเห็นกับการเคลื่อนไหวของแขนและนิ้วมือเพื่อหยิบจับสิ่งของ"],
+    "question": ["What does a humanoid need to see and do to sort objects at a workstation?", "หุ่นยนต์ฮิวแมนนอยด์ต้องรับรู้อะไรบ้าง จึงจะหยิบและคัดแยกของที่วางอยู่ตรงหน้าได้?"],
+    "body": ["Our humanoid research focuses on high-level tasks with the Unitree G1 EDU. A sorting task gives us a concrete way to study the sequence from recognizing an object to reaching for it, closing the fingers and releasing it in the right bin.", "เราใช้ Unitree G1 EDU ศึกษาการควบคุมระดับภารกิจ งานคัดแยกวัตถุช่วยให้ศึกษาแต่ละขั้นตอนได้ชัด ตั้งแต่การระบุชนิดและตำแหน่งวัตถุ การเอื้อมมือและใช้นิ้วจับ ไปจนถึงการปล่อยวัตถุลงกล่องที่กำหนด"],
+    "methods": [
+      ["Teleoperation", "การสั่งงานจากระยะไกล", "An operator can demonstrate a reach or grasp. We use these demonstrations to examine hand posture and the order of actions.", "ผู้ควบคุมสาธิตการเอื้อมและจับวัตถุ เพื่อให้เราศึกษาท่ามือและลำดับการเคลื่อนไหวของหุ่นยนต์"],
+      ["Manipulation tasks", "งานหยิบจับ", "Bin picking and stacking let us assess grasp success, placement accuracy and the time needed to complete a task.", "การหยิบวัตถุจากกล่องและการวางซ้อนใช้ประเมินอัตราการจับสำเร็จ ความแม่นยำในการวาง และเวลาที่ใช้ต่อภารกิจ"]
+    ],
+    "records": [],
+    "link": ["Watch the lab’s G1 demonstration", "ชมวิดีโอ G1 ของแล็บ", "https://drive.google.com/file/d/1Vwy5vPSJKl48enTzxOZmsC3xQ9yoVeR9/view"]
+  },
+  {
+    "id": "quadruped-robots",
+    "title": ["Quadruped robots", "หุ่นยนต์สี่ขา"],
+    "short": ["Using onboard sensing to navigate corridors and return to a starting point.", "ใช้เซนเซอร์บนตัวหุ่นยนต์เพื่อนำทางในอาคารและพากลับมายังจุดเริ่มต้น"],
+    "question": ["How can a legged robot find its way back through a corridor?", "หุ่นยนต์สี่ขาจะเดินสำรวจทางเดินและกลับมายังจุดเริ่มต้นได้อย่างไร?"],
+    "body": ["We study indoor navigation on the Unitree Go2 EDU. A corridor offers a repeatable setting for studying localization, wall following and return-to-start behavior using the robot’s onboard LiDAR.", "เราใช้ Unitree Go2 EDU ศึกษาการนำทางภายในอาคาร ทางเดินที่มีผนังสองด้านช่วยให้ทดลองซ้ำได้ ทั้งการระบุตำแหน่ง การเดินตามแนวทางเดิน และการกลับจุดเริ่มต้นโดยอาศัยข้อมูล LiDAR บนตัวหุ่นยนต์"],
+    "methods": [
+      ["Mapping and localization", "การทำแผนที่และระบุตำแหน่ง", "LiDAR observations relate the robot’s current pose to surrounding walls and the path already travelled.", "หุ่นยนต์ใช้ข้อมูลระยะจาก LiDAR เชื่อมโยงตำแหน่งและทิศทางของตนกับแนวผนังและเส้นทางที่ผ่านมา"],
+      ["Repeatable missions", "การทดสอบภารกิจซ้ำ", "A distance-and-return task lets us measure lateral drift, distance travelled and the final error at the starting point.", "ภารกิจเดินไปตามระยะที่กำหนดแล้วเดินกลับ ใช้วัดการเบี่ยงออกด้านข้าง ระยะทางที่เดินจริง และความคลาดเคลื่อนเมื่อกลับถึงจุดเริ่มต้น"]
+    ],
+    "records": []
+  },
+  {
+    "id": "robot-manipulators",
+    "title": ["Robot manipulators", "แขนกลหุ่นยนต์"],
+    "short": ["Turning camera coordinates into precise pick-and-place motion.", "แปลงพิกัดจากภาพเป็นการเคลื่อนที่ของแขนกล เพื่อหยิบและวางให้ตรงตำแหน่ง"],
+    "question": ["How does a point in a camera image become a reliable grasp?", "เราจะแปลงจุดหนึ่งในภาพให้กลายเป็นตำแหน่งที่แขนกลหยิบวัตถุได้จริงอย่างไร?"],
+    "body": ["A board and a set of Thai draughts pieces give us a compact testbed for a SCARA robot. Moving a piece from one square to another connects board localization, move selection, inverse kinematics and physical grasping.", "เราใช้กระดานหมากฮอสไทยเป็นสนามทดลองสำหรับแขนกล SCARA การย้ายหมากหนึ่งตัวเชื่อมโยงการหาตำแหน่งกระดาน การเลือกตาเดิน การคำนวณจลนศาสตร์ผกผัน และการควบคุมกริปเปอร์เข้าด้วยกัน"],
+    "methods": [
+      ["Vision-to-robot calibration", "การสอบเทียบพิกัดกล้องกับแขนกล", "Known board points provide a reference for converting a piece location in the image to a target in the robot’s workspace.", "เราใช้จุดอ้างอิงบนกระดานแปลงตำแหน่งตัวหมากในภาพเป็นพิกัดเป้าหมายในพื้นที่ทำงานของแขนกล"],
+      ["Grasp verification", "การตรวจผลหลังหยิบวาง", "Observing the board after a move lets us check which square is occupied and distinguish a missed grasp from a placement error.", "ภาพหลังเดินหมากช่วยตรวจว่าหมากอยู่ช่องใด และแยกกรณีที่หยิบไม่ติดออกจากกรณีที่วางคลาดตำแหน่ง"]
+    ],
+    "records": []
+  },
+  {
+    "id": "soft-robotics",
+    "title": ["Soft robotics", "หุ่นยนต์อ่อนนุ่ม"],
+    "short": ["Designing compliant bodies that bend, swim and release a liquid payload.", "ออกแบบโครงสร้างยืดหยุ่นที่ดัดตัว ว่ายน้ำ และบีบปล่อยของเหลวได้"],
+    "question": ["Can the deformation of a soft body do the work of a mechanism?", "เราจะใช้การเสียรูปของวัสดุอ่อนนุ่มให้ทำหน้าที่เป็นกลไกของหุ่นยนต์ได้อย่างไร?"],
+    "body": ["We study how the shape and magnetization of an elastomer determine its motion in a fluid. A thin film can undulate to swim. A soft body with an internal reservoir can bend under a magnetic field and squeeze out its liquid cargo.", "เราศึกษาว่ารูปร่างและการวางแนวแม่เหล็กในอีลาสโตเมอร์กำหนดการเคลื่อนที่ในของไหลอย่างไร แผ่นฟิล์มบางดัดตัวเป็นคลื่นเพื่อว่ายน้ำได้ ส่วนโครงสร้างที่มีโพรงเก็บของเหลวสามารถพับงอตามสนามแม่เหล็กเพื่อบีบของเหลวออกมา"],
+    "methods": [
+      ["Magnetic soft swimmers", "หุ่นยนต์ว่ายน้ำแม่เหล็กแบบอ่อนนุ่ม", "We compare the motion of soft films with different distributions of magnetic moments under the same field conditions.", "เราเปรียบเทียบการเคลื่อนที่ของแผ่นฟิล์มที่มีการกระจายโมเมนต์แม่เหล็กต่างกัน ภายใต้เงื่อนไขสนามเดียวกัน"],
+      ["Squeeze-to-release", "การบีบเพื่อปล่อยของเหลว", "The reservoir design lets us study how to position a small robot and trigger release at a chosen location in a test fluid.", "โพรงกักเก็บของเหลวทำให้เราศึกษาทั้งการนำหุ่นยนต์ไปยังเป้าหมายและการสั่งปล่อยของเหลว ณ ตำแหน่งที่เลือกในตัวกลางทดลอง"]
+    ],
+    "records": ["squeezing-soft-robot", "soft-film", "soft-tail"]
+  },
+  {
+    "id": "edge-ai-devices",
+    "title": ["Edge AI devices", "อุปกรณ์ Edge AI"],
+    "short": ["Running vision on wearable devices for timely audio and haptic cues.", "ประมวลผลภาพบนอุปกรณ์สวมใส่ แล้วส่งข้อมูลให้ผู้ใช้ผ่านเสียงและแรงสั่น"],
+    "question": ["Which visual cues can a wearable device communicate in time to be useful?", "อุปกรณ์สวมใส่ควรเลือกข้อมูลใดจากภาพ แล้วแจ้งผู้ใช้เมื่อไรจึงจะมีประโยชน์?"],
+    "body": ["Our assistive-vision work explores how a small camera and an onboard computer can identify objects or obstacles and communicate their presence through sound or vibration. The Eye for Blinds project connects machine vision with the design of a wearable interface.", "เราศึกษาการใช้กล้องขนาดเล็กและคอมพิวเตอร์บนตัวอุปกรณ์เพื่อตรวจจับวัตถุหรือสิ่งกีดขวาง แล้วแจ้งผู้ใช้ด้วยเสียงหรือแรงสั่น โครงการ Eye for Blinds เชื่อมงานด้านการมองเห็นของเครื่องเข้ากับการออกแบบอุปกรณ์สวมใส่สำหรับผู้พิการทางสายตา"],
+    "methods": [
+      ["On-device inference", "การประมวลผลบนอุปกรณ์", "We consider detection accuracy alongside the delay from image capture to the cue delivered to the user.", "เราพิจารณาทั้งความแม่นยำในการตรวจจับและเวลาตั้งแต่กล้องรับภาพจนผู้ใช้ได้รับสัญญาณ"],
+      ["Assistive feedback", "การสื่อสารกับผู้ใช้", "Indoor obstacle scenarios help us examine missed objects, false alerts and how easily a user can interpret each cue.", "สถานการณ์ที่มีสิ่งกีดขวางภายในอาคารช่วยให้เราตรวจสอบทั้งการพลาดวัตถุ การเตือนผิด และความเข้าใจของผู้ใช้ต่อสัญญาณแต่ละแบบ"]
+    ],
+    "records": [],
+    "link": ["Eye for Blinds in the lab archive", "โครงการ Eye for Blinds บนเว็บแล็บเดิม", "https://sites.google.com/view/laliphatlab/upcoming-and-past-research"]
+  }
+]
