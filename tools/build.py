@@ -52,7 +52,7 @@ class Page:
         return f'<img class="{e(cls)}" src="{e(self.asset(name))}" alt="{e(alt)}" {dims} {loading} decoding="async">'
 
     def brand(self):
-        return f'<a class="brand" href="{self.url("index.html")}" aria-label="{e(SITE["name"])}">{self.img("mrl-display.webp", cls="brand-logo", lazy=False, dims='width="62" height="58" style="max-width:62px;max-height:58px;object-fit:contain"')}<span class="brand-words"><b>Multiscale Robotics</b><small>Applied Edge AI Lab</small></span></a>'
+        return f'<a class="brand" href="{self.url("index.html")}" aria-label="Multiscale Robotics Lab">{self.img("mrl-display.webp", cls="brand-logo", lazy=False, dims='width="62" height="58" style="max-width:62px;max-height:58px;object-fit:contain"')}<span class="brand-words"><b>Multiscale<br>Robotics Lab</b></span></a>'
 
     def header(self):
         t = self.t
@@ -193,7 +193,7 @@ class Page:
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="{theme_color}">{alt_links}
-<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+'?v=20261222-color'}"><script src="{self.asset('site.js')}" defer></script></head>
+<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+'?v=20261222-wordmark'}"><script src="{self.asset('site.js')}" defer></script></head>
 <body class="{body_class}">{self.header()}<main id="main" tabindex="-1">{content}</main>{self.footer()}</body></html>'''
 
 def build():
