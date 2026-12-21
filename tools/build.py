@@ -20,7 +20,7 @@ CC = 'https://creativecommons.org/licenses/by/4.0/'
 def e(value):
     return escape(str(value), quote=True)
 def research_image(area_id):
-    return 'micro-nanorobotics-swarm.webp' if area_id == 'micro-nanorobotics' else area_id + '-color.webp'
+    return 'micro-nanorobotics-swarm-3d.webp' if area_id == 'micro-nanorobotics' else area_id + '-color.webp'
 def arrow(direction='right'):
     return '<span aria-hidden="true" class="arrow">' + {'right':'→','down':'↓','out':'↗','left':'←'}[direction] + '</span>'
 def link(url,label,cls='',direction=None):
