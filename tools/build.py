@@ -63,7 +63,7 @@ class Page:
             target = self.url(self.route, code)
             current = ' aria-current="true"' if code == self.lang else ''
             langs.append(f'<a class="lang-link" data-lang-link href="{target}" lang="{code}" hreflang="{code}"{current}>{label}</a>')
-        navs = [('index.html#research',t('Research','งานวิจัย')),('contributions.html',t('Contributions','ผลงาน')),('people.html',t('People','ทีมวิจัย')),('index.html#contact',t('Contact','ติดต่อ'))]
+        navs = [('index.html#research',t('Research','งานวิจัย')),('contributions.html',t('Contributions','ผลงาน')),('people.html',t('People','ทีมวิจัย')),('internal.html','Lab Internal'),('index.html#contact',t('Contact','ติดต่อ'))]
         items = []
         for path,label in navs:
             active = (self.route == path or (path.endswith('#research') and self.route.startswith('research/')))
@@ -186,21 +186,42 @@ class Page:
         <li>{t('Solenoid close-up cropped from Fig. 4, Energies (2024), L. Manamanchaiyaporn and X. Tang.','ภาพระยะใกล้ของโซลินอยด์ครอบตัดจากรูปที่ 4 วารสาร Energies (2024) โดย L. Manamanchaiyaporn และ X. Tang')} {link(SITE['gallery'][1]['link'],t('Article','บทความ'))} · {link(CC,'CC BY 4.0')}</li>
         <li>{t('The six research illustrations were created with AI for this website.','ภาพประกอบทั้งหกสาขาสร้างด้วย AI สำหรับเว็บไซต์นี้')}</li></ul></details></div>'''
 
+    def internal(self):
+        t=self.t
+        return f'''<section class="internal-page"><div class="wrap internal-wrap" data-internal-page data-vault="{self.asset('internal-content.v1.json')}" data-language="{self.lang}" data-checking="{t('Unlocking…','กำลังปลดล็อก…')}" data-wrong="{t('Incorrect password. Please try again.','รหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง')}" data-error="{t('Unable to open the workspace. Please refresh and try again.','ไม่สามารถเปิดพื้นที่ภายในได้ กรุณารีเฟรชแล้วลองอีกครั้ง')}" data-unavailable="{t('A browser with HTTPS and Web Crypto support is required.','ต้องใช้เบราว์เซอร์ที่รองรับ HTTPS และ Web Crypto')}">
+        <div class="internal-panel" data-lock-panel>
+          <div class="internal-lock" aria-hidden="true"><span></span></div>
+          <h1>Lab Internal</h1><p class="internal-lede">{t('Enter the shared lab password to access the internal workspace.','กรอกรหัสผ่านกลางของแล็บเพื่อเข้าใช้งานพื้นที่ภายใน')}</p>
+          <form class="internal-form" data-unlock-form method="post" hidden>
+            <label for="lab-password">{t('Shared password','รหัสผ่านกลาง')}</label>
+            <div class="internal-password"><input id="lab-password" type="password" autocomplete="current-password" required spellcheck="false" autocapitalize="none" placeholder="{t('Enter password','กรอกรหัสผ่าน')}"><button type="button" data-toggle-password aria-controls="lab-password" aria-pressed="false" data-show="{t('Show','แสดง')}" data-hide="{t('Hide','ซ่อน')}">{t('Show','แสดง')}</button></div>
+            <button class="internal-submit" type="submit">{t('Unlock Lab Internal','เข้าสู่ Lab Internal')}</button>
+          </form>
+          <p class="internal-status" role="status" aria-live="polite" data-internal-status></p>
+          <noscript><p class="internal-status">{t('Enable JavaScript to decrypt the protected workspace.','เปิดใช้งาน JavaScript เพื่อถอดรหัสพื้นที่ภายใน')}</p></noscript>
+        </div>
+        <section class="internal-panel internal-unlocked" data-unlocked-panel hidden>
+          <div class="internal-top"><h2 role="heading" aria-level="1" tabindex="-1" data-internal-title></h2><button type="button" class="internal-lock-button" data-relock>{t('Lock','ล็อก')}</button></div>
+          <div data-internal-content></div>
+        </section></div></section>'''
+
     def render(self, content, title, description):
         t=self.t
         home = self.route == 'index.html'
         theme_color = '#0c1522' if home else '#f8f8f5'
         body_class = 'home-page' if home else 'academic-page'
+        internal = self.route == 'internal.html'
+        internal_head = f'<meta name="robots" content="noindex, nofollow"><script src="{self.asset("internal-v1.js")}" defer></script>' if internal else ''
         alt_links=''.join(f'<link rel="alternate" hreflang="{code}" href="{self.url(self.route,code)}">' for code in ['en','th'])
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="{theme_color}">{alt_links}
-<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+'?v=20261222-wordmark'}"><script src="{self.asset('site.js')}" defer></script></head>
+<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+'?v=20261222-internal'}"><script src="{self.asset('site.js')}" defer></script>{internal_head}</head>
 <body class="{body_class}">{self.header()}<main id="main" tabindex="-1">{content}</main>{self.footer()}</body></html>'''
 
 def build():
     for language in ('en','th'):
-        routes=[('index.html',None),('contributions.html',None),('people.html',None)] + [('research/'+a['id']+'.html',a) for a in AREAS]
+        routes=[('index.html',None),('contributions.html',None),('people.html',None),('internal.html',None)] + [('research/'+a['id']+'.html',a) for a in AREAS]
         for route,item in routes:
             p=Page(language,route)
             if item:
@@ -215,6 +236,10 @@ def build():
                 content=p.people()
                 title=p.t('People','ทีมวิจัย')+' | '+SITE['name']
                 description=p.t('Meet the lab team at Thammasat University and explore graduate research.','รู้จักทีมวิจัยที่มหาวิทยาลัยธรรมศาสตร์ และแนวทางร่วมวิจัยระดับบัณฑิตศึกษา')
+            elif route=='internal.html':
+                content=p.internal()
+                title='Lab Internal | '+SITE['name']
+                description=p.t('Shared-password access to the lab workspace.','พื้นที่ภายในแล็บที่เข้าถึงด้วยรหัสผ่านกลาง')
             else:
                 content=p.home()
                 title=SITE['name']+' | '+p.t('Thammasat University','มหาวิทยาลัยธรรมศาสตร์')
