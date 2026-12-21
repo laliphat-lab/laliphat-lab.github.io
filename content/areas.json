@@ -1,16 +1,60 @@
 [
   {
     "id": "micro-nanorobotics",
-    "title": ["Micro/nanorobotics", "หุ่นยนต์ไมโครและนาโน"],
-    "short": ["Steering microswimmers and particle swarms with magnetic fields.", "ใช้สนามแม่เหล็กนำทางหุ่นยนต์ว่ายน้ำขนาดจิ๋วและควบคุมการเคลื่อนที่ของฝูงอนุภาค"],
-    "question": ["How can we guide a swimmer through fluid when its body is too small to carry a motor?", "เราจะนำทางหุ่นยนต์ในของไหลได้อย่างไร เมื่อตัวหุ่นยนต์เล็กเกินกว่าจะติดตั้งมอเตอร์ได้?"],
-    "body": ["We build coil systems that let us change a magnetic field around a robot. Cameras track the robot as it moves. Together, the field and the images let us steer helical swimmers and study how groups of magnetic particles move as a swarm.", "เราสร้างชุดขดลวดเพื่อปรับสนามแม่เหล็กรอบหุ่นยนต์ และใช้กล้องติดตามตำแหน่งระหว่างการเคลื่อนที่ เมื่อทราบว่าหุ่นยนต์อยู่ที่ไหน เราจึงปรับสนามเพื่อนำทางหุ่นยนต์ว่ายน้ำทรงเกลียว และศึกษาว่าอนุภาคแม่เหล็กเคลื่อนที่รวมกันเป็นฝูงอย่างไร"],
-    "methods": [
-      ["Field generation", "การสร้างสนามแม่เหล็ก", "We vary coil geometry and current, then map the usable workspace and the uniformity of the field.", "เราเปลี่ยนรูปทรงขดลวดและกระแสที่จ่าย แล้ววัดขอบเขตพื้นที่ใช้งานและความสม่ำเสมอของสนาม"],
-      ["Closed-loop navigation", "การนำทางแบบป้อนกลับ", "We track swimmers along prescribed paths and use the difference between measured and target positions to update the command.", "เรากำหนดเส้นทาง วัดตำแหน่งจริงของหุ่นยนต์ แล้วนำความคลาดเคลื่อนจากตำแหน่งเป้าหมายมาปรับคำสั่งสนามแม่เหล็ก"]
+    "title": [
+      "Micro/nanorobotics",
+      "หุ่นยนต์ไมโครและนาโน"
     ],
-    "records": ["hybrid-coils", "helical-control", "risk-perception", "swarm-transport"],
-    "link": ["Microswimmer experiments", "วิดีโอการทดลองหุ่นยนต์ว่ายน้ำ", "https://sites.google.com/view/laliphatlab/upcoming-and-past-research"]
+    "short": [
+      "Magnetic control of individual microswimmers and coordinated swarms of millions of nanorobots.",
+      "ควบคุมหุ่นยนต์ว่ายน้ำขนาดไมโครรายตัวและฝูงหุ่นยนต์นาโนระดับหลายล้านตัวด้วยสนามแม่เหล็ก"
+    ],
+    "question": [
+      "How can we steer an individual microswimmer and coordinate a swarm of millions of nanorobots in complex fluids?",
+      "เราจะนำทางหุ่นยนต์ว่ายน้ำขนาดไมโครรายตัวและควบคุมฝูงหุ่นยนต์นาโนระดับหลายล้านตัวในของไหลที่ซับซ้อนได้อย่างไร?"
+    ],
+    "body": [
+      "We develop intelligent magnetic actuation systems to control individual microswimmers and large-scale swarms of magnetic micro-/nanorobots, including swarms composed of millions of nanoscale agents. Using programmable magnetic fields and imaging feedback, we study collective self-assembly, spinning, translation, reconfiguration and navigation in complex fluids for targeted therapy.",
+      "เราพัฒนาระบบขับเคลื่อนด้วยสนามแม่เหล็กอัจฉริยะเพื่อควบคุมหุ่นยนต์ว่ายน้ำขนาดไมโครรายตัวและฝูงหุ่นยนต์ไมโคร/นาโนขนาดใหญ่ รวมถึงฝูงที่ประกอบด้วยหุ่นยนต์ขนาดนาโนหลายล้านตัว โดยใช้สนามแม่เหล็กที่ตั้งโปรแกรมได้ร่วมกับข้อมูลป้อนกลับจากภาพ เพื่อศึกษาการรวมกลุ่มด้วยตนเอง การหมุน การเคลื่อนที่ การเปลี่ยนรูปขบวน และการนำทางในของไหลที่ซับซ้อนสำหรับการรักษาแบบมุ่งเป้า"
+    ],
+    "methods": [
+      [
+        "Field generation",
+        "การสร้างสนามแม่เหล็ก",
+        "We vary coil geometry and current, then map the usable workspace and the uniformity of the field.",
+        "เราเปลี่ยนรูปทรงขดลวดและกระแสที่จ่าย แล้ววัดขอบเขตพื้นที่ใช้งานและความสม่ำเสมอของสนาม"
+      ],
+      [
+        "Closed-loop navigation",
+        "การนำทางแบบป้อนกลับ",
+        "We track swimmers along prescribed paths and use the difference between measured and target positions to update the command.",
+        "เรากำหนดเส้นทาง วัดตำแหน่งจริงของหุ่นยนต์ แล้วนำความคลาดเคลื่อนจากตำแหน่งเป้าหมายมาปรับคำสั่งสนามแม่เหล็ก"
+      ],
+      [
+        "Collective actuation of millions of nanorobots",
+        "การขับเคลื่อนฝูงหุ่นยนต์ระดับหลายล้านตัว",
+        "We investigate how millions of magnetic nanorobots can self-organize into a controllable swarm, spin collectively, change configuration and translate toward a target under programmable magnetic fields. We assess swarm morphology, motion and navigation at the collective level.",
+        "เราศึกษาการรวมตัวของหุ่นยนต์นาโนแม่เหล็กระดับหลายล้านตัวให้เป็นฝูงที่ควบคุมได้ หมุนร่วมกัน เปลี่ยนรูปขบวน และเคลื่อนที่ไปยังเป้าหมายด้วยสนามแม่เหล็กที่ตั้งโปรแกรมได้ พร้อมประเมินรูปร่างฝูง การเคลื่อนที่ และการนำทางในระดับกลุ่ม"
+      ],
+      [
+        "Pharmacomechanical functions for targeted therapy",
+        "การทำงานร่วมกันทางเภสัชวิทยาและกลศาสตร์เพื่อการรักษาแบบมุ่งเป้า",
+        "We study how magnetic nanoparticle swarms can combine controlled mechanical action with enzyme activity, as demonstrated in collaborative preclinical research on thrombolysis.",
+        "เราศึกษาการประสานการออกฤทธิ์ของเอนไซม์กับแรงเชิงกลที่ควบคุมได้จากฝูงอนุภาคแม่เหล็ก ดังที่แสดงในงานวิจัยร่วมด้านการสลายลิ่มเลือดระดับก่อนคลินิก"
+      ]
+    ],
+    "records": [
+      "hybrid-coils",
+      "helical-control",
+      "risk-perception",
+      "swarm-transport",
+      "enzyme-swarms"
+    ],
+    "link": [
+      "Microswimmer experiments",
+      "วิดีโอการทดลองหุ่นยนต์ว่ายน้ำ",
+      "https://sites.google.com/view/laliphatlab/upcoming-and-past-research"
+    ]
   },
   {
     "id": "humanoid-robots",
