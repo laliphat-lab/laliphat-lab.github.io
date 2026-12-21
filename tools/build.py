@@ -156,7 +156,7 @@ class Page:
         for en_name,th_name,en_text,th_text in item['methods']:
             study.append(f'<div class="method"><h3>{e(t(en_name,th_name))}</h3><p>{e(t(en_text,th_text))}</p></div>')
         more=[]
-        for k in item['records']:
+        for k in sorted(item['records'], key=lambda k: -(BY_ID[k]['year'] or 0)):
             r=BY_ID[k]
             more.append(f'<div class="related-row"><small>{r["year"]} · {e(r["venue"])}</small>{link(r["link"],r["title"],"related-title","out")}</div>')
         if item.get('link'):
