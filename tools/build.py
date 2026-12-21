@@ -19,6 +19,8 @@ LEGACY_RESEARCH = 'https://sites.google.com/view/laliphatlab/upcoming-and-past-r
 CC = 'https://creativecommons.org/licenses/by/4.0/'
 def e(value):
     return escape(str(value), quote=True)
+def research_image(area_id):
+    return 'micro-nanorobotics-swarm.webp' if area_id == 'micro-nanorobotics' else area_id + '-color.webp'
 def arrow(direction='right'):
     return '<span aria-hidden="true" class="arrow">' + {'right':'→','down':'↓','out':'↗','left':'←'}[direction] + '</span>'
 def link(url,label,cls='',direction=None):
@@ -101,7 +103,7 @@ class Page:
         t = self.t
         cards=[]
         for area in AREAS:
-            cards.append(f'''<a class="area-card" href="{self.url('research/'+area['id']+'.html')}"><div class="area-art">{self.img(area['id']+'-color.webp',dims='width="768" height="341"')}</div>
+            cards.append(f'''<a class="area-card" href="{self.url('research/'+area['id']+'.html')}"><div class="area-art">{self.img(research_image(area['id']),dims='width="768" height="341"')}</div>
             <div class="area-copy"><h3>{e(area['title'][self.i])}</h3>{arrow()}<p>{e(area['short'][self.i])}</p></div></a>''')
         highlights=[
             ('risk-perception', t('How a microrobot learns to navigate risk','หุ่นยนต์จิ๋วเรียนรู้ที่จะรับมือความเสี่ยงระหว่างนำทางได้อย่างไร')),
@@ -162,7 +164,7 @@ class Page:
             more.append(f'<div class="related-row">{link(url,t(en,th),"related-title","out")}</div>')
         readings=f'<section class="readings"><h2>{t("Related work","ผลงานที่เกี่ยวข้อง")}</h2>{"".join(more)}</section>' if more else ''
         return f'''<div class="wrap inner-page"><div class="breadcrumb">{link(self.url('index.html#research'),t('Research areas','สาขาวิจัย'),'back-link')}</div><div class="area-heading">
-        <div><h1>{e(item['title'][self.i])}</h1><p class="lede">{e(item['short'][self.i])}</p></div><figure class="detail-art">{self.img(item['id']+'-color.webp',lazy=False,dims='width="768" height="341"')}<figcaption>{t('Research illustration','ภาพประกอบสาขาวิจัย')}</figcaption></figure></div>
+        <div style="min-width:0"><h1>{e(item['title'][self.i])}</h1><p class="lede">{e(item['short'][self.i])}</p></div><figure class="detail-art" style="min-width:0">{self.img(research_image(item['id']),lazy=False,dims='width="768" height="341"')}<figcaption>{t('Research illustration','ภาพประกอบสาขาวิจัย')}</figcaption></figure></div>
         <div class="research-detail"><div><h2>{e(item['question'][self.i])}</h2><p>{e(item['body'][self.i])}</p></div>
         <section><h2 class="smaller">{t('How we study it','แนวทางการศึกษา')}</h2>{''.join(study)}</section></div>{readings}</div>'''
 
