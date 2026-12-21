@@ -291,7 +291,7 @@ html:lang(th) .eyebrow,html:lang(th) .view-tag,html:lang(th) .plate-top{letter-s
 .home-page .area-card{background:#18273a;border:1px solid #30475b;border-radius:9px;overflow:hidden}
 .home-page .area-copy{padding:13px 16px;border-bottom:0}
 .home-page .area-art{border:0}
-.home-page .area-art img{filter:saturate(.8)}
+.home-page .area-art img{filter:none}
 .home-page .sec-head h2{letter-spacing:-.045em}
 .home-page .footer-kicker,.home-page .light-link{color:#81e4e3}
 @media(min-width:1001px){
@@ -328,6 +328,24 @@ html:lang(th) .eyebrow,html:lang(th) .view-tag,html:lang(th) .plate-top{letter-s
 .identity-logo{display:block;flex:0 0 auto;width:clamp(120px,17vw,218px);background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .identity-logo img{width:100%;height:auto;object-fit:contain}
 @media(max-width:1000px){.brand-logo{width:54px;height:50px}}
-@media(max-width:760px){.brand-logo{width:43px;height:40px}.brand{gap:8px}}
+@media(max-width:760px){.brand-logo{width:52px;height:49px}.brand{gap:8px}}
 @media(max-width:480px){.identity-intro{gap:14px}.identity-logo{width:112px}}
-@media(max-width:350px){.brand-logo{width:36px;height:34px}.head-in{gap:8px}.brand-words b{font-size:14px}.brand-words small{font-size:8px}.head-actions{gap:7px}}
+@media(max-width:350px){.brand-logo{width:43px;height:40px}.head-in{gap:8px}.brand-words b{font-size:14px}.brand-words small{font-size:8px}.head-actions{gap:7px}}
+
+/* Make the two-line wordmark proportional to the official logo. */
+.brand-words{gap:4px}
+.brand-words b{font-size:30px;line-height:1.17;letter-spacing:-.045em}
+.brand-words small{font-size:15px;line-height:1.35;letter-spacing:.065em}
+@media(max-width:1100px){
+  .brand-words b{font-size:25px}
+  .brand-words small{font-size:12px}
+}
+@media(max-width:760px){
+  .brand-words b{font-size:clamp(17px,5.1vw,25px)}
+  .brand-words small{font-size:clamp(10px,2.9vw,12px)}
+}
+@media(max-width:350px){
+  .brand-words{gap:2px}
+  .brand-words b,.home-page .brand-words b{font-size:16px}
+  .brand-words small,.home-page .brand-words small{font-size:9px}
+}

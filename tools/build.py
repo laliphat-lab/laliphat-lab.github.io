@@ -52,7 +52,7 @@ class Page:
         return f'<img class="{e(cls)}" src="{e(self.asset(name))}" alt="{e(alt)}" {dims} {loading} decoding="async">'
 
     def brand(self):
-        return f'<a class="brand" href="{self.url("index.html")}" aria-label="{e(SITE["name"])}">{self.img("MRL.png", cls="brand-logo", lazy=False, dims='width="890" height="831"')}<span class="brand-words"><b>Multiscale Robotics</b><small>Applied Edge AI Lab</small></span></a>'
+        return f'<a class="brand" href="{self.url("index.html")}" aria-label="{e(SITE["name"])}">{self.img("mrl-display.webp", cls="brand-logo", lazy=False, dims='width="62" height="58" style="max-width:62px;max-height:58px;object-fit:contain"')}<span class="brand-words"><b>Multiscale Robotics</b><small>Applied Edge AI Lab</small></span></a>'
 
     def header(self):
         t = self.t
@@ -101,7 +101,7 @@ class Page:
         t = self.t
         cards=[]
         for area in AREAS:
-            cards.append(f'''<a class="area-card" href="{self.url('research/'+area['id']+'.html')}"><div class="area-art">{self.img(area['id']+'.webp',dims='width="768" height="341"')}</div>
+            cards.append(f'''<a class="area-card" href="{self.url('research/'+area['id']+'.html')}"><div class="area-art">{self.img(area['id']+'-color.webp',dims='width="768" height="341"')}</div>
             <div class="area-copy"><h3>{e(area['title'][self.i])}</h3>{arrow()}<p>{e(area['short'][self.i])}</p></div></a>''')
         highlights=[
             ('risk-perception', t('How a microrobot learns to navigate risk','หุ่นยนต์จิ๋วเรียนรู้ที่จะรับมือความเสี่ยงระหว่างนำทางได้อย่างไร')),
@@ -162,14 +162,14 @@ class Page:
             more.append(f'<div class="related-row">{link(url,t(en,th),"related-title","out")}</div>')
         readings=f'<section class="readings"><h2>{t("Related work","ผลงานที่เกี่ยวข้อง")}</h2>{"".join(more)}</section>' if more else ''
         return f'''<div class="wrap inner-page"><div class="breadcrumb">{link(self.url('index.html#research'),t('Research areas','สาขาวิจัย'),'back-link')}</div><div class="area-heading">
-        <div><h1>{e(item['title'][self.i])}</h1><p class="lede">{e(item['short'][self.i])}</p></div><figure class="detail-art">{self.img(item['id']+'.webp',lazy=False,dims='width="768" height="341"')}<figcaption>{t('Research illustration','ภาพประกอบสาขาวิจัย')}</figcaption></figure></div>
+        <div><h1>{e(item['title'][self.i])}</h1><p class="lede">{e(item['short'][self.i])}</p></div><figure class="detail-art">{self.img(item['id']+'-color.webp',lazy=False,dims='width="768" height="341"')}<figcaption>{t('Research illustration','ภาพประกอบสาขาวิจัย')}</figcaption></figure></div>
         <div class="research-detail"><div><h2>{e(item['question'][self.i])}</h2><p>{e(item['body'][self.i])}</p></div>
         <section><h2 class="smaller">{t('How we study it','แนวทางการศึกษา')}</h2>{''.join(study)}</section></div>{readings}</div>'''
 
     def people(self):
         t=self.t
         photo=self.img('laliphat.webp',t('Portrait of Laliphat Manamanchaiyaporn','ภาพ รศ. ดร. ลลิต์ภัทร มานะมั่นชัยพร'),'portrait',False,dims='width="570" height="619"')
-        return f'''<div class="wrap inner-page"><div class="page-intro identity-intro"><div><p class="eyebrow location"><span class="blue-rule"></span>{t('Thammasat University','มหาวิทยาลัยธรรมศาสตร์')}</p><h1>{t('People','ทีมวิจัย')}</h1></div><a class="identity-logo" href="{self.asset('MRL.png')}" aria-label="{t('View the official lab logo','ดูโลโก้ทางการของแล็บ')}">{self.img("MRL.png", t("Official logo of the Multiscale Robotics & Applied Edge AI Lab","โลโก้ทางการของแล็บ Multiscale Robotics & Applied Edge AI"), lazy=False,dims='width="890" height="831"')}</a></div>
+        return f'''<div class="wrap inner-page"><div class="page-intro identity-intro"><div><p class="eyebrow location"><span class="blue-rule"></span>{t('Thammasat University','มหาวิทยาลัยธรรมศาสตร์')}</p><h1>{t('People','ทีมวิจัย')}</h1></div><div class="identity-logo">{self.img("mrl-display.webp", t("Official logo of the Multiscale Robotics & Applied Edge AI Lab","โลโก้ทางการของแล็บ Multiscale Robotics & Applied Edge AI"), lazy=False,dims='width="218" height="204" style="max-width:100%;max-height:204px;height:auto;object-fit:contain"')}</div></div>
         <section class="person-feature">{photo}<div><p class="eyebrow">{t('Lab lead','หัวหน้าหน่วยวิจัย')}</p><h2>{t('Laliphat Manamanchaiyaporn','ลลิต์ภัทร มานะมั่นชัยพร')}</h2><p class="role">{t('Associate Professor of Mechanical Engineering','รองศาสตราจารย์ ภาควิชาวิศวกรรมเครื่องกล')}</p>
         <p>{t('Laliphat leads the Research Unit in Multiscale Robotics at Thammasat University. His work brings together electromagnetic actuation, robot control and applied AI. He earned his PhD in Robotics Engineering at the Shenzhen Institutes of Advanced Technology.','รศ. ดร. ลลิต์ภัทร เป็นหัวหน้าหน่วยวิจัยหุ่นยนต์หลากสเกล มหาวิทยาลัยธรรมศาสตร์ งานวิจัยเชื่อมโยงการขับเคลื่อนด้วยแม่เหล็กไฟฟ้า การควบคุมหุ่นยนต์ และ AI ประยุกต์ สำเร็จปริญญาเอกด้านวิศวกรรมหุ่นยนต์จาก Shenzhen Institutes of Advanced Technology')}</p>
         <div class="person-links">{link(SITE['faculty'],t('Faculty profile','ประวัติอาจารย์'),'text-link','out')}{link(MAIL,SITE['email'],'text-link','out')}</div></div></section>
@@ -182,7 +182,7 @@ class Page:
         <li>{t('Humanoid photograph is a cropped still from the lab’s G1 video.','ภาพฮิวแมนนอยด์ครอบตัดจากวิดีโอ G1 ของแล็บ')} {link(SITE['gallery'][2]['link'],t('Original video','วิดีโอต้นฉบับ'))}</li>
         <li>{t('Helical swimmer inset cropped from Table 3, Energies (2020), L. Manamanchaiyaporn, T. Xu and X. Wu.','ภาพย่อยหุ่นยนต์ทรงเกลียวครอบตัดจากตารางที่ 3 วารสาร Energies (2020) โดย L. Manamanchaiyaporn, T. Xu และ X. Wu')} {link(SITE['gallery'][0]['link'],t('Article','บทความ'))} · {link(CC,'CC BY 4.0')}</li>
         <li>{t('Solenoid close-up cropped from Fig. 4, Energies (2024), L. Manamanchaiyaporn and X. Tang.','ภาพระยะใกล้ของโซลินอยด์ครอบตัดจากรูปที่ 4 วารสาร Energies (2024) โดย L. Manamanchaiyaporn และ X. Tang')} {link(SITE['gallery'][1]['link'],t('Article','บทความ'))} · {link(CC,'CC BY 4.0')}</li>
-        <li>{t('The six blue research illustrations were created with AI for this website.','ภาพวาดสีน้ำเงินทั้งหกสาขาเป็นภาพประกอบที่สร้างด้วย AI สำหรับเว็บไซต์นี้')}</li></ul></details></div>'''
+        <li>{t('The six research illustrations were created with AI for this website.','ภาพประกอบทั้งหกสาขาสร้างด้วย AI สำหรับเว็บไซต์นี้')}</li></ul></details></div>'''
 
     def render(self, content, title, description):
         t=self.t
@@ -193,7 +193,7 @@ class Page:
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="{theme_color}">{alt_links}
-<link rel="icon" href="{self.asset('MRL.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')}"><script src="{self.asset('site.js')}" defer></script></head>
+<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+'?v=20261222-color'}"><script src="{self.asset('site.js')}" defer></script></head>
 <body class="{body_class}">{self.header()}<main id="main" tabindex="-1">{content}</main>{self.footer()}</body></html>'''
 
 def build():
