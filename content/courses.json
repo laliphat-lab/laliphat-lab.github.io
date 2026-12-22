@@ -1,11 +1,222 @@
 [
-  "Engineering Mechanics – Dynamics",
-  "Introduction to Robotics",
-  "Gyroscope Lab",
-  "Cobot Lab",
-  "Intelligent System and Road to Robotics",
-  "Machine Learning for Mechanical Engineering",
-  "Advanced Dynamics",
-  "Applied Mathematics for Mechanical Engineering",
-  "Robot Dynamics and Controls"
+  {
+    "id": "engineering-mechanics-dynamics",
+    "title": "Engineering Mechanics – Dynamics",
+    "description": [
+      "Study of the motion of particles and rigid bodies and the forces and moments responsible for that motion. The course develops the ability to formulate and solve engineering dynamics problems through kinematics, Newton’s laws, work–energy methods and impulse–momentum principles, with applications to mechanical systems.",
+      "ศึกษาการเคลื่อนที่ของอนุภาคและวัตถุแข็งเกร็ง รวมถึงแรงและโมเมนต์ที่ทำให้เกิดการเคลื่อนที่ พัฒนาทักษะการสร้างแบบจำลองและแก้ปัญหาพลศาสตร์เชิงวิศวกรรมด้วยจลนศาสตร์ กฎของนิวตัน หลักงานและพลังงาน และหลักอิมพัลส์และโมเมนตัม เพื่อนำไปประยุกต์กับระบบเครื่องกล"
+    ],
+    "topics": [
+      [
+        "Kinematics of particles and rigid bodies",
+        "Force, acceleration and equations of motion",
+        "Work, energy, impulse and momentum",
+        "Engineering dynamics problem solving"
+      ],
+      [
+        "จลนศาสตร์ของอนุภาคและวัตถุแข็งเกร็ง",
+        "แรง ความเร่ง และสมการการเคลื่อนที่",
+        "งาน พลังงาน อิมพัลส์ และโมเมนตัม",
+        "การแก้ปัญหาพลศาสตร์เชิงวิศวกรรม"
+      ]
+    ]
+  },
+  {
+    "id": "introduction-to-robotics",
+    "title": "Introduction to Robotics",
+    "description": [
+      "Introduction to the mathematical and engineering foundations of robotic systems. The course covers robot configurations, coordinate transformations, forward and inverse kinematics, Jacobians, introductory dynamics and control, and the fundamentals of sensing, perception and autonomous navigation. Practical exercises connect robot models with simulation and intelligent manipulation.",
+      "ศึกษาพื้นฐานทางคณิตศาสตร์และวิศวกรรมของระบบหุ่นยนต์ ครอบคลุมรูปแบบโครงสร้างหุ่นยนต์ การแปลงกรอบพิกัด จลนศาสตร์ไปข้างหน้าและผกผัน จาโคเบียน พื้นฐานพลศาสตร์และการควบคุม ตลอดจนเซนเซอร์ การรับรู้ และการนำทางอัตโนมัติ โดยเชื่อมโยงแบบจำลองหุ่นยนต์กับการจำลองและการจัดการวัตถุอย่างชาญฉลาด"
+    ],
+    "topics": [
+      [
+        "Robot geometry and coordinate transformations",
+        "Forward and inverse kinematics; Jacobians",
+        "Robot dynamics, trajectory generation and control",
+        "Sensing, machine vision and mobile robot autonomy"
+      ],
+      [
+        "เรขาคณิตหุ่นยนต์และการแปลงกรอบพิกัด",
+        "จลนศาสตร์ไปข้างหน้าและผกผัน และจาโคเบียน",
+        "พลศาสตร์ การสร้างวิถี และการควบคุมหุ่นยนต์",
+        "เซนเซอร์ แมชชีนวิชัน และความอัตโนมัติของหุ่นยนต์เคลื่อนที่"
+      ]
+    ]
+  },
+  {
+    "id": "gyroscope-lab",
+    "title": "Gyroscope Lab",
+    "description": [
+      "An experimental laboratory that connects rotational dynamics with measurement and feedback control using a Quanser 3 DOF Gyroscope. Students explore the relationship between angular momentum, applied torque and gyroscopic precession, investigate coupled motion using encoder measurements, and compare mathematical models and simulated responses with experimental behavior.",
+      "ปฏิบัติการที่เชื่อมโยงพลศาสตร์การหมุนกับการตรวจวัดและการควบคุมป้อนกลับโดยใช้ชุดทดลอง Quanser 3 DOF Gyroscope ศึกษาความสัมพันธ์ระหว่างโมเมนตัมเชิงมุม แรงบิด และการส่ายของไจโรสโคป วิเคราะห์การเคลื่อนที่แบบควบคู่จากข้อมูลเอนโคเดอร์ และเปรียบเทียบแบบจำลองทางคณิตศาสตร์และผลการจำลองกับพฤติกรรมจริง"
+    ],
+    "topics": [
+      [
+        "Angular momentum and gyroscopic precession",
+        "Coupled rotational dynamics and modeling",
+        "Encoder measurements and experimental data analysis",
+        "Feedback control and model validation"
+      ],
+      [
+        "โมเมนตัมเชิงมุมและการส่ายของไจโรสโคป",
+        "พลศาสตร์การหมุนแบบควบคู่และการสร้างแบบจำลอง",
+        "การวัดด้วยเอนโคเดอร์และวิเคราะห์ข้อมูลทดลอง",
+        "การควบคุมป้อนกลับและตรวจสอบแบบจำลอง"
+      ]
+    ]
+  },
+  {
+    "id": "cobot-lab",
+    "title": "Cobot Lab",
+    "description": [
+      "Hands-on study of collaborative robot programming and integration using the UR5e platform. The laboratory introduces safe operation, robot and tool coordinate frames, motion programming, gripper integration and machine-vision-assisted manipulation. Typical exercises apply these concepts to pick-and-place, object localization and automated assembly tasks.",
+      "ปฏิบัติการเขียนโปรแกรมและบูรณาการหุ่นยนต์ร่วมปฏิบัติงานบนแพลตฟอร์ม UR5e เรียนรู้การใช้งานอย่างปลอดภัย กรอบพิกัดของหุ่นยนต์และเครื่องมือ การโปรแกรมการเคลื่อนที่ การเชื่อมต่อมือจับ และการจัดการวัตถุด้วยระบบมองเห็น ประยุกต์แนวคิดผ่านงานหยิบวาง การระบุตำแหน่งวัตถุ และการประกอบอัตโนมัติ"
+    ],
+    "topics": [
+      [
+        "Collaborative robot safety and basic operation",
+        "Tool center point, reference frames and motion programming",
+        "Grippers, end effectors and robot integration",
+        "Machine vision and automated pick-and-place"
+      ],
+      [
+        "ความปลอดภัยและการใช้งานหุ่นยนต์ร่วมปฏิบัติงาน",
+        "จุดศูนย์กลางเครื่องมือ กรอบอ้างอิง และการโปรแกรมการเคลื่อนที่",
+        "มือจับ อุปกรณ์ปลายแขน และการบูรณาการกับหุ่นยนต์",
+        "แมชชีนวิชันและการหยิบวางอัตโนมัติ"
+      ]
+    ]
+  },
+  {
+    "id": "intelligent-system-and-road-to-robotics",
+    "title": "Intelligent System and Road to Robotics",
+    "description": [
+      "An introduction to the integration of sensing, computation, actuation and intelligence in robotic and automated systems. The course examines how embedded controllers, perception, decision-making and feedback work together to produce purposeful behavior, and connects these principles with the development of intelligent robotic systems.",
+      "ศึกษาการบูรณาการการตรวจวัด การประมวลผล การขับเคลื่อน และความฉลาดในระบบหุ่นยนต์และระบบอัตโนมัติ ทำความเข้าใจการทำงานร่วมกันของตัวควบคุมแบบฝังตัว การรับรู้ การตัดสินใจ และการป้อนกลับเพื่อสร้างพฤติกรรมตามเป้าหมาย พร้อมเชื่อมโยงหลักการสู่การพัฒนาระบบหุ่นยนต์อัจฉริยะ"
+    ],
+    "topics": [
+      [
+        "Sensors, actuators and embedded controllers",
+        "Perception and intelligent decision-making",
+        "Feedback, task planning and autonomy",
+        "Integration of intelligent robotic systems"
+      ],
+      [
+        "เซนเซอร์ ตัวขับเคลื่อน และตัวควบคุมแบบฝังตัว",
+        "การรับรู้และการตัดสินใจอย่างชาญฉลาด",
+        "การป้อนกลับ การวางแผนภารกิจ และความอัตโนมัติ",
+        "การบูรณาการระบบหุ่นยนต์อัจฉริยะ"
+      ]
+    ]
+  },
+  {
+    "id": "machine-learning-for-mechanical-engineering",
+    "title": "Machine Learning for Mechanical Engineering",
+    "description": [
+      "Application of machine learning to mechanical engineering problems using experimental and simulated data. The course introduces data preparation, feature representation, supervised learning, model training and validation, and performance evaluation. Engineering examples include prediction of system behavior, classification, perception and data-driven assistance in monitoring and control.",
+      "ประยุกต์การเรียนรู้ของเครื่องกับปัญหาทางวิศวกรรมเครื่องกลโดยใช้ข้อมูลจากการทดลองและการจำลอง ครอบคลุมการเตรียมข้อมูล การสร้างคุณลักษณะ การเรียนรู้แบบมีผู้สอน การฝึกและตรวจสอบแบบจำลอง รวมถึงการประเมินสมรรถนะ ผ่านตัวอย่างการทำนายพฤติกรรมของระบบ การจำแนกประเภท การรับรู้ และการใช้ข้อมูลสนับสนุนงานตรวจติดตามและควบคุม"
+    ],
+    "topics": [
+      [
+        "Engineering data preparation and feature extraction",
+        "Regression and classification",
+        "Model training, validation and evaluation",
+        "Time-series prediction and engineering applications"
+      ],
+      [
+        "การเตรียมข้อมูลวิศวกรรมและการสกัดคุณลักษณะ",
+        "การถดถอยและการจำแนกประเภท",
+        "การฝึก ตรวจสอบ และประเมินแบบจำลอง",
+        "การทำนายข้อมูลอนุกรมเวลาและการประยุกต์ทางวิศวกรรม"
+      ]
+    ]
+  },
+  {
+    "id": "advanced-dynamics",
+    "title": "Advanced Dynamics",
+    "description": [
+      "Advanced analysis and modeling of mechanical systems involving coupled and constrained motion. The course develops generalized coordinates, analytical mechanics and systematic formulations of equations of motion for multibody systems. Emphasis is placed on interpreting dynamic responses, nonlinear behavior, and numerical simulation of complex mechanical systems.",
+      "ศึกษาการวิเคราะห์และสร้างแบบจำลองขั้นสูงของระบบเครื่องกลที่มีการเคลื่อนที่แบบควบคู่และอยู่ภายใต้ข้อจำกัด พัฒนาความเข้าใจพิกัดทั่วไป กลศาสตร์เชิงวิเคราะห์ และการสร้างสมการการเคลื่อนที่ของระบบหลายวัตถุอย่างเป็นระบบ เน้นการตีความการตอบสนองเชิงพลวัต พฤติกรรมไม่เชิงเส้น และการจำลองเชิงตัวเลขของระบบเครื่องกลที่ซับซ้อน"
+    ],
+    "topics": [
+      [
+        "Generalized coordinates and analytical mechanics",
+        "Lagrangian dynamics and constraints",
+        "Multibody and coupled dynamic systems",
+        "Nonlinear dynamics and numerical simulation"
+      ],
+      [
+        "พิกัดทั่วไปและกลศาสตร์เชิงวิเคราะห์",
+        "พลศาสตร์แบบลากรานจ์และเงื่อนไขข้อจำกัด",
+        "ระบบพลศาสตร์หลายวัตถุและแบบควบคู่",
+        "พลศาสตร์ไม่เชิงเส้นและการจำลองเชิงตัวเลข"
+      ]
+    ]
+  },
+  {
+    "id": "applied-mathematics-for-mechanical-engineering",
+    "title": "Applied Mathematics for Mechanical Engineering",
+    "description": [
+      "Development of mathematical methods for formulating, analyzing and solving mechanical engineering problems. The course connects linear algebra, differential equations, transform methods and numerical computation with engineering models, system responses and optimization. Emphasis is placed on selecting suitable mathematical tools and interpreting solutions in a physical context.",
+      "พัฒนาวิธีการทางคณิตศาสตร์สำหรับการกำหนด วิเคราะห์ และแก้ปัญหาทางวิศวกรรมเครื่องกล เชื่อมโยงพีชคณิตเชิงเส้น สมการเชิงอนุพันธ์ การแปลงทางคณิตศาสตร์ และการคำนวณเชิงตัวเลขเข้ากับแบบจำลองวิศวกรรม การตอบสนองของระบบ และการหาค่าเหมาะที่สุด เน้นการเลือกใช้เครื่องมือทางคณิตศาสตร์และตีความผลลัพธ์ให้สอดคล้องกับปรากฏการณ์ทางกายภาพ"
+    ],
+    "topics": [
+      [
+        "Linear algebra, matrices and eigenvalue problems",
+        "Ordinary differential equations and systems of equations",
+        "Laplace and Fourier transform methods",
+        "Numerical methods and optimization"
+      ],
+      [
+        "พีชคณิตเชิงเส้น เมทริกซ์ และปัญหาค่าลักษณะเฉพาะ",
+        "สมการเชิงอนุพันธ์สามัญและระบบสมการ",
+        "การแปลงลาปลาซและฟูเรียร์",
+        "วิธีการเชิงตัวเลขและการหาค่าเหมาะที่สุด"
+      ]
+    ]
+  },
+  {
+    "id": "robot-dynamics-and-controls",
+    "title": "Robot Dynamics and Controls",
+    "description": [
+      "Study of the dynamic modeling and control of robotic mechanisms and manipulators. The course formulates equations of motion using analytical and Newton–Euler methods, examines inertia, Coriolis, centrifugal and gravitational effects, and develops feedback and model-based control approaches for trajectory tracking, motion regulation and force interaction.",
+      "ศึกษาการสร้างแบบจำลองพลศาสตร์และการควบคุมกลไกหุ่นยนต์และแขนกล สร้างสมการการเคลื่อนที่ด้วยวิธีเชิงวิเคราะห์และนิวตัน–ออยเลอร์ วิเคราะห์ผลของความเฉื่อย คอริออลิส แรงหนีศูนย์กลาง และแรงโน้มถ่วง ตลอดจนพัฒนาการควบคุมป้อนกลับและการควบคุมอาศัยแบบจำลองสำหรับติดตามวิถี ควบคุมการเคลื่อนที่ และปฏิสัมพันธ์ทางแรง"
+    ],
+    "topics": [
+      [
+        "Manipulator equations of motion and inverse dynamics",
+        "Inertia, Coriolis, centrifugal and gravity terms",
+        "Joint-space and task-space motion control",
+        "Trajectory tracking, force and torque interaction"
+      ],
+      [
+        "สมการการเคลื่อนที่ของแขนกลและพลศาสตร์ผกผัน",
+        "พจน์ความเฉื่อย คอริออลิส แรงหนีศูนย์กลาง และแรงโน้มถ่วง",
+        "การควบคุมการเคลื่อนที่ในปริภูมิข้อต่อและปริภูมิภารกิจ",
+        "การติดตามวิถี ปฏิสัมพันธ์ทางแรงและแรงบิด"
+      ]
+    ]
+  },
+  {
+    "id": "mechatronics",
+    "title": "Mechatronics",
+    "description": [
+      "Integration of mechanical systems, electronics, sensors, actuators, embedded computing and feedback control for the design and development of intelligent systems. The course combines motor and sensor interfacing, real-time data acquisition, open- and closed-loop control, machine vision and introductory machine learning. Practical activities connect these technologies through system-level prototyping, such as a vision-based ball-balancing system.",
+      "บูรณาการระบบเครื่องกล อิเล็กทรอนิกส์ เซนเซอร์ ตัวขับเคลื่อน การประมวลผลแบบฝังตัว และการควบคุมป้อนกลับ เพื่อออกแบบและพัฒนาระบบอัจฉริยะ ครอบคลุมการเชื่อมต่อมอเตอร์และเซนเซอร์ การเก็บข้อมูลแบบเวลาจริง การควบคุมวงเปิดและวงปิด แมชชีนวิชัน และพื้นฐานการเรียนรู้ของเครื่อง เชื่อมโยงผ่านกิจกรรมสร้างต้นแบบระบบ เช่น ระบบรักษาสมดุลลูกบอลด้วยกล้อง"
+    ],
+    "topics": [
+      [
+        "Sensors, encoders, servo motors and stepper motors",
+        "Embedded programming and real-time data acquisition",
+        "Open-loop, closed-loop and PID control",
+        "Machine vision, machine learning and integrated prototyping"
+      ],
+      [
+        "เซนเซอร์ เอนโคเดอร์ เซอร์โวมอเตอร์ และสเต็ปเปอร์มอเตอร์",
+        "การเขียนโปรแกรมแบบฝังตัวและเก็บข้อมูลแบบเวลาจริง",
+        "การควบคุมวงเปิด วงปิด และ PID",
+        "แมชชีนวิชัน การเรียนรู้ของเครื่อง และการสร้างต้นแบบแบบบูรณาการ"
+      ]
+    ]
+  }
 ]

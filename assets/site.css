@@ -449,3 +449,24 @@ html:lang(th) .eyebrow,html:lang(th) .view-tag,html:lang(th) .plate-top{letter-s
 .visit .map-link + .light-link{display:block}
 @media(max-width:880px){.course-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.course-list{grid-template-columns:1fr;gap:12px}.course-list li{min-height:0;padding:17px 18px}.facility-photo{height:205px}.facility-nav{gap:7px}}
+
+
+/* Course directory and individual course descriptions. */
+.course-list li{padding:0;align-items:stretch;min-width:0;overflow:hidden}
+.course-card-link{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:24px;width:100%;min-height:110px;transition:background .18s,color .18s}
+.course-card-link .arrow{flex:none;color:var(--blue);font-size:1.2em}
+.course-card-link:hover{background:#edf4fd;color:var(--blue)}
+.course-card-link:focus-visible{outline-offset:-5px}
+.course-detail-heading{margin:12px 0 clamp(26px,4vw,42px);padding-bottom:clamp(20px,3vw,34px);border-bottom:1px solid var(--line)}
+.course-detail .course-detail-heading h1{font-size:clamp(36px,5.2vw,72px);letter-spacing:-.055em;line-height:1.1;max-width:1080px;margin:0;overflow-wrap:break-word}
+.course-detail-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(22px,5vw,64px);align-items:start}
+.course-detail-grid h2{font-size:clamp(23px,2.5vw,34px);letter-spacing:-.035em;line-height:1.25;margin-bottom:17px}
+.course-description p{font-size:clamp(17px,1.45vw,21px);line-height:1.8;color:var(--muted);max-width:66ch}
+.course-topics{padding:clamp(20px,3vw,32px);border:1px solid var(--line);background:var(--surface);border-radius:9px;border-top:3px solid var(--blue)}
+.course-topics h2{font-size:clamp(21px,2vw,27px)}
+.course-topics ul{padding:0;margin:0;list-style:none;display:grid;gap:0}
+.course-topics li{position:relative;padding:10px 0 10px 17px;border-bottom:1px solid var(--line);color:var(--muted);font-size:16px;line-height:1.55}
+.course-topics li:last-child{border-bottom:0;padding-bottom:0}
+.course-topics li::before{content:"";position:absolute;left:0;top:20px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+@media(max-width:800px){.course-detail-grid{grid-template-columns:1fr;gap:30px}}
+@media(max-width:520px){.course-card-link{padding:17px 18px;min-height:64px;font-size:18px}.course-detail .course-detail-heading h1{font-size:clamp(32px,8.5vw,42px)}.course-detail-grid h2{font-size:25px}.course-topics h2{font-size:23px}}

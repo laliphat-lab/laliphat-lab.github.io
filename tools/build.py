@@ -69,7 +69,7 @@ class Page:
         navs = [('index.html#research',t('Research','งานวิจัย')),('contributions.html',t('Contributions','ผลงาน')),('people.html',t('People','ทีมวิจัย')),('facility.html',t('Lab Facility','เครื่องมือแล็บ')),('courses.html',t('Lecture Course','รายวิชา')),('internal.html','Lab Internal'),('index.html#contact',t('Contact','ติดต่อ'))]
         items = []
         for path,label in navs:
-            active = (self.route == path or (path.endswith('#research') and self.route.startswith('research/')))
+            active = (self.route == path or (path.endswith('#research') and self.route.startswith('research/')) or (path=='courses.html' and self.route.startswith('courses/')))
             items.append(f'<a href="{self.url(path)}"'+(' aria-current="page"' if active else '')+f'>{label}</a>')
         return f'''<a class="skip" href="#main">{t('Skip to content','ข้ามไปเนื้อหา')}</a><header class="site-head"><div class="wrap head-in">{self.brand()}
         <nav class="main-nav" id="navigation" aria-label="{t('Main navigation','เมนูหลัก')}">{''.join(items)}</nav>
@@ -222,8 +222,19 @@ class Page:
 
     def courses(self):
         t=self.t
-        courses=''.join(f'<li lang="en">{e(name)}</li>' for name in COURSES)
-        return f'''<div class="wrap inner-page course-page"><div class="page-intro"><h1>{t('Lecture Course','รายวิชา')}</h1></div><ul class="course-list">{courses}</ul></div>'''
+        entries=[]
+        for item in COURSES:
+            href=self.url('courses/'+item['id']+'.html')
+            entries.append(f'<li><a class="course-card-link" href="{e(href)}"><span lang="en">{e(item["title"])}</span>{arrow()}</a></li>')
+        return f'''<div class="wrap inner-page course-page"><div class="page-intro"><h1>{t('Lecture Course','รายวิชา')}</h1></div><ul class="course-list">{"".join(entries)}</ul></div>'''
+
+    def course(self,item):
+        t=self.t
+        topics=''.join(f'<li>{e(topic)}</li>' for topic in item['topics'][self.i])
+        return f'''<article class="wrap inner-page course-detail"><div class="breadcrumb">{link(self.url('courses.html'),t('All courses','รายวิชาทั้งหมด'),'back-link')}</div>
+        <header class="course-detail-heading"><h1 lang="en">{e(item['title'])}</h1></header>
+        <div class="course-detail-grid"><section class="course-description" aria-labelledby="course-description-title"><h2 id="course-description-title">{t('Course Description','คำอธิบายรายวิชา')}</h2><p>{e(item['description'][self.i])}</p></section>
+        <section class="course-topics" aria-labelledby="course-topics-title"><h2 id="course-topics-title">{t('Key Topics','หัวข้อสำคัญ')}</h2><ul>{topics}</ul></section></div></article>'''
 
     def internal(self):
         t=self.t
@@ -255,15 +266,19 @@ class Page:
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="{theme_color}">{alt_links}
-<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+'?v=20261222-courses'}"><script src="{self.asset('site.js')}" defer></script>{internal_head}</head>
+<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261222-course-details' if self.route=='courses.html' or self.route.startswith('courses/') else '?v=20261222-courses')}"><script src="{self.asset('site.js')}" defer></script>{internal_head}</head>
 <body class="{body_class}">{self.header()}<main id="main" tabindex="-1">{content}</main>{self.footer()}</body></html>'''
 
 def build():
     for language in ('en','th'):
-        routes=[('index.html',None),('contributions.html',None),('people.html',None),('facility.html',None),('courses.html',None),('internal.html',None)] + [('research/'+a['id']+'.html',a) for a in AREAS]
+        routes=[('index.html',None),('contributions.html',None),('people.html',None),('facility.html',None),('courses.html',None),('internal.html',None)] + [('research/'+a['id']+'.html',a) for a in AREAS] + [('courses/'+c['id']+'.html',c) for c in COURSES]
         for route,item in routes:
             p=Page(language,route)
-            if item:
+            if route.startswith('courses/'):
+                content=p.course(item)
+                title=item['title']+' | '+SITE['name']
+                description=item['description'][p.i]
+            elif item:
                 content = p.area(item)
                 title = item['title'][p.i]+' | '+SITE['name']
                 description = item['short'][p.i]
