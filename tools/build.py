@@ -130,7 +130,8 @@ class Page:
         highlights=[
             ('risk-perception', t('How a microrobot learns to navigate risk','หุ่นยนต์จิ๋วเรียนรู้ที่จะรับมือความเสี่ยงระหว่างนำทางได้อย่างไร')),
             ('squeezing-soft-robot',t('A soft robot that squeezes to release its cargo','หุ่นยนต์อ่อนนุ่มที่พับตัวเพื่อบีบปล่อยของเหลว')),
-            ('tiny-machines',t('Steering small objects in three dimensions','การควบคุมวัตถุขนาดเล็กให้เคลื่อนที่ในสามมิติ'))]
+            ('tiny-machines',t('Steering small objects in three dimensions','การควบคุมวัตถุขนาดเล็กให้เคลื่อนที่ในสามมิติ')),
+            ('enzyme-swarms',t('Enzyme–magnetite nanoparticle swarms for low-dose, fast thrombolysis','ฝูงอนุภาคนาโนแมกนีไทต์ร่วมกับเอนไซม์เพื่อสลายลิ่มเลือดอย่างรวดเร็วด้วยปริมาณยาต่ำ'))]
         features=[]
         for k,name in highlights:
             r=BY_ID[k]
