@@ -249,12 +249,16 @@ class Page:
                 title=e(video['title'])
                 source=video['url']
                 url=e(source if source.startswith(('https://','http://')) else self.relative(source))
-                if source.split('?')[0].lower().endswith(('.mp4','.webm','.ogg')):
-                    videos.append(f'<figure class="project-video"><video controls playsinline preload="metadata" src="{url}" aria-label="{title}"></video><figcaption>{title}</figcaption></figure>')
+                if video.get('drive_id'):
+                    drive_id=e(video['drive_id'])
+                    videos.append(f'<figure class="project-video project-video-embed"><iframe src="https://drive.google.com/file/d/{drive_id}/preview" title="{title}" loading="lazy" allow="fullscreen" allowfullscreen></iframe><figcaption><span>{title}</span><a href="{url}" target="_blank" rel="noopener noreferrer">{t("Open in Drive","เปิดใน Drive")}{arrow("out")}</a></figcaption></figure>')
+                elif source.split('?')[0].lower().endswith(('.mp4','.webm','.ogg')):
+                    videos.append(f'<figure class="project-video"><video controls muted playsinline preload="metadata" src="{url}" aria-label="{title}"></video><figcaption>{title}</figcaption></figure>')
                 else:
                     videos.append(f'<a class="project-video-link" href="{url}" target="_blank" rel="noopener noreferrer">{title}{arrow("out")}</a>')
             media=''.join(videos) if videos else f'<p class="project-video-empty">{t("Student project videos will be added here.","จะเพิ่มวิดีโอผลงานนักศึกษาในส่วนนี้")}</p>'
-            cards.append(f'<article class="term-project-year" id="term-project-{year}"><h3>{year}</h3><h4 lang="en">{e(project["topic"])}</h4><div class="term-project-videos">{media}</div></article>')
+            gallery_class=' project-video-gallery' if videos else ''
+            cards.append(f'<article class="term-project-year{gallery_class}" id="term-project-{year}"><h3>{year}</h3><h4 lang="en">{e(project["topic"])}</h4><div class="term-project-videos">{media}</div></article>')
         return f'<section class="term-projects" id="term-project" aria-labelledby="term-project-title"><h2 id="term-project-title">{t("Term Project","Term Project (โครงงานประจำรายวิชา)")}</h2><div class="term-project-grid">{"".join(cards)}</div></section>'
 
     def internal(self):
@@ -287,7 +291,7 @@ class Page:
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="{theme_color}">{alt_links}
-<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261222-term-project' if self.route in ('courses/introduction-to-robotics.html','courses/mechatronics.html') else '?v=20261222-course-details' if self.route=='courses.html' or self.route.startswith('courses/') else '?v=20261222-courses')}"><script src="{self.asset('site.js')}" defer></script>{internal_head}</head>
+<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261222-project-videos' if self.route in ('courses/introduction-to-robotics.html','courses/mechatronics.html','courses/intelligent-system-and-road-to-robotics.html') else '?v=20261222-course-details' if self.route=='courses.html' or self.route.startswith('courses/') else '?v=20261222-courses')}"><script src="{self.asset('site.js')}" defer></script>{internal_head}</head>
 <body class="{body_class}">{self.header()}<main id="main" tabindex="-1">{content}</main>{self.footer()}</body></html>'''
 
 def build():

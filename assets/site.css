@@ -486,3 +486,11 @@ html:lang(th) .eyebrow,html:lang(th) .view-tag,html:lang(th) .plate-top{letter-s
 .project-video-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--line);border-radius:6px;color:var(--blue);font-weight:600}
 .project-video-link:hover{background:#edf4fd}
 .term-project-grid:has(>.term-project-year:only-child){grid-template-columns:minmax(0,580px)}
+.term-project-grid:has(>.project-video-gallery){grid-template-columns:repeat(2,minmax(0,1fr))}
+.term-project-year.project-video-gallery{grid-column:1/-1}
+.project-video-gallery .term-project-videos{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:start;gap:20px}
+.project-video-embed{overflow:hidden}
+.project-video-embed iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#101b29;border-radius:6px}
+.project-video-embed figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--ink);font-size:14px}
+.project-video-embed figcaption a{font-size:12px;color:var(--blue);white-space:nowrap}
+@media(max-width:600px){.term-project-grid:has(>.project-video-gallery){grid-template-columns:1fr}.project-video-gallery .term-project-videos{grid-template-columns:1fr}}
