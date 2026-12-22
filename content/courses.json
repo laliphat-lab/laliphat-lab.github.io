@@ -242,5 +242,44 @@
         "videos": []
       }
     ]
+  },
+  {
+    "id": "medical-engineering-seminar",
+    "title": "Medical Engineering Seminar",
+    "description": [
+      "Takes a multidisciplinary approach to emerging technologies in medicine and biomedical engineering. Through literature review, case studies, seminar discussions and student presentations, the course explores how robotics, artificial intelligence, connected devices and personalized healthcare technologies can support diagnosis, treatment, rehabilitation and patient-centered care. Students examine technological opportunities, limitations, ethical considerations and the translation of engineering innovations into clinical applications.",
+      "ศึกษาความก้าวหน้าทางเทคโนโลยีการแพทย์และวิศวกรรมชีวการแพทย์ผ่านมุมมองสหวิทยาการ โดยใช้การทบทวนวรรณกรรม กรณีศึกษา การอภิปรายสัมมนา และการนำเสนอของนักศึกษา เพื่อทำความเข้าใจการประยุกต์ใช้หุ่นยนต์ ปัญญาประดิษฐ์ อุปกรณ์เชื่อมต่อ และเทคโนโลยีสุขภาพเฉพาะบุคคลในการวินิจฉัย การรักษา การฟื้นฟู และการดูแลผู้ป่วยเป็นศูนย์กลาง พร้อมพิจารณาโอกาส ข้อจำกัด จริยธรรม และการนำผลงานวิศวกรรมไปใช้ในทางคลินิก"
+    ],
+    "topics": [
+      [
+        "Evolution of medicine and Medicine 5.0",
+        "Emerging biomedical engineering and medical robotics technologies",
+        "AI, digital health and personalized patient-centered care",
+        "Literature review, critical discussion and seminar presentations"
+      ],
+      [
+        "วิวัฒนาการทางการแพทย์และ Medicine 5.0",
+        "เทคโนโลยีเกิดใหม่ด้านวิศวกรรมชีวการแพทย์และหุ่นยนต์ทางการแพทย์",
+        "ปัญญาประดิษฐ์ สุขภาพดิจิทัล และการดูแลผู้ป่วยเฉพาะบุคคล",
+        "การทบทวนวรรณกรรม การอภิปรายเชิงวิพากษ์ และการนำเสนอสัมมนา"
+      ]
+    ],
+    "term_projects": [
+      {
+        "year": 2026,
+        "topic": "Medicine 5.0",
+        "videos": []
+      },
+      {
+        "year": 2025,
+        "topic": "Medicine 5.0",
+        "videos": []
+      },
+      {
+        "year": 2024,
+        "topic": "Emerging Technology in Biomedical Engineering",
+        "videos": []
+      }
+    ]
   }
 ]
