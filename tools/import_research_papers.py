@@ -2,9 +2,9 @@
 
 Install cryptography; run from a terminal:
     python tools/import_research_papers.py /private/reviewed-papers.csv
-Required columns: category,year,title,journal,doi,summary_en,summary_th,
-rank_system,rank_year,rank_quartile,rank_url
-Each row must include independently checked Q1 status and an original summary.
+Required columns: category,year,title,journal,publisher,doi,summary_en,summary_th,
+scopus_year,scopus_quartile,scopus_url,jcr_year,jcr_quartile,jcr_url
+Each row must include independently checked CiteScore or JCR Q1 status and an original summary. Either complete ranking may be omitted when unverified. Elsevier and MDPI are excluded.
 The importer validates structure, not the accuracy of bibliographic or ranking claims.
 No plaintext data or password is written to the repository.
 """
@@ -23,8 +23,8 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 ROOT = Path(__file__).resolve().parents[1]
 VAULT = ROOT / "assets" / "internal-content.v1.json"
-REQUIRED = {"category", "year", "title", "journal", "doi", "summary_en", "summary_th",
-            "rank_system", "rank_year", "rank_quartile", "rank_url"}
+BASE = {"category", "year", "title", "journal", "publisher", "doi", "summary_en", "summary_th"}
+REQUIRED = BASE | {f"{system}_{field}" for system in ("scopus", "jcr") for field in ("year", "quartile", "url")}
 DOI = re.compile(r"^10\.\d{4,9}/\S+$", re.I)
 
 def main():
@@ -46,6 +46,8 @@ def main():
     except Exception:
         parser.error("Unable to decrypt vault with the current password.")
     archive = data["researchPapers"]
+    if archive.get("version") != 2:
+        parser.error("Archive must be migrated to version 2 first.")
     categories = {c["id"]: c for c in archive["categories"]}
     index = {cid: {p["doi"].lower(): p for p in c["papers"]} for cid,c in categories.items()}
     changes = 0
@@ -56,18 +58,30 @@ def main():
         for i, raw in enumerate(reader, 2):
             row = {k: (raw.get(k) or "").strip() for k in REQUIRED}
             try:
-                year, rank_year = int(row["year"]), int(row["rank_year"])
+                year = int(row["year"])
                 doi = row["doi"].removeprefix("https://doi.org/").removeprefix("http://doi.org/")
-                rank = urlparse(row["rank_url"])
-                if (not all(row.values()) or row["category"] not in categories or
-                    not 2010 <= year <= date.today().year or not 1999 <= rank_year <= date.today().year or
-                    not DOI.fullmatch(doi) or row["rank_quartile"] != "Q1" or
-                    row["rank_system"] not in {"SJR", "JCR"} or rank.scheme != "https" or not rank.netloc):
-                    raise ValueError("invalid category, date, DOI, ranking or empty field")
-                p = {"title": row["title"], "year": year, "journal": row["journal"], "doi": doi,
+                if (not all(row[k] for k in BASE) or row["category"] not in categories or
+                    not 2010 <= year <= date.today().year or not DOI.fullmatch(doi)):
+                    raise ValueError("invalid category, date, DOI or empty field")
+                if re.search(r"elsevier|mdpi|cell press|academic press|pergamon", row["publisher"], re.I) or doi.lower().startswith(("10.1016/", "10.3390/")):
+                    raise ValueError("excluded publisher: Elsevier or MDPI")
+                rankings = {}
+                for key_, system, metric in (("scopus", "Scopus", "CiteScore"), ("jcr", "JCR", "JIF")):
+                    y, q, u = (row[f"{key_}_{field}"] for field in ("year", "quartile", "url"))
+                    if not any((y, q, u)):
+                        rankings[key_] = None
+                        continue
+                    rank_url = urlparse(u)
+                    rank_year = int(y)
+                    if not (1999 <= rank_year <= date.today().year and q in {"Q1", "Q2", "Q3", "Q4"} and rank_url.scheme == "https" and rank_url.netloc):
+                        raise ValueError("invalid ranking evidence")
+                    rankings[key_] = {"system": system, "metric": metric, "year": rank_year, "quartile": q, "url": u}
+                if not any(r and r["quartile"] == "Q1" for r in rankings.values()):
+                    raise ValueError("requires Scopus CiteScore Q1 or JCR JIF Q1")
+                p = {"title": row["title"], "year": year, "journal": row["journal"], "publisher": row["publisher"], "doi": doi,
                      "url": "https://doi.org/" + doi,
                      "summary": {"en": row["summary_en"], "th": row["summary_th"]},
-                     "rank": {"system": row["rank_system"], "year": rank_year, "quartile": "Q1", "url": row["rank_url"]}}
+                     "rankings": rankings}
                 index[row["category"]][doi.lower()] = p
                 changes += 1
             except ValueError as exc:

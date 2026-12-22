@@ -14,7 +14,7 @@
 .papers-category[aria-pressed="true"]{color:white;background:#173981;border-color:#173981}
 .papers-category-count{font-size:12px;flex:none;min-width:24px;text-align:center;background:#dae5f0;border-radius:12px;padding:3px 5px;color:#244d69}
 .papers-category[aria-pressed="true"] .papers-category-count{background:#ffffff29;color:white}
-.papers-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:12px;margin-bottom:20px}
+.papers-controls{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.6fr) minmax(0,1fr);gap:12px;margin-bottom:20px}
 .papers-field{display:grid;gap:6px;font-size:12px;font-weight:700;color:#344a60}
 .papers-field input,.papers-field select{border:1px solid #b9c9d8;border-radius:7px;background:white;color:#142335;padding:11px 10px;min-height:45px;width:100%;font-size:15px;min-width:0}
 .papers-result-heading{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:7px;margin-bottom:14px}
@@ -41,3 +41,5 @@
 .papers-category:focus-visible,.papers-page-button:focus-visible,.papers-field input:focus-visible,.papers-field select:focus-visible{outline:2px solid #3167bd;outline-offset:2px}
 @media(max-width:780px){.papers-layout{grid-template-columns:1fr;gap:20px}.papers-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.papers-category{min-height:48px}}
 @media(max-width:420px){.papers-heading{align-items:flex-start;gap:10px}.papers-total strong{font-size:25px}.papers-total span{font-size:10px}.papers-controls{grid-template-columns:1fr}.papers-card{padding:13px}.papers-category{font-size:12px;padding:8px;line-height:1.3}.papers-heading p{font-size:12px}.papers-archive{margin-top:20px}.internal-unlocked{padding:19px 15px}}
+
+.papers-publisher{color:#687f91;font-size:11px}.papers-rank[data-quartile="Q2"],.papers-rank[data-quartile="Q3"],.papers-rank[data-quartile="Q4"]{border-color:#e6c78d;background:#fff8e8;color:#805b20}.papers-rank-unverified{border-color:#ccd5df;background:#f1f4f7;color:#526476}@media(max-width:600px){.papers-controls{grid-template-columns:1fr 1fr}.papers-controls .papers-field:first-child{grid-column:1/-1}}@media(max-width:420px){.papers-controls{grid-template-columns:1fr}}

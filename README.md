@@ -57,19 +57,19 @@ python tools/build.py
 
 ### Research Papers — bulk bibliography
 
-Lab Internal → Research Papers มีคลังบทความวารสารแยกเป็น 7 หมวด (milli/micro/nano, small-scale, humanoid, quadruped, biomimetic soft robotics, soft gripper, Edge AI wearables) พร้อมการค้นหา กรองปี และแบ่งหน้า 25 รายการ เรียงปีใหม่ไปเก่า ข้อมูลทุกหมวดอยู่ใน vault ที่เข้ารหัส ไม่อยู่ใน JavaScript หรือ HTML สาธารณะ
+Lab Internal → Research Papers มีคลังบทความวารสารแยกเป็น 7 หมวด (milli/micro/nano, small-scale, humanoid, quadruped, biomimetic soft robotics, soft gripper, Edge AI wearables) พร้อมการค้นหา กรองปี กรอง Scopus Q1 / JCR Q1 / Q1 ทั้งสองฐาน และแบ่งหน้า 25 รายการ เรียงปีใหม่ไปเก่า ข้อมูลทุกหมวดอยู่ใน vault ที่เข้ารหัส ไม่อยู่ใน JavaScript หรือ HTML สาธารณะ
 
-คลังชุดแรกเป็นรายการตรวจสอบรายบทความจากหน้าสำนักพิมพ์/PubMed และ SJR 2025 (best quartile) ไม่ใช่การดึงผลทั้งหมดจากฐานข้อมูล และไม่อ้างว่า Q1 ในปีตีพิมพ์ หากต้องการใช้ Q1 รายปี ให้ตรวจสอบจาก [SCImago](https://www.scimagojr.com/journalrank.php) หรือ JCR สำหรับปีนั้น แยกปีของหลักฐานอันดับออกจากปีตีพิมพ์
+คลังฉบับขยายไม่รวมบทความ Elsevier หรือ MDPI และรับวารสาร Q1 อย่างน้อยหนึ่งฐานใน Scopus (CiteScore) หรือ JCR (JIF) โดยแสดงอันดับที่ดีที่สุดพร้อมปีอ้างอิงและลิงก์หลักฐานแยกกัน (ส่วนใหญ่ปี 2025) ข้อมูลอันดับได้จากแหล่งอ้างอิงสาธารณะ ไม่ใช่การส่งออกโดยตรงจากฐานสมาชิก และไม่ได้ยืนยันอันดับในปีตีพิมพ์ของแต่ละบทความ คลังยังไม่ใช่การรวบรวมแบบครบถ้วนทั้งสองฐาน
 
 สำหรับคลังหลายพันรายการ ให้ค้นใน Scopus, Web of Science หรือ [OpenAlex](https://docs.openalex.org/api-entities/works) แบบแบ่งตามหมวดและช่วงปี 2010–ปัจจุบัน ส่งออกชื่อเรื่อง DOI วารสาร ISSN ปีตีพิมพ์ และบทคัดย่อ, กรองเฉพาะ journal article/review, ตรวจ Q1 จากตารางวารสารตาม ISSN และปีที่เลือก, ตรวจความตรงหมวด และจัดทำสรุปใหม่หนึ่งบรรทัดต่อบทความทั้งสองภาษา สำหรับ Edge AI ให้เน้นการประมวลผลบนอุปกรณ์สวมใส่หรืออุปกรณ์พกพา (รวมงานพื้นฐานด้านการนำทางและการรับรู้ของ wearable) ไม่ใช่เพียงเซนเซอร์ที่อัปโหลดข้อมูลไปประมวลผลภายนอก
 
 ตัวนำเข้า CSV รองรับการเพิ่ม/แก้ไขรายการโดย DOI แบบ batch และการจัดหมวดซ้ำหากบทความเกี่ยวข้องหลายสาขา คลังจะนับจำนวนบทความไม่ซ้ำใน All papers โดยอัตโนมัติ
 
 ```
-category,year,title,journal,doi,summary_en,summary_th,rank_system,rank_year,rank_quartile,rank_url
+category,year,title,journal,publisher,doi,summary_en,summary_th,scopus_year,scopus_quartile,scopus_url,jcr_year,jcr_quartile,jcr_url
 ```
 
-category ใช้ `micro`, `small`, `humanoid`, `quadruped`, `soft-biomimetic`, `soft-gripper`, `wearable`; rank_system ใช้ SJR หรือ JCR; rank_quartile ต้องเป็น Q1; rank_url ต้องเป็น HTTPS และเชื่อมไปหลักฐานอันดับที่ตรวจสอบได้ ตัวนำเข้าไม่ตรวจสอบความถูกต้องของหลักฐานทางวิชาการเอง
+category ใช้ `micro`, `small`, `humanoid`, `quadruped`, `soft-biomimetic`, `soft-gripper`, `wearable`; ต้องมีอันดับ Q1 จาก Scopus (CiteScore) หรือ JCR (JIF) อย่างน้อยหนึ่งฐาน; แต่ละฐานระบุปี ควอไทล์ (Q1–Q4) และ URL HTTPS ของหลักฐาน หรือเว้นครบทั้งสามช่องหากยังไม่ยืนยัน; ไม่รับสำนักพิมพ์ Elsevier หรือ MDPI ตัวนำเข้าไม่ตรวจสอบความถูกต้องของหลักฐานทางวิชาการเอง
 
 ```sh
 python tools/import_research_papers.py /path/outside/repo/reviewed-papers.csv
