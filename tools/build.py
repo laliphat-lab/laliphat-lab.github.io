@@ -138,6 +138,15 @@ class Page:
         metadata=' · '.join(e(v) for v in (tag,record['venue']) if v)
         authors=f'<p class="authors" lang="en">{e(record["authors"])}</p>' if record['authors'] else ''
         summary=f'<p class="authors">{e(record["summary"][self.i])}</p>' if record.get('summary') else ''
+        graphic=record.get('graphic')
+        if graphic:
+            graphic_path=self.asset(graphic['image'])
+            caption=graphic['caption'][self.i]
+            image=self.img(graphic['image'],caption,cls='graphical-abstract-image',dims='width="760" height="500"')
+            return f'''<article class="record has-graphic" id="{e(record['id'])}" data-record data-type="{e(record['type'])}">
+            <div class="record-body"><p class="record-meta"><span class="record-year">{e(year)}</span> · {metadata}</p><h2 lang="en">{e(title)}</h2>{authors}{summary}
+            {link(record['link'],label,'record-link','out')}</div>
+            <figure class="record-graphic"><a class="graphic-open" href="{e(graphic_path)}" target="_blank" rel="noopener noreferrer" aria-label="{e(t('View graphical abstract: ','ดูภาพสรุปงานวิจัย: ')+title)}">{image}<span class="graphic-enlarge" aria-hidden="true">↗</span></a><figcaption>{e(caption)}</figcaption></figure></article>'''
         return f'''<article class="record" id="{e(record['id'])}" data-record data-type="{e(record['type'])}">
         <span class="record-year">{e(year)}</span><div><p class="record-meta">{metadata}</p><h2 lang="en">{e(title)}</h2>{authors}{summary}</div>
         {link(record['link'],label,'record-link','out')}</article>'''
@@ -153,6 +162,7 @@ class Page:
         <div class="search-input"><span aria-hidden="true" class="lens"></span><input type="search" id="record-search" placeholder="{t('Title, author, venue or year','ชื่อผลงาน ผู้แต่ง วารสาร หรือปี ค.ศ.')}" autocomplete="off"></div></div>
         <div class="filters" role="group" aria-label="{t('Contribution type','ประเภทผลงาน')}">{buttons}</div></div>
         <p class="result-count" role="status" aria-live="polite" data-result-count data-one="{t('record','รายการ')}" data-many="{t('records','รายการ')}">{len(records)} {t('records','รายการ')}</p>
+        <p class="graphic-note">{t('Graphical abstracts are original conceptual illustrations of the research, rather than official publisher figures.','ภาพสรุปงานวิจัยเป็นภาพแนวคิดที่สร้างขึ้นเพื่ออธิบายงาน ไม่ใช่ภาพต้นฉบับจากสำนักพิมพ์')}</p>
         <div class="records">{''.join(self.record_row(r) for r in records)}</div><div class="no-results" hidden><p>{t('No records match your search.','ไม่พบผลงานที่ตรงกับคำค้นและประเภทที่เลือก')}</p><button type="button" class="text-link" data-clear>{t('Clear search and filters','ล้างคำค้นและตัวกรอง')}</button></div></div>'''
 
     def area(self, item):
@@ -300,7 +310,7 @@ class Page:
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="{theme_color}">{alt_links}
-<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261222-project-videos' if self.route in ('courses/introduction-to-robotics.html','courses/mechatronics.html','courses/intelligent-system-and-road-to-robotics.html') else '?v=20261222-course-details' if self.route=='courses.html' or self.route.startswith('courses/') else '?v=20261222-courses')}"><script src="{self.asset('site.js')}" defer></script>{internal_head}</head>
+<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261223-graphical-abstracts' if self.route=='contributions.html' else '?v=20261222-project-videos' if self.route in ('courses/introduction-to-robotics.html','courses/mechatronics.html','courses/intelligent-system-and-road-to-robotics.html') else '?v=20261222-course-details' if self.route=='courses.html' or self.route.startswith('courses/') else '?v=20261222-courses')}"><script src="{self.asset('site.js')}" defer></script>{internal_head}</head>
 <body class="{body_class}">{self.header()}<main id="main" tabindex="-1">{content}</main>{self.footer()}</body></html>'''
 
 def build():

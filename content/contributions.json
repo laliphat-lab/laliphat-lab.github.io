@@ -11,7 +11,14 @@
     "summary": [
       "A Raspberry Pi-based wearable headband combines machine vision, face recognition, text-to-speech and obstacle sensing to assist people with visual impairments.",
       "พัฒนาอุปกรณ์สวมศีรษะบน Raspberry Pi ที่ใช้การประมวลผลภาพ การจดจำใบหน้า การอ่านออกเสียงข้อความ และการตรวจจับสิ่งกีดขวาง เพื่อช่วยเหลือผู้พิการทางสายตา"
-    ]
+    ],
+    "graphic": {
+      "image": "graphical-abstracts/wearable-assistive-vision.webp",
+      "caption": [
+        "Wearable vision: camera, onboard recognition and auditory feedback for faces, text and obstacles.",
+        "อุปกรณ์สวมศีรษะประมวลผลภาพเพื่อจดจำใบหน้า อ่านข้อความ และแจ้งเตือนสิ่งกีดขวางผ่านเสียง"
+      ]
+    }
   },
   {
     "id": "risk-perception",
@@ -22,7 +29,14 @@
     "venue": "IEEE Access",
     "doi": "10.1109/ACCESS.2026.3686841",
     "link": "https://doi.org/10.1109/ACCESS.2026.3686841",
-    "source": "publisher"
+    "source": "publisher",
+    "graphic": {
+      "image": "graphical-abstracts/risk-perception.webp",
+      "caption": [
+        "Vision-based environmental risk assessment and learning-driven microrobot navigation.",
+        "การประเมินความเสี่ยงด้วยการรับรู้ภาพและการเรียนรู้เพื่อควบคุมการนำทางหุ่นยนต์จิ๋ว"
+      ]
+    }
   },
   {
     "id": "soft-film",
@@ -33,7 +47,14 @@
     "venue": "Engineered Science",
     "doi": "10.30919/es1135",
     "link": "https://doi.org/10.30919/es1135",
-    "source": "publisher"
+    "source": "publisher",
+    "graphic": {
+      "image": "graphical-abstracts/soft-film.webp",
+      "caption": [
+        "Magnetic moment orientation and strength shape the swimming deformation of flexible milli-films.",
+        "ทิศทางและความเข้มของโมเมนต์แม่เหล็กกำหนดรูปแบบการเปลี่ยนรูปร่างของฟิล์มหุ่นยนต์ขนาดมิลลิเมตร"
+      ]
+    }
   },
   {
     "id": "tiny-machines",
@@ -44,7 +65,14 @@
     "venue": "Energies",
     "doi": "10.3390/en17051155",
     "link": "https://doi.org/10.3390/en17051155",
-    "source": "publisher"
+    "source": "publisher",
+    "graphic": {
+      "image": "graphical-abstracts/tiny-machines.webp",
+      "caption": [
+        "Eight electromagnetic solenoids convert electrical energy into controlled 3D motion of small magnetic matter.",
+        "ขดลวดแม่เหล็กไฟฟ้าแปดชุดเปลี่ยนพลังงานไฟฟ้าเป็นการเคลื่อนที่สามมิติของวัตถุแม่เหล็กขนาดเล็ก"
+      ]
+    }
   },
   {
     "id": "soft-milli",
@@ -55,7 +83,14 @@
     "venue": "Mechatronic Systems and Control",
     "doi": "10.2316/J.2023.201-0306",
     "link": "https://doi.org/10.2316/J.2023.201-0306",
-    "source": "publisher"
+    "source": "publisher",
+    "graphic": {
+      "image": "graphical-abstracts/soft-milli.webp",
+      "caption": [
+        "Dynamic magnetic fields drive traveling body waves in a compliant swimming milli-robot.",
+        "สนามแม่เหล็กพลวัตทำให้หุ่นยนต์อ่อนนุ่มขนาดมิลลิเมตรเกิดคลื่นตามลำตัวเพื่อว่ายน้ำ"
+      ]
+    }
   },
   {
     "id": "enzyme-swarms",
@@ -66,7 +101,14 @@
     "venue": "Small",
     "doi": "10.1002/smll.202202848",
     "link": "https://doi.org/10.1002/smll.202202848",
-    "source": "publisher"
+    "source": "publisher",
+    "graphic": {
+      "image": "graphical-abstracts/enzyme-swarms.webp",
+      "caption": [
+        "Enzyme-functionalized magnetite particles swarm, spin and apply enzymatic and mechanical action to a clot.",
+        "อนุภาคแมกนีไทต์ที่มีเอนไซม์รวมฝูงและหมุนเพื่อออกฤทธิ์ทางเอนไซม์ร่วมกับแรงกลต่อก้อนลิ่มเลือด"
+      ]
+    }
   },
   {
     "id": "swarm-transport",
@@ -77,7 +119,14 @@
     "venue": "IEEE Robotics and Automation Letters",
     "doi": "10.1109/LRA.2021.3068978",
     "link": "https://doi.org/10.1109/LRA.2021.3068978",
-    "source": "publisher"
+    "source": "publisher",
+    "graphic": {
+      "image": "graphical-abstracts/swarm-transport.webp",
+      "caption": [
+        "Magnetic swarm-generated vortices capture and transport free thrombolytic molecules toward a clot.",
+        "กระแสหมุนวนจากฝูงอนุภาคแม่เหล็กกักและพาโมเลกุลสารสลายลิ่มเลือดไปยังเป้าหมาย"
+      ]
+    }
   },
   {
     "id": "helical-control",
@@ -88,7 +137,14 @@
     "venue": "IEEE Transactions on Automation Science and Engineering",
     "doi": "10.1109/TASE.2020.3006131",
     "link": "https://doi.org/10.1109/TASE.2020.3006131",
-    "source": "publisher"
+    "source": "publisher",
+    "graphic": {
+      "image": "graphical-abstracts/helical-control.webp",
+      "caption": [
+        "Autonomous 3D planning and online compensation guide a helical microswimmer through a confined environment.",
+        "การวางแผนเส้นทางสามมิติและชดเชยแบบออนไลน์เพื่อนำทางหุ่นยนต์จิ๋วทรงเกลียวในพื้นที่จำกัด"
+      ]
+    }
   },
   {
     "id": "soft-tail",
@@ -99,7 +155,14 @@
     "venue": "IEEE/ASME Transactions on Mechatronics",
     "doi": "10.1109/TMECH.2020.2988718",
     "link": "https://doi.org/10.1109/TMECH.2020.2988718",
-    "source": "publisher"
+    "source": "publisher",
+    "graphic": {
+      "image": "graphical-abstracts/soft-tail.webp",
+      "caption": [
+        "A triangular head and compliant tail generate fish-inspired lateral undulation under a magnetic field.",
+        "ส่วนหัวสามเหลี่ยมและหางอ่อนนุ่มสร้างการโบกด้านข้างเลียนแบบปลาเมื่อได้รับสนามแม่เหล็ก"
+      ]
+    }
   },
   {
     "id": "hybrid-coils",
@@ -110,7 +173,14 @@
     "venue": "Energies",
     "doi": "10.3390/en13040911",
     "link": "https://doi.org/10.3390/en13040911",
-    "source": "publisher"
+    "source": "publisher",
+    "graphic": {
+      "image": "graphical-abstracts/hybrid-coils.webp",
+      "caption": [
+        "Optimized nested electromagnetic coils create a large, accessible homogeneous-field workspace.",
+        "การจัดเรียงขดลวดแม่เหล็กไฟฟ้าที่เหมาะสมเพื่อสร้างพื้นที่ทำงานขนาดใหญ่และสนามแม่เหล็กสม่ำเสมอ"
+      ]
+    }
   },
   {
     "id": "magnetic-strength",
@@ -121,7 +191,14 @@
     "venue": "International Journal of Robotics and Automation",
     "doi": "10.2316/J.2020.206-0300",
     "link": "https://doi.org/10.2316/J.2020.206-0300",
-    "source": "publisher"
+    "source": "publisher",
+    "graphic": {
+      "image": "graphical-abstracts/magnetic-strength.webp",
+      "caption": [
+        "Nonuniform magnetization strength and orientation produce distinct deformation and flapping mechanisms.",
+        "ความเข้มและทิศทางแม่เหล็กที่ไม่สม่ำเสมอทำให้เกิดกลไกการเปลี่ยนรูปและการโบกที่แตกต่างกัน"
+      ]
+    }
   },
   {
     "id": "film-servo",
@@ -132,7 +209,14 @@
     "venue": "IEEE Robotics and Automation Letters",
     "doi": "10.1109/LRA.2019.2931234",
     "link": "https://doi.org/10.1109/LRA.2019.2931234",
-    "source": "publisher"
+    "source": "publisher",
+    "graphic": {
+      "image": "graphical-abstracts/film-servo.webp",
+      "caption": [
+        "Camera-based feedback guides a miniature magnetic film along an arbitrary 3D path.",
+        "การป้อนกลับจากกล้องนำทางหุ่นยนต์ฟิล์มแม่เหล็กขนาดเล็กให้ติดตามเส้นทางสามมิติ"
+      ]
+    }
   },
   {
     "id": "sign-ai",
@@ -142,7 +226,14 @@
     "authors": "Laliphat M., Supattra P., Kitti W., Pramin A.",
     "venue": "KKU Research Journal",
     "link": "https://sites.google.com/view/laliphatlab/contributions",
-    "source": "archive"
+    "source": "archive",
+    "graphic": {
+      "image": "graphical-abstracts/sign-ai.webp",
+      "caption": [
+        "Conceptual illustration of AI-enabled Thai Sign Language recognition.",
+        "ภาพแนวคิดการใช้ปัญญาประดิษฐ์เพื่อรู้จำภาษามือไทย"
+      ]
+    }
   },
   {
     "id": "squeezing-soft-robot",
@@ -153,7 +244,14 @@
     "venue": "CoDIT · International Conference on Control, Decision and Information Technologies",
     "doi": "10.1109/CoDIT70676.2026.11630834",
     "link": "https://doi.org/10.1109/CoDIT70676.2026.11630834",
-    "source": "publisher"
+    "source": "publisher",
+    "graphic": {
+      "image": "graphical-abstracts/squeezing-soft-robot.webp",
+      "caption": [
+        "A square soft magnetic capsule steers in fluid, folds under a field and releases a liquid payload on demand.",
+        "แคปซูลแม่เหล็กอ่อนนุ่มทรงสี่เหลี่ยมเคลื่อนที่ในของไหลและพับตัวด้วยสนามแม่เหล็กเพื่อปล่อยสารตามต้องการ"
+      ]
+    }
   },
   {
     "id": "swimming-moments",
@@ -164,7 +262,14 @@
     "venue": "CoDIT · International Conference on Control, Decision and Information Technologies",
     "doi": "10.1109/CoDIT58514.2023.10284243",
     "link": "https://doi.org/10.1109/CoDIT58514.2023.10284243",
-    "source": "publisher"
+    "source": "publisher",
+    "graphic": {
+      "image": "graphical-abstracts/swimming-moments.webp",
+      "caption": [
+        "Different magnetic moment patterns create different bending and swimming responses in soft milli-robots.",
+        "รูปแบบโมเมนต์แม่เหล็กที่แตกต่างกันทำให้เกิดการงอและลักษณะการว่ายน้ำที่แตกต่างกัน"
+      ]
+    }
   },
   {
     "id": "soft-noninvasive",
@@ -175,7 +280,14 @@
     "venue": "CoDIT · International Conference on Control, Decision and Information Technologies",
     "doi": "10.1109/CoDIT55151.2022.9804108",
     "link": "https://doi.org/10.1109/CoDIT55151.2022.9804108",
-    "source": "publisher"
+    "source": "publisher",
+    "graphic": {
+      "image": "graphical-abstracts/soft-noninvasive.webp",
+      "caption": [
+        "Untethered magnetic propulsion enables a compliant small robot to swim in a confined fluid model.",
+        "การขับเคลื่อนด้วยสนามแม่เหล็กแบบไร้สายทำให้หุ่นยนต์อ่อนนุ่มขนาดเล็กว่ายในแบบจำลองพื้นที่จำกัดได้"
+      ]
+    }
   },
   {
     "id": "swarm-icra",
@@ -185,7 +297,14 @@
     "authors": "L. Manamanchaiyaporn, X. Tang, Y. Zheng, X. Yan",
     "venue": "ICRA · IEEE International Conference on Robotics and Automation",
     "link": "https://sites.google.com/view/laliphatlab/contributions",
-    "source": "archive"
+    "source": "archive",
+    "graphic": {
+      "image": "graphical-abstracts/swarm-icra.webp",
+      "caption": [
+        "Collective swirling flow concentrates and carries free drug molecules toward a thrombus.",
+        "กระแสหมุนวนของฝูงรวบรวมและพาโมเลกุลยาที่เป็นอิสระไปยังลิ่มเลือด"
+      ]
+    }
   },
   {
     "id": "film-iros",
@@ -195,7 +314,14 @@
     "authors": "C. Huang, T. Xu, J. Liu, L. Manamanchaiyaporn, X. Wu",
     "venue": "IROS · IEEE/RSJ International Conference on Intelligent Robots and Systems",
     "link": "https://sites.google.com/view/laliphatlab/contributions",
-    "source": "archive"
+    "source": "archive",
+    "graphic": {
+      "image": "graphical-abstracts/film-iros.webp",
+      "caption": [
+        "Visual feedback and trajectory correction for 3D swimming of a magnetic soft film.",
+        "การป้อนกลับจากภาพและการแก้ไขเส้นทางการว่ายสามมิติของฟิล์มแม่เหล็กอ่อนนุ่ม"
+      ]
+    }
   },
   {
     "id": "lotus-fiber",
@@ -206,7 +332,14 @@
     "venue": "ICARCV · International Conference on Control, Automation, Robotics and Vision",
     "doi": "10.1109/ICARCV.2018.8581209",
     "link": "https://doi.org/10.1109/ICARCV.2018.8581209",
-    "source": "publisher"
+    "source": "publisher",
+    "graphic": {
+      "image": "graphical-abstracts/lotus-fiber.webp",
+      "caption": [
+        "Lotus-root fibers form soft helical microswimmers when coated with magnetic particles and driven by rotating gradient fields.",
+        "เส้นใยรากบัวเคลือบอนุภาคแม่เหล็กเป็นหุ่นยนต์จิ๋วทรงเกลียวอ่อนนุ่มที่ขับเคลื่อนด้วยสนามแม่เหล็กเกรเดียนต์หมุน"
+      ]
+    }
   },
   {
     "id": "hybrid-iros",
@@ -217,7 +350,14 @@
     "venue": "IROS · IEEE/RSJ International Conference on Intelligent Robots and Systems",
     "doi": "10.1109/IROS.2017.8202186",
     "link": "https://doi.org/10.1109/IROS.2017.8202186",
-    "source": "publisher"
+    "source": "publisher",
+    "graphic": {
+      "image": "graphical-abstracts/hybrid-iros.webp",
+      "caption": [
+        "Large-workspace electromagnetic actuation for the concept of magnetic manipulation within a human-head phantom.",
+        "ระบบขับเคลื่อนแม่เหล็กไฟฟ้าที่มีพื้นที่ทำงานขนาดใหญ่สำหรับแนวคิดการควบคุมวัตถุจิ๋วภายในแบบจำลองศีรษะมนุษย์"
+      ]
+    }
   },
   {
     "id": "sign-hand-2006",
@@ -227,7 +367,14 @@
     "authors": "Laliphat M., Supattra P., Kitti W., Pramin A.",
     "venue": "20th National Mechanical Engineering Conference, Thailand",
     "link": "https://sites.google.com/view/laliphatlab/contributions",
-    "source": "archive"
+    "source": "archive",
+    "graphic": {
+      "image": "graphical-abstracts/sign-hand-2006.webp",
+      "caption": [
+        "Conceptual robotic hand actuation for Thai Sign Language communication.",
+        "ภาพแนวคิดการขับเคลื่อนมือหุ่นยนต์เพื่อการสื่อสารภาษามือไทย"
+      ]
+    }
   },
   {
     "id": "magnetic-force",
@@ -237,7 +384,14 @@
     "authors": "",
     "venue": "",
     "link": "https://sites.google.com/view/laliphatlab/contributions",
-    "source": "archive"
+    "source": "archive",
+    "graphic": {
+      "image": "graphical-abstracts/magnetic-force.webp",
+      "caption": [
+        "Magnetic field gradients exert directional forces on small magnetic objects.",
+        "สนามแม่เหล็กเกรเดียนต์สร้างแรงที่มีทิศทางต่อวัตถุแม่เหล็กขนาดเล็ก"
+      ]
+    }
   },
   {
     "id": "anisotropic-film",
@@ -247,7 +401,14 @@
     "authors": "",
     "venue": "",
     "link": "https://sites.google.com/view/laliphatlab/contributions",
-    "source": "archive"
+    "source": "archive",
+    "graphic": {
+      "image": "graphical-abstracts/anisotropic-film.webp",
+      "caption": [
+        "Directional magnetic properties control the preferred bending of a soft robotic film.",
+        "สมบัติแม่เหล็กที่ขึ้นกับทิศทางกำหนดแนวการงอของฟิล์มหุ่นยนต์อ่อนนุ่ม"
+      ]
+    }
   },
   {
     "id": "hybrid-prototype",
@@ -257,7 +418,14 @@
     "authors": "",
     "venue": "",
     "link": "https://sites.google.com/view/laliphatlab/contributions",
-    "source": "archive"
+    "source": "archive",
+    "graphic": {
+      "image": "graphical-abstracts/hybrid-prototype.webp",
+      "caption": [
+        "Conceptual rendering of a large-bore nested electromagnetic coil apparatus.",
+        "ภาพแนวคิดต้นแบบระบบขดลวดแม่เหล็กไฟฟ้าที่มีช่องเปิดขนาดใหญ่"
+      ]
+    }
   },
   {
     "id": "octa-coils",
@@ -267,7 +435,14 @@
     "authors": "",
     "venue": "",
     "link": "https://sites.google.com/view/laliphatlab/contributions",
-    "source": "archive"
+    "source": "archive",
+    "graphic": {
+      "image": "graphical-abstracts/octa-coils.webp",
+      "caption": [
+        "Eight double-loop solenoids arranged around a workspace for magnetic micro/nanomanipulation.",
+        "ขดลวดโซลินอยด์สองวงแปดชุดจัดวางรอบพื้นที่ทำงานเพื่อควบคุมวัตถุระดับไมโครและนาโน"
+      ]
+    }
   },
   {
     "id": "sign-education",
@@ -277,7 +452,14 @@
     "authors": "",
     "venue": "The 9th Bureau of Special Education, Khon Kaen, Thailand",
     "link": "https://sites.google.com/view/laliphatlab/contributions",
-    "source": "archive"
+    "source": "archive",
+    "graphic": {
+      "image": "graphical-abstracts/sign-education.webp",
+      "caption": [
+        "Conceptual multimedia software for learning and practicing Thai Sign Language.",
+        "ภาพแนวคิดซอฟต์แวร์มัลติมีเดียเพื่อเรียนรู้และฝึกภาษามือไทย"
+      ]
+    }
   },
   {
     "id": "sign-hand-prototype",
@@ -287,7 +469,14 @@
     "authors": "",
     "venue": "Khon Kaen University, Thailand",
     "link": "https://sites.google.com/view/laliphatlab/contributions",
-    "source": "archive"
+    "source": "archive",
+    "graphic": {
+      "image": "graphical-abstracts/sign-hand-prototype.webp",
+      "caption": [
+        "Conceptual prototype of a jointed robotic hand for sign-language gestures.",
+        "ภาพแนวคิดต้นแบบมือหุ่นยนต์ที่มีข้อต่อเพื่อแสดงท่าทางภาษามือ"
+      ]
+    }
   },
   {
     "id": "pilot-transport",
@@ -297,6 +486,13 @@
     "authors": "",
     "venue": "Nakhon Ratchasima, Thailand",
     "link": "https://sites.google.com/view/laliphatlab/contributions",
-    "source": "archive"
+    "source": "archive",
+    "graphic": {
+      "image": "graphical-abstracts/pilot-transport.webp",
+      "caption": [
+        "Conceptual illustration of an early wheeled transportation prototype.",
+        "ภาพแนวคิดต้นแบบยานพาหนะขนส่งแบบมีล้อในช่วงแรก"
+      ]
+    }
   }
 ]

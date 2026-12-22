@@ -494,3 +494,17 @@ html:lang(th) .eyebrow,html:lang(th) .view-tag,html:lang(th) .plate-top{letter-s
 .project-video-embed figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--ink);font-size:14px}
 .project-video-embed figcaption a{font-size:12px;color:var(--blue);white-space:nowrap}
 @media(max-width:600px){.term-project-grid:has(>.project-video-gallery){grid-template-columns:1fr}.project-video-gallery .term-project-videos{grid-template-columns:1fr}}
+
+/* Contributions: independent conceptual graphical abstracts. */
+.graphic-note{font-size:13px;color:var(--muted);line-height:1.6;padding-bottom:16px;margin:0}
+.record.has-graphic{grid-template-columns:minmax(0,1fr) minmax(250px,35%);gap:clamp(18px,3vw,42px);padding:24px 0;align-items:start}
+.record.has-graphic .record-meta .record-year{color:var(--blue);padding:0;font-size:inherit}
+.record.has-graphic .record-body{min-width:0;padding-block:5px}
+.record.has-graphic .record-body h2{margin:7px 0 9px;overflow-wrap:anywhere}
+.record.has-graphic .record-link{margin-top:12px}
+.record-graphic{min-width:0;margin:0}
+.graphic-open{position:relative;display:block;overflow:hidden;border:1px solid var(--line);border-radius:7px;line-height:0;background:#faf8f5}
+.graphic-open img{width:100%;height:auto;aspect-ratio:760/500;object-fit:contain;display:block}
+.graphic-enlarge{position:absolute;right:7px;bottom:7px;border-radius:4px;background:rgba(255,255,255,.95);color:var(--blue);padding:4px 7px;line-height:1.3;font-size:18px;box-shadow:0 1px 5px #0002}
+.record-graphic figcaption{font-size:12px;color:var(--muted);line-height:1.45;padding-top:7px}
+@media(max-width:640px){.record.has-graphic{grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 0}.record.has-graphic .record-body{padding:0}.record.has-graphic .record-link{margin-top:8px}}
