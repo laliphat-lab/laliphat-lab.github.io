@@ -378,7 +378,7 @@ html:lang(th) .eyebrow,html:lang(th) .view-tag,html:lang(th) .plate-top{letter-s
 .internal-resource h2{font-size:18px;margin-bottom:6px}
 .internal-resource p{color:var(--muted);font-size:14px}
 .internal-resource a{display:inline-block;color:var(--blue-dark);margin-top:8px;font-weight:700;text-decoration:underline}
-@media(min-width:761px) and (max-width:1200px){
+@media(min-width:761px) and (max-width:1280px){
   .head-in{min-height:68px;gap:16px}
   .head-actions{margin-left:auto;gap:12px}
   .languages{border:0;padding:0}
@@ -393,7 +393,7 @@ html:lang(th) .eyebrow,html:lang(th) .view-tag,html:lang(th) .plate-top{letter-s
   .no-js .main-nav{position:static;order:3;width:100%;flex-direction:row;flex-wrap:wrap;padding:0;gap:12px}
   .no-js .main-nav a{width:auto}
 }
-@media(min-width:1201px) and (max-width:1350px){.head-in{gap:24px}.main-nav{gap:20px}.languages{padding-left:16px}}
+@media(min-width:1281px) and (max-width:1480px){.head-in{gap:24px}.main-nav{gap:20px}.languages{padding-left:16px}}
 
 /* Team roster: names transcribed from the lab's original public People page. */
 .team-roster{margin-top:clamp(38px,5vw,76px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
@@ -422,3 +422,30 @@ html:lang(th) .eyebrow,html:lang(th) .view-tag,html:lang(th) .plate-top{letter-s
 .facility-copy .text-link{display:inline-flex;margin-top:14px}
 @media(max-width:880px){.facility-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.facility-grid{grid-template-columns:1fr;gap:16px}.facility-copy{padding:18px}}
+
+
+/* Equipment categories, product credits and courses. */
+.facility-nav{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:38px}
+.facility-nav a{font-size:14px;line-height:1.3;border:1px solid var(--line);border-radius:6px;padding:10px 13px;background:var(--surface);font-weight:700}
+.facility-nav a span{color:var(--muted);font-weight:400;margin-left:4px}
+.facility-nav a:hover{border-color:var(--blue);color:var(--blue)}
+.facility-section{margin-top:clamp(34px,4vw,58px);scroll-margin-top:30px}
+.facility-section h2{font-size:clamp(26px,3vw,39px);letter-spacing:-.04em;line-height:1.2;margin:0 0 19px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.facility-card{display:flex;flex-direction:column}
+.facility-media{background:white;margin:0;border-bottom:1px solid var(--line)}
+.facility-photo{height:clamp(165px,18vw,225px);aspect-ratio:auto;object-fit:contain;background:white;padding:16px}
+.facility-media figcaption{padding:3px 12px 8px;text-align:right;color:#687384;font-size:10px;line-height:1.4}
+.facility-credit:hover{text-decoration:underline}
+.facility-copy{display:flex;flex-direction:column;flex:1}
+.facility-copy h3{font-size:clamp(20px,1.65vw,24px);letter-spacing:-.035em;line-height:1.25;margin-bottom:8px}
+.facility-copy .text-link{margin-top:auto;padding-top:8px}
+.facility-note{margin-top:28px;font-size:13px;line-height:1.55;color:var(--muted)}
+.course-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0}
+.course-list li{display:flex;align-items:center;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:8px;min-height:110px;font-size:clamp(18px,1.6vw,24px);font-weight:700;line-height:1.4;letter-spacing:-.025em;border-top:3px solid var(--blue)}
+.map-link{display:inline-flex;align-items:center;gap:10px;color:#a9e4e8;font-weight:700;font-size:15px;line-height:28px;border:1px solid #5c788a;padding:8px 12px;border-radius:6px;margin:4px 0 12px;max-width:max-content}
+.map-link:hover{background:#ffffff16;color:white}
+.map-pin{position:relative;display:inline-block;width:17px;height:17px;margin-right:2px;background:#78dfdf;border:1px solid #78dfdf;border-radius:50% 50% 50% 0;transform:rotate(-45deg);flex:none}
+.map-pin::after{content:"";position:absolute;left:4px;top:4px;width:7px;height:7px;border-radius:50%;background:#14233c}
+.visit .map-link + .light-link{display:block}
+@media(max-width:880px){.course-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.course-list{grid-template-columns:1fr;gap:12px}.course-list li{min-height:0;padding:17px 18px}.facility-photo{height:205px}.facility-nav{gap:7px}}

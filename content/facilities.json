@@ -1,1 +1,631 @@
-[]
+[
+  {
+    "id": "ur5e",
+    "group": "robots",
+    "category": [
+      "Robotic platforms",
+      "แพลตฟอร์มหุ่นยนต์"
+    ],
+    "name": [
+      "UR5e Collaborative Robot",
+      "UR5e Collaborative Robot"
+    ],
+    "manufacturer": "Universal Robots",
+    "model": "UR5e",
+    "description": [
+      "Six-axis robot for vision-guided pick-and-place, manipulation, trajectory control and assembly research.",
+      "แขนกล 6 แกนสำหรับวิจัยการหยิบวางด้วยกล้อง การจัดการวัตถุ การควบคุมวิถี และงานประกอบ"
+    ],
+    "specifications": [
+      [
+        "6 revolute joints; reach 850 mm",
+        "Rated payload 5 kg",
+        "Pose repeatability ±0.03 mm"
+      ],
+      [
+        "6 ข้อต่อหมุน; ระยะเอื้อม 850 มม.",
+        "น้ำหนักบรรทุก 5 กก.",
+        "ความสามารถทำซ้ำ ±0.03 มม."
+      ]
+    ],
+    "link": "https://www.universal-robots.com/media/1807465/ur5e_e-series_datasheets_web.pdf",
+    "image_source": "https://www.universal-robots.com/media/1807465/ur5e_e-series_datasheets_web.pdf",
+    "image_credit": [
+      "Manufacturer product image",
+      "ภาพผลิตภัณฑ์จากผู้ผลิต"
+    ],
+    "image": "facility/ur5e.webp"
+  },
+  {
+    "id": "g1",
+    "group": "robots",
+    "category": [
+      "Robotic platforms",
+      "แพลตฟอร์มหุ่นยนต์"
+    ],
+    "name": [
+      "Unitree G1 EDU Humanoid",
+      "Unitree G1 EDU Humanoid"
+    ],
+    "manufacturer": "Unitree Robotics",
+    "model": "G1 EDU",
+    "description": [
+      "Humanoid research platform for bipedal locomotion, teleoperation, dexterous manipulation and physical AI.",
+      "หุ่นยนต์ฮิวแมนนอยด์สำหรับวิจัยการเดินสองขา การควบคุมระยะไกล การจัดการวัตถุ และ Physical AI"
+    ],
+    "specifications": [
+      [
+        "Standing height 1.32 m",
+        "23–43 joint DOF depending on configuration",
+        "6 DOF per leg"
+      ],
+      [
+        "ความสูงขณะยืน 1.32 ม.",
+        "23–43 DOF ตามการจัดอุปกรณ์",
+        "ขาละ 6 DOF"
+      ]
+    ],
+    "link": "https://www.unitree.com/g1/",
+    "image_source": "https://drive.google.com/file/d/1Vwy5vPSJKl48enTzxOZmsC3xQ9yoVeR9/view",
+    "image_credit": [
+      "Lab video still",
+      "ภาพจากวิดีโอแล็บ"
+    ],
+    "image": "humanoid.webp"
+  },
+  {
+    "id": "go2",
+    "group": "robots",
+    "category": [
+      "Robotic platforms",
+      "แพลตฟอร์มหุ่นยนต์"
+    ],
+    "name": [
+      "Unitree Go2 EDU Quadruped",
+      "Unitree Go2 EDU Quadruped"
+    ],
+    "manufacturer": "Unitree Robotics",
+    "model": "Go2 EDU",
+    "description": [
+      "Quadruped for research in autonomous navigation, obstacle avoidance, legged locomotion and onboard perception.",
+      "หุ่นยนต์สี่ขาสำหรับวิจัยการนำทางอัตโนมัติ การหลบสิ่งกีดขวาง การเคลื่อนที่ด้วยขา และการรับรู้จากเซนเซอร์"
+    ],
+    "specifications": [
+      [
+        "12 joint motors",
+        "4D LiDAR and front camera",
+        "Standing footprint 70 × 31 × 40 cm (L × W × H)"
+      ],
+      [
+        "มอเตอร์ข้อต่อ 12 ตัว",
+        "4D LiDAR และกล้องด้านหน้า",
+        "ขนาดขณะยืน 70 × 31 × 40 ซม. (ยาว × กว้าง × สูง)"
+      ]
+    ],
+    "link": "https://www.unitree.com/go2/",
+    "image_source": "https://golabs.com/products/unitree-go2-edu",
+    "image_credit": [
+      "Reference product image: Golabs",
+      "ภาพผลิตภัณฑ์อ้างอิง: Golabs"
+    ],
+    "image": "facility/go2.webp"
+  },
+  {
+    "id": "eyes",
+    "group": "vision",
+    "category": [
+      "Machine vision",
+      "ระบบมองเห็นของหุ่นยนต์"
+    ],
+    "name": [
+      "OnRobot Eyes 2.5D Vision",
+      "OnRobot Eyes 2.5D Vision"
+    ],
+    "manufacturer": "OnRobot",
+    "model": "Eyes",
+    "description": [
+      "Depth-assisted localization and inspection for sorting and vision-guided grasping.",
+      "ระบบมองเห็นร่วมกับข้อมูลความลึกเพื่อระบุตำแหน่ง ตรวจสอบ คัดแยก และหยิบจับวัตถุ"
+    ],
+    "specifications": [
+      [
+        "2.5D vision with depth perception",
+        "On-robot or external mounting",
+        "Multi-object detection"
+      ],
+      [
+        "ระบบมองเห็น 2.5D พร้อมข้อมูลความลึก",
+        "ติดตั้งบนหุ่นยนต์หรือนอกหุ่นยนต์ได้",
+        "ตรวจจับหลายวัตถุได้"
+      ]
+    ],
+    "link": "https://onrobot.com/en/products/onrobot-eyes",
+    "image_source": "https://onrobot.com/en/products/onrobot-eyes",
+    "image_credit": [
+      "Manufacturer product image",
+      "ภาพผลิตภัณฑ์จากผู้ผลิต"
+    ],
+    "image": "facility/eyes.webp"
+  },
+  {
+    "id": "wrist",
+    "group": "vision",
+    "category": [
+      "Machine vision",
+      "ระบบมองเห็นของหุ่นยนต์"
+    ],
+    "name": [
+      "Robotiq Wrist Camera",
+      "Robotiq Wrist Camera"
+    ],
+    "manufacturer": "Robotiq",
+    "model": "Wrist Camera",
+    "description": [
+      "Wrist-mounted vision for object identification, position estimation and precision pick-and-place.",
+      "กล้องข้อมือหุ่นยนต์สำหรับจำแนกวัตถุ ประมาณตำแหน่ง และหยิบวางอย่างแม่นยำ"
+    ],
+    "specifications": [
+      [
+        "5 MP color sensor; electronic focus",
+        "6 integrated white LEDs",
+        "Weight 0.16 kg"
+      ],
+      [
+        "เซนเซอร์สี 5 MP; ปรับโฟกัสด้วยไฟฟ้า",
+        "ไฟ LED สีขาวในตัว 6 ดวง",
+        "น้ำหนัก 0.16 กก."
+      ]
+    ],
+    "link": "https://robotiq.com/products/wrist-camera",
+    "image_source": "https://www.directindustry.com/prod/robotiq/product-67920-2539320.html",
+    "image_credit": [
+      "Reference product image: DirectIndustry",
+      "ภาพผลิตภัณฑ์อ้างอิง: DirectIndustry"
+    ],
+    "image": "facility/wrist.webp"
+  },
+  {
+    "id": "sg",
+    "group": "tools",
+    "category": [
+      "End effectors",
+      "อุปกรณ์ปลายแขนหุ่นยนต์"
+    ],
+    "name": [
+      "OnRobot Soft Gripper (SG)",
+      "OnRobot Soft Gripper (SG)"
+    ],
+    "manufacturer": "OnRobot",
+    "model": "SG",
+    "description": [
+      "Compliant silicone tooling for studying safe handling of delicate, irregular and deformable objects.",
+      "อุปกรณ์จับแบบซิลิโคนที่ยืดหยุ่นสำหรับศึกษาการหยิบวัตถุบอบบาง รูปทรงไม่แน่นอน และเปลี่ยนรูปได้"
+    ],
+    "specifications": [
+      [
+        "Maximum payload up to 2.2 kg, item-dependent",
+        "Grip dimensions 11–118 mm, tool-dependent",
+        "Interchangeable silicone tools"
+      ],
+      [
+        "บรรทุกสูงสุด 2.2 กก. ขึ้นกับชิ้นงาน",
+        "ขนาดชิ้นงาน 11–118 มม. ตามหัวจับ",
+        "หัวจับซิลิโคนเปลี่ยนได้"
+      ]
+    ],
+    "link": "https://onrobot.com/en/products/soft-gripper/",
+    "image_source": "https://onrobot.com/en/products/soft-gripper/",
+    "image_credit": [
+      "Manufacturer product image",
+      "ภาพผลิตภัณฑ์จากผู้ผลิต"
+    ],
+    "image": "facility/sg.webp"
+  },
+  {
+    "id": "robotiq3f",
+    "group": "tools",
+    "category": [
+      "End effectors",
+      "อุปกรณ์ปลายแขนหุ่นยนต์"
+    ],
+    "name": [
+      "Robotiq 3-Finger Adaptive Gripper",
+      "Robotiq 3-Finger Adaptive Gripper"
+    ],
+    "manufacturer": "Robotiq",
+    "model": "3-Finger",
+    "description": [
+      "Adaptive multi-finger grasping for comparing pinch, enveloping and robust manipulation strategies.",
+      "มือจับสามนิ้วแบบปรับตามวัตถุสำหรับเปรียบเทียบการหนีบ การโอบจับ และกลยุทธ์การจับที่มั่นคง"
+    ],
+    "specifications": [
+      [
+        "Encompassing diameter up to 155 mm",
+        "Grip force 30–70 N",
+        "Friction grip payload 2.5 kg; form-fit 10 kg"
+      ],
+      [
+        "เส้นผ่านศูนย์กลางโอบจับสูงสุด 155 มม.",
+        "แรงจับ 30–70 N",
+        "บรรทุกแบบเสียดทาน 2.5 กก.; แบบล็อกตามรูปทรง 10 กก."
+      ]
+    ],
+    "link": "https://robotiq.com/hubfs/Product-sheets/3-Finger-Adaptive-Robot-Gripper/Product_sheet-3F-EN.pdf",
+    "image_source": "https://robotiq.com/products/adaptive-grippers",
+    "image_credit": [
+      "Manufacturer product image",
+      "ภาพผลิตภัณฑ์จากผู้ผลิต"
+    ],
+    "image": "facility/robotiq3f.webp"
+  },
+  {
+    "id": "3fg15",
+    "group": "tools",
+    "category": [
+      "End effectors",
+      "อุปกรณ์ปลายแขนหุ่นยนต์"
+    ],
+    "name": [
+      "OnRobot 3FG15",
+      "OnRobot 3FG15"
+    ],
+    "manufacturer": "OnRobot",
+    "model": "3FG15",
+    "description": [
+      "Self-centering three-finger tool for cylindrical objects, grasping experiments and machine tending.",
+      "มือจับสามนิ้วแบบจัดศูนย์เองสำหรับวัตถุทรงกระบอก การทดลองจับ และป้อนชิ้นงาน"
+    ],
+    "specifications": [
+      [
+        "Maximum stroke 150 mm",
+        "Adjustable gripping force 10–240 N",
+        "Maximum tool-rated payload 15 kg"
+      ],
+      [
+        "ระยะเปิดสูงสุด 150 มม.",
+        "ปรับแรงจับ 10–240 N",
+        "น้ำหนักบรรทุกสูงสุดตามพิกัดอุปกรณ์ 15 กก."
+      ]
+    ],
+    "link": "https://onrobot.com/en/products/3fg15-finger-gripper",
+    "image_source": "https://onrobot.com/en/products/3fg15-finger-gripper",
+    "image_credit": [
+      "Manufacturer product image",
+      "ภาพผลิตภัณฑ์จากผู้ผลิต"
+    ],
+    "image": "facility/3fg15.webp"
+  },
+  {
+    "id": "vg10",
+    "group": "tools",
+    "category": [
+      "End effectors",
+      "อุปกรณ์ปลายแขนหุ่นยนต์"
+    ],
+    "name": [
+      "OnRobot VG10 Vacuum Gripper",
+      "OnRobot VG10 Vacuum Gripper"
+    ],
+    "manufacturer": "OnRobot",
+    "model": "VG10",
+    "description": [
+      "Electric suction tool for vacuum grasping, sheet handling and comparison of grasping methods.",
+      "หัวจับสุญญากาศไฟฟ้าสำหรับวิจัยการยึดด้วยแรงดูด การจัดการวัสดุแผ่น และเปรียบเทียบวิธีจับ"
+    ],
+    "specifications": [
+      [
+        "Rated payload 10 kg; maximum 15 kg",
+        "Two independently controlled vacuum channels",
+        "Maximum vacuum 80%"
+      ],
+      [
+        "พิกัดบรรทุก 10 กก.; สูงสุด 15 กก.",
+        "ช่องสุญญากาศควบคุมแยก 2 ช่อง",
+        "สุญญากาศสูงสุด 80%"
+      ]
+    ],
+    "link": "https://onrobot.com/en/products/vg10-vacuum-gripper",
+    "image_source": "https://onrobot.com/en/products/vg10-vacuum-gripper",
+    "image_credit": [
+      "Manufacturer product image",
+      "ภาพผลิตภัณฑ์จากผู้ผลิต"
+    ],
+    "image": "facility/vg10.webp"
+  },
+  {
+    "id": "2f85",
+    "group": "tools",
+    "category": [
+      "End effectors",
+      "อุปกรณ์ปลายแขนหุ่นยนต์"
+    ],
+    "name": [
+      "Robotiq 2F-85 Adaptive Gripper",
+      "Robotiq 2F-85 Adaptive Gripper"
+    ],
+    "manufacturer": "Robotiq",
+    "model": "2F-85",
+    "description": [
+      "Two-finger gripper for grasp planning, force-controlled handling and robotic assembly.",
+      "มือจับสองนิ้วสำหรับวางแผนการหยิบจับ ควบคุมแรงจับ และประกอบชิ้นงานด้วยหุ่นยนต์"
+    ],
+    "specifications": [
+      [
+        "Stroke 85 mm",
+        "Grip force 20–235 N",
+        "Tool-rated payload up to 5 kg"
+      ],
+      [
+        "ระยะเปิด 85 มม.",
+        "แรงจับ 20–235 N",
+        "น้ำหนักบรรทุกตามพิกัดมือจับสูงสุด 5 กก."
+      ]
+    ],
+    "link": "https://robotiq.com/products/adaptive-grippers",
+    "image_source": "https://unchainedrobotics.de/en/products/end-of-arm-effectors/grippers/finger-grippers/robotiq-2f-85",
+    "image_credit": [
+      "Reference product image: Unchained Robotics",
+      "ภาพผลิตภัณฑ์อ้างอิง: Unchained Robotics"
+    ],
+    "image": "facility/2f85.webp"
+  },
+  {
+    "id": "rg6",
+    "group": "tools",
+    "category": [
+      "End effectors",
+      "อุปกรณ์ปลายแขนหุ่นยนต์"
+    ],
+    "name": [
+      "OnRobot RG6",
+      "OnRobot RG6"
+    ],
+    "manufacturer": "OnRobot",
+    "model": "RG6",
+    "description": [
+      "Electric parallel gripper for experimental object handling with adjustable gripping force and width.",
+      "มือจับไฟฟ้าแบบสองนิ้วสำหรับจัดการวัตถุโดยปรับแรงจับและระยะเปิดได้"
+    ],
+    "specifications": [
+      [
+        "Adjustable stroke 160 mm",
+        "Grip force 25–120 N",
+        "Force-fit payload up to 6 kg"
+      ],
+      [
+        "ระยะเปิดปรับได้ 160 มม.",
+        "แรงจับ 25–120 N",
+        "บรรทุกแบบใช้แรงหนีบสูงสุด 6 กก."
+      ]
+    ],
+    "link": "https://onrobot.com/en/products/rg6-finger-gripper",
+    "image_source": "https://onrobot.com/en/products/rg6-finger-gripper",
+    "image_credit": [
+      "Manufacturer product image",
+      "ภาพผลิตภัณฑ์จากผู้ผลิต"
+    ],
+    "image": "facility/rg6.webp"
+  },
+  {
+    "id": "screwdriver",
+    "group": "tools",
+    "category": [
+      "End effectors",
+      "อุปกรณ์ปลายแขนหุ่นยนต์"
+    ],
+    "name": [
+      "OnRobot Screwdriver",
+      "OnRobot Screwdriver"
+    ],
+    "manufacturer": "OnRobot",
+    "model": "Screwdriver",
+    "description": [
+      "Torque-controlled fastening tool for automated screwdriving and assembly process research.",
+      "หัวขันสกรูควบคุมแรงบิดสำหรับวิจัยการขันสกรูและกระบวนการประกอบอัตโนมัติ"
+    ],
+    "specifications": [
+      [
+        "Torque range 0.15–5 N·m",
+        "Metric screws M1.6–M6; length up to 50 mm",
+        "Integrated shaft travel 55 mm"
+      ],
+      [
+        "ช่วงแรงบิด 0.15–5 N·m",
+        "ขนาดสกรู M1.6–M6; ยาวสูงสุด 50 มม.",
+        "ระยะชักเพลาในตัว 55 มม."
+      ]
+    ],
+    "link": "https://onrobot.com/en/products/onrobot-screwdriver",
+    "image_source": "https://onrobot.com/en/products/onrobot-screwdriver",
+    "image_credit": [
+      "Manufacturer product image",
+      "ภาพผลิตภัณฑ์จากผู้ผลิต"
+    ],
+    "image": "facility/screwdriver.webp"
+  },
+  {
+    "id": "gyro",
+    "group": "instruments",
+    "category": [
+      "Experimental instrumentation",
+      "เครื่องมือทดลองและตรวจวัด"
+    ],
+    "name": [
+      "Quanser 3 DOF Gyroscope",
+      "Quanser 3 DOF Gyroscope"
+    ],
+    "manufacturer": "Quanser",
+    "model": "3 DOF Gyroscope",
+    "description": [
+      "Laboratory plant for studying gyroscopic dynamics, coupled rotational motion, modeling and feedback control.",
+      "ชุดทดลองเพื่อศึกษาพลศาสตร์ไจโรสโคป การหมุนแบบควบคู่ การจำลองแบบ และการควบคุมป้อนกลับ"
+    ],
+    "specifications": [
+      [
+        "Three rotational gimbal/frame axes and spinning disk",
+        "4 actuated and measured DOF",
+        "Disk encoder 4,096 counts/rev; gimbal/frame 4,000 counts/rev"
+      ],
+      [
+        "สามแกนหมุนของกรอบและจานหมุน",
+        "4 DOF ที่ขับเคลื่อนและวัดได้",
+        "เอนโคเดอร์จาน 4,096 และกรอบ 4,000 counts/rev"
+      ]
+    ],
+    "link": "https://www.quanser.com/products/3-dof-gyroscope/",
+    "image_source": "https://www.quanser.com/products/3-dof-gyroscope/",
+    "image_credit": [
+      "Manufacturer product image",
+      "ภาพผลิตภัณฑ์จากผู้ผลิต"
+    ],
+    "image": "facility/gyro.webp"
+  },
+  {
+    "id": "dsx1000",
+    "group": "instruments",
+    "category": [
+      "Experimental instrumentation",
+      "เครื่องมือทดลองและตรวจวัด"
+    ],
+    "name": [
+      "Olympus / Evident DSX1000",
+      "Olympus / Evident DSX1000"
+    ],
+    "manufacturer": "Evident (formerly Olympus)",
+    "model": "DSX1000",
+    "description": [
+      "Digital microscope for small-scale fabrication inspection, surface imaging and dimensional characterization of micro-robotic components.",
+      "กล้องจุลทรรศน์ดิจิทัลสำหรับตรวจชิ้นงานขนาดเล็ก ถ่ายภาพพื้นผิว และวัดลักษณะเชิงมิติของชิ้นส่วนหุ่นยนต์จิ๋ว"
+    ],
+    "specifications": [
+      [
+        "Motorized 10× zoom system",
+        "Total magnification up to 9,637× depending on optics/display",
+        "Color CMOS; multiple observation modes"
+      ],
+      [
+        "ระบบซูมด้วยมอเตอร์ 10×",
+        "กำลังขยายรวมสูงสุด 9,637× ตามเลนส์และจอ",
+        "เซนเซอร์ CMOS สี; หลายโหมดการสังเกต"
+      ]
+    ],
+    "link": "https://evidentscientific.com/en/products/obsolete/dsx1000",
+    "image_source": "https://evidentscientific.com/en/products/obsolete/dsx1000",
+    "image_credit": [
+      "Manufacturer product image",
+      "ภาพผลิตภัณฑ์จากผู้ผลิต"
+    ],
+    "image": "facility/dsx1000.webp"
+  },
+  {
+    "id": "h2c",
+    "group": "printing",
+    "category": [
+      "Additive manufacturing",
+      "เครื่องพิมพ์สามมิติ"
+    ],
+    "name": [
+      "Bambu Lab H2C",
+      "Bambu Lab H2C"
+    ],
+    "manufacturer": "Bambu Lab",
+    "model": "H2C",
+    "description": [
+      "Multi-material FDM prototyping for robot housings, customized end effectors and experimental fixtures.",
+      "เครื่องพิมพ์ FDM หลายวัสดุสำหรับสร้างโครงหุ่นยนต์ หัวจับเฉพาะงาน และอุปกรณ์จับยึดทดลอง"
+    ],
+    "specifications": [
+      [
+        "Total build envelope 330 × 320 × 325 mm (two nozzles)",
+        "Maximum nozzle temperature 350 °C",
+        "Vortek hotend exchange system"
+      ],
+      [
+        "พื้นที่พิมพ์รวม 330 × 320 × 325 มม. (สองหัว)",
+        "อุณหภูมิหัวฉีดสูงสุด 350 °C",
+        "ระบบสลับหัวร้อน Vortek"
+      ]
+    ],
+    "link": "https://blog.bambulab.com/bambu-lab-h2c-where-multi-material-vortek-system-meets-engineering-precision/",
+    "image_source": "https://blog.bambulab.com/bambu-lab-h2c-where-multi-material-vortek-system-meets-engineering-precision/",
+    "image_credit": [
+      "Manufacturer product image",
+      "ภาพผลิตภัณฑ์จากผู้ผลิต"
+    ],
+    "image": "facility/h2c.webp"
+  },
+  {
+    "id": "5m",
+    "group": "printing",
+    "category": [
+      "Additive manufacturing",
+      "เครื่องพิมพ์สามมิติ"
+    ],
+    "name": [
+      "Flashforge Adventurer 5M",
+      "Flashforge Adventurer 5M"
+    ],
+    "manufacturer": "Flashforge",
+    "model": "Adventurer 5M",
+    "description": [
+      "High-speed FDM printer for rapid iteration of mechanical components and teaching prototypes.",
+      "เครื่องพิมพ์ FDM ความเร็วสูงสำหรับปรับปรุงชิ้นส่วนกลไกและต้นแบบเพื่อการเรียนการสอน"
+    ],
+    "specifications": [
+      [
+        "Build volume 220 × 220 × 220 mm",
+        "Maximum travel speed 600 mm/s",
+        "Maximum extruder temperature 280 °C"
+      ],
+      [
+        "พื้นที่พิมพ์ 220 × 220 × 220 มม.",
+        "ความเร็วเคลื่อนที่สูงสุด 600 มม./วินาที",
+        "อุณหภูมิหัวฉีดสูงสุด 280 °C"
+      ]
+    ],
+    "link": "https://www.flashforge.com/products/adventurer-5m-3d-printer",
+    "image_source": "https://latin.flashforge.com/pages/download-center",
+    "image_credit": [
+      "Manufacturer product image",
+      "ภาพผลิตภัณฑ์จากผู้ผลิต"
+    ],
+    "image": "facility/5m.webp"
+  },
+  {
+    "id": "4pro",
+    "group": "printing",
+    "category": [
+      "Additive manufacturing",
+      "เครื่องพิมพ์สามมิติ"
+    ],
+    "name": [
+      "Flashforge Adventurer 4 Pro",
+      "Flashforge Adventurer 4 Pro"
+    ],
+    "manufacturer": "Flashforge",
+    "model": "Adventurer 4 Pro",
+    "description": [
+      "Enclosed FDM printer for building fixtures, functional robot components and experimental prototypes.",
+      "เครื่องพิมพ์ FDM แบบปิดสำหรับสร้างอุปกรณ์จับยึด ชิ้นส่วนหุ่นยนต์ และต้นแบบการทดลอง"
+    ],
+    "specifications": [
+      [
+        "Build volume 220 × 200 × 250 mm",
+        "Maximum print speed 300 mm/s",
+        "Maximum extruder temperature 265 °C"
+      ],
+      [
+        "พื้นที่พิมพ์ 220 × 200 × 250 มม.",
+        "ความเร็วพิมพ์สูงสุด 300 มม./วินาที",
+        "อุณหภูมิหัวฉีดสูงสุด 265 °C"
+      ]
+    ],
+    "link": "https://en.fss.flashforge.com/10000/software/c94b507295ca678410a0c4411224123b.pdf",
+    "image_source": "https://3dprintersuperstore.com.au/products/adventurer-4-pro",
+    "image_credit": [
+      "Reference product image: 3D Printer Superstore",
+      "ภาพผลิตภัณฑ์อ้างอิง: 3D Printer Superstore"
+    ],
+    "image": "facility/4pro.webp"
+  }
+]

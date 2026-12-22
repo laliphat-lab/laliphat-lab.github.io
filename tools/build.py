@@ -12,6 +12,8 @@ SITE = read('site')
 AREAS = read('areas')
 RECORDS = read('contributions')
 FACILITIES = read('facilities')
+COURSES = read('courses')
+MAP_URL = 'https://maps.app.goo.gl/FVNMxugChLLVTq3D8'
 BY_ID = {r['id']: r for r in RECORDS}
 TYPES = {'journal': ('Journal articles', 'บทความวารสาร'), 'conference': ('Conferences', 'งานประชุมวิชาการ'), 'prototype': ('Patents & prototypes', 'สิทธิบัตรและต้นแบบ')}
 SINGULAR = {'journal': ('Journal article', 'บทความวารสาร'), 'conference': ('Conference', 'งานประชุมวิชาการ'), 'prototype': ('Patents & prototypes', 'สิทธิบัตรและต้นแบบ')}
@@ -64,7 +66,7 @@ class Page:
             target = self.url(self.route, code)
             current = ' aria-current="true"' if code == self.lang else ''
             langs.append(f'<a class="lang-link" data-lang-link href="{target}" lang="{code}" hreflang="{code}"{current}>{label}</a>')
-        navs = [('index.html#research',t('Research','งานวิจัย')),('contributions.html',t('Contributions','ผลงาน')),('people.html',t('People','ทีมวิจัย')),('facility.html',t('Lab Facility','เครื่องมือแล็บ')),('internal.html','Lab Internal'),('index.html#contact',t('Contact','ติดต่อ'))]
+        navs = [('index.html#research',t('Research','งานวิจัย')),('contributions.html',t('Contributions','ผลงาน')),('people.html',t('People','ทีมวิจัย')),('facility.html',t('Lab Facility','เครื่องมือแล็บ')),('courses.html',t('Lecture Course','รายวิชา')),('internal.html','Lab Internal'),('index.html#contact',t('Contact','ติดต่อ'))]
         items = []
         for path,label in navs:
             active = (self.route == path or (path.endswith('#research') and self.route.startswith('research/')))
@@ -79,7 +81,8 @@ class Page:
         return f'''<footer id="contact"><div class="wrap footer-upper"><div><p class="eyebrow footer-kicker">{t('Contact the lab','ติดต่อแล็บ')}</p><h2>{t('Work with us','มาร่วมงานกับเรา')}</h2>
         <p>{t('Interested in graduate research or a collaboration? Tell us what you would like to work on.','หากสนใจศึกษาต่อหรือทำวิจัยร่วมกัน เขียนมาเล่าโจทย์ที่อยากทำกับเราได้ครับ')}</p>
         {link(MAIL,SITE['email'],'email-link','out')}</div>
-        <div class="visit"><h3>{t('Visit the lab','สถานที่ตั้ง')}</h3><p>{t('Room 613 · 6th floor','ห้องแล็บ 613 ชั้น 6')}<br>{t('Department of Mechanical Engineering','ภาควิชาวิศวกรรมเครื่องกล')}<br>{t('Thammasat University, Rangsit Campus','มหาวิทยาลัยธรรมศาสตร์ ศูนย์รังสิต')}<br>{t('Pathum Thani, Thailand','จังหวัดปทุมธานี ประเทศไทย')}</p>
+        <div class="visit"><h3>{t('Visit our lab','เยี่ยมชมแล็บของเรา')}</h3><p>{t('Room 613 · 6th floor','ห้องแล็บ 613 ชั้น 6')}<br>{t('Department of Mechanical Engineering','ภาควิชาวิศวกรรมเครื่องกล')}<br>{t('Thammasat University, Rangsit Campus','มหาวิทยาลัยธรรมศาสตร์ ศูนย์รังสิต')}<br>{t('Pathum Thani, Thailand','จังหวัดปทุมธานี ประเทศไทย')}</p>
+        <a href="{e(MAP_URL)}" class="map-link" target="_blank" rel="noopener noreferrer" aria-label="{t('Open the lab location in Google Maps','เปิดที่ตั้งแล็บใน Google Maps')}"><span class="map-pin" aria-hidden="true"></span>Google Maps{arrow('out')}</a>
         {link(SITE['graduate'],t('Graduate admissions','การรับสมัครระดับบัณฑิตศึกษา'),'light-link','out')}</div></div>
         <div class="wrap footer-base"><span lang="en">{e(SITE['name'])}</span><div>{link(self.url('people.html#credits'),t('Image credits','ที่มาของภาพ'))}{link(SITE['legacy'],t('Original lab archive','คลังผลงานเดิม'),'','out')}</div></div></footer>'''
 
@@ -191,25 +194,36 @@ class Page:
 
     def facility(self):
         t=self.t
-        cards=[]
+        groups={}
         for item in FACILITIES:
             name=item['name'][self.i]
             description=item.get('description',['',''])[self.i]
             category=item.get('category',['',''])[self.i]
             image=self.img(item['image'],name,'facility-photo',dims='width="768" height="480"') if item.get('image') else ''
-            metadata=' · '.join(item[k] for k in ('manufacturer','model') if item.get(k))
-            category_html=f'<p class="facility-category">{e(category)}</p>' if category else ''
-            metadata_html=f'<p class="facility-meta">{e(metadata)}</p>' if metadata else ''
-            description_html=f'<p class="facility-description">{e(description)}</p>' if description else ''
+            credit=item.get('image_credit',['',''])[self.i]
+            attribution=link(item['image_source'],credit,'facility-credit') if image and credit and item.get('image_source') else ''
+            media=f'<figure class="facility-media">{image}<figcaption>{attribution}</figcaption></figure>' if image else ''
+            metadata=' · '.join(dict.fromkeys(item[k] for k in ('manufacturer','model') if item.get(k)))
+            meta=f'<p class="facility-meta">{e(metadata)}</p>' if metadata else ''
+            desc=f'<p class="facility-description">{e(description)}</p>' if description else ''
             specs=''.join(f'<li>{e(spec)}</li>' for spec in item.get('specifications',[[],[]])[self.i])
             specs_html=f'<ul class="facility-specs">{specs}</ul>' if specs else ''
-            details=link(item['link'],t('Equipment details','รายละเอียดเครื่องมือ'),'text-link','out') if item.get('link') else ''
-            cards.append(f'<article class="facility-card">{image}<div class="facility-copy">{category_html}<h2>{e(name)}</h2>{metadata_html}{description_html}{specs_html}{details}</div></article>')
-        if cards:
-            listing=f'<div class="facility-grid" aria-label="{t("Lab equipment","เครื่องมือของแล็บ")}">{"".join(cards)}</div>'
+            details=link(item['link'],t('Technical details','รายละเอียดทางเทคนิค'),'text-link','out') if item.get('link') else ''
+            card=f'<article class="facility-card" id="{e(item.get("id",name))}">{media}<div class="facility-copy"><h3>{e(name)}</h3>{meta}{desc}{specs_html}{details}</div></article>'
+            group=groups.setdefault(item['group'],{'title':category,'cards':[]})
+            group['cards'].append(card)
+        if groups:
+            groups_nav = ''.join(f'<a href="#facility-{e(g)}">{e(d["title"])} <span>{len(d["cards"])}</span></a>' for g,d in groups.items())
+            sections = ''.join(f'<section class="facility-section" id="facility-{e(g)}"><h2>{e(d["title"])}</h2><div class="facility-grid">{"".join(d["cards"])}</div></section>' for g,d in groups.items())
+            listing=f'<nav class="facility-nav" aria-label="{t("Equipment categories","หมวดเครื่องมือ")}">{groups_nav}</nav>{sections}<p class="facility-note">{t("Product photographs are reference images unless identified as lab photographs. Specifications are manufacturer ratings; actual configurations and operating limits may differ.","ภาพผลิตภัณฑ์เป็นภาพอ้างอิง เว้นแต่ระบุว่าเป็นภาพจากแล็บ สเปกเป็นค่าพิกัดจากผู้ผลิต การจัดอุปกรณ์และข้อจำกัดใช้งานจริงอาจแตกต่างกัน")}</p>'
         else:
             listing=f'<div class="facility-empty"><h2>{t("Equipment directory","รายการเครื่องมือ")}</h2><p>{t("Equipment information will be added here as the directory is prepared.","จะทยอยเพิ่มข้อมูลและภาพเครื่องมือในหน้านี้")}</p></div>'
         return f'''<div class="wrap inner-page facility-page"><div class="page-intro"><h1>{t('Lab Facility','เครื่องมือแล็บ')}</h1><p class="lede">{t('Research equipment and experimental facilities at the Multiscale Robotics Lab.','เครื่องมือวิจัยและระบบทดลองของแล็บ Multiscale Robotics')}</p></div>{listing}</div>'''
+
+    def courses(self):
+        t=self.t
+        courses=''.join(f'<li lang="en">{e(name)}</li>' for name in COURSES)
+        return f'''<div class="wrap inner-page course-page"><div class="page-intro"><h1>{t('Lecture Course','รายวิชา')}</h1></div><ul class="course-list">{courses}</ul></div>'''
 
     def internal(self):
         t=self.t
@@ -241,12 +255,12 @@ class Page:
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="{theme_color}">{alt_links}
-<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+'?v=20261222-facility'}"><script src="{self.asset('site.js')}" defer></script>{internal_head}</head>
+<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+'?v=20261222-courses'}"><script src="{self.asset('site.js')}" defer></script>{internal_head}</head>
 <body class="{body_class}">{self.header()}<main id="main" tabindex="-1">{content}</main>{self.footer()}</body></html>'''
 
 def build():
     for language in ('en','th'):
-        routes=[('index.html',None),('contributions.html',None),('people.html',None),('facility.html',None),('internal.html',None)] + [('research/'+a['id']+'.html',a) for a in AREAS]
+        routes=[('index.html',None),('contributions.html',None),('people.html',None),('facility.html',None),('courses.html',None),('internal.html',None)] + [('research/'+a['id']+'.html',a) for a in AREAS]
         for route,item in routes:
             p=Page(language,route)
             if item:
@@ -265,6 +279,10 @@ def build():
                 content=p.facility()
                 title=p.t('Lab Facility','เครื่องมือแล็บ')+' | '+SITE['name']
                 description=p.t('Research equipment and experimental facilities at the Multiscale Robotics Lab.','เครื่องมือวิจัยและระบบทดลองของแล็บ Multiscale Robotics')
+            elif route=='courses.html':
+                content=p.courses()
+                title=p.t('Lecture Course','รายวิชา')+' | '+SITE['name']
+                description=p.t('Courses in mechanics, dynamics, robotics, intelligent systems and machine learning.','รายวิชากลศาสตร์ พลศาสตร์ วิทยาการหุ่นยนต์ ระบบอัจฉริยะ และการเรียนรู้ของเครื่อง')
             elif route=='internal.html':
                 content=p.internal()
                 title='Lab Internal | '+SITE['name']
