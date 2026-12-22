@@ -267,16 +267,18 @@ class Page:
     def course(self,item):
         t=self.t
         topics=''.join(f'<li>{e(topic)}</li>' for topic in item['topics'][self.i])
-        projects=self.term_projects(item.get('term_projects',[]))
+        projects=self.term_projects(item.get('term_projects',[]), theme_talks=item['id']=='medical-engineering-seminar')
         return f'''<article class="wrap inner-page course-detail"><div class="breadcrumb">{link(self.url('courses.html'),t('All courses','รายวิชาทั้งหมด'),'back-link')}</div>
         <header class="course-detail-heading"><h1 lang="en">{e(item['title'])}</h1></header>
         <div class="course-detail-grid"><section class="course-description" aria-labelledby="course-description-title"><h2 id="course-description-title">{t('Course Description','คำอธิบายรายวิชา')}</h2><p>{e(item['description'][self.i])}</p></section>
         <section class="course-topics" aria-labelledby="course-topics-title"><h2 id="course-topics-title">{t('Key Topics','หัวข้อสำคัญ')}</h2><ul>{topics}</ul></section></div>{projects}</article>'''
 
-    def term_projects(self,projects):
+    def term_projects(self,projects,theme_talks=False):
         if not projects:
             return ''
         t=self.t
+        section_title='Theme Talks' if theme_talks else t('Term Project','Term Project (โครงงานประจำรายวิชา)')
+        empty_message=t('Student talk videos will be added here.','จะเพิ่มวิดีโอการนำเสนอของนักศึกษาในส่วนนี้') if theme_talks else t('Student project videos will be added here.','จะเพิ่มวิดีโอผลงานนักศึกษาในส่วนนี้')
         cards=[]
         for project in sorted(projects,key=lambda item:item['year'],reverse=True):
             year=e(project['year'])
@@ -296,10 +298,10 @@ class Page:
                     videos.append(f'<figure class="project-video"><video controls muted playsinline preload="metadata" src="{url}" aria-label="{title}"></video><figcaption>{title}</figcaption></figure>')
                 else:
                     videos.append(f'<a class="project-video-link" href="{url}" target="_blank" rel="noopener noreferrer">{title}{arrow("out")}</a>')
-            media=''.join(videos) if videos else f'<p class="project-video-empty">{t("Student project videos will be added here.","จะเพิ่มวิดีโอผลงานนักศึกษาในส่วนนี้")}</p>'
+            media=''.join(videos) if videos else f'<p class="project-video-empty">{e(empty_message)}</p>'
             gallery_class=' project-video-gallery' if videos else ''
             cards.append(f'<article class="term-project-year{gallery_class}" id="term-project-{year}"><h3>{year}</h3><h4 lang="en">{e(project["topic"])}</h4><div class="term-project-videos">{media}</div></article>')
-        return f'<section class="term-projects" id="term-project" aria-labelledby="term-project-title"><h2 id="term-project-title">{t("Term Project","Term Project (โครงงานประจำรายวิชา)")}</h2><div class="term-project-grid">{"".join(cards)}</div></section>'
+        return f'<section class="term-projects" id="term-project" aria-labelledby="term-project-title"><h2 id="term-project-title">{e(section_title)}</h2><div class="term-project-grid">{"".join(cards)}</div></section>'
 
     def internal(self):
         t=self.t
