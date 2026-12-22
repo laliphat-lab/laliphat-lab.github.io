@@ -61,7 +61,7 @@ def main():
                 year = int(row["year"])
                 doi = row["doi"].removeprefix("https://doi.org/").removeprefix("http://doi.org/")
                 if (not all(row[k] for k in BASE) or row["category"] not in categories or
-                    not 2010 <= year <= date.today().year or not DOI.fullmatch(doi)):
+                    not archive["startYear"] <= year <= date.today().year or not DOI.fullmatch(doi)):
                     raise ValueError("invalid category, date, DOI or empty field")
                 if re.search(r"elsevier|mdpi|cell press|academic press|pergamon", row["publisher"], re.I) or doi.lower().startswith(("10.1016/", "10.3390/")):
                     raise ValueError("excluded publisher: Elsevier or MDPI")
