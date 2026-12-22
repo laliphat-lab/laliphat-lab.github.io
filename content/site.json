@@ -93,5 +93,119 @@
     "ณัฐิวุฒิ นุชเจริญ",
     "พงศกร บัวคลี่",
     "กฤตณัฐ ยศศร"
-  ]
+  ],
+  "graphicalAbstractTitles": {
+    "wearable-assistive-vision": [
+      "Wearable assistive vision",
+      "อุปกรณ์สวมศีรษะช่วยการมองเห็น"
+    ],
+    "risk-perception": [
+      "Microrobot risk assessment",
+      "การประเมินความเสี่ยงของไมโครโรบอต"
+    ],
+    "soft-film": [
+      "Magnetic soft milli-film",
+      "ฟิล์มหุ่นยนต์แม่เหล็กอ่อนนุ่ม"
+    ],
+    "tiny-machines": [
+      "Electromechanical 3D motion",
+      "การขับเคลื่อนสามมิติด้วยพลังงานกลไฟฟ้า"
+    ],
+    "soft-milli": [
+      "Magnetic swimming milli-robot",
+      "หุ่นยนต์แม่เหล็กอ่อนนุ่มว่ายน้ำ"
+    ],
+    "enzyme-swarms": [
+      "Enzyme–magnetite swarms",
+      "ฝูงอนุภาคแมกนีไทต์ร่วมกับเอนไซม์"
+    ],
+    "swarm-transport": [
+      "Swarm molecular transport",
+      "การขนส่งโมเลกุลด้วยฝูงนาโนโรบอต"
+    ],
+    "helical-control": [
+      "Autonomous helical microswimmer",
+      "การนำทางไมโครโรบอตทรงเกลียว"
+    ],
+    "soft-tail": [
+      "Triangular head–tail robot",
+      "หุ่นยนต์หัวสามเหลี่ยมและหางอ่อนนุ่ม"
+    ],
+    "hybrid-coils": [
+      "Optimized electromagnetic actuation",
+      "ระบบขับเคลื่อนแม่เหล็กไฟฟ้าที่เหมาะสม"
+    ],
+    "magnetic-strength": [
+      "Magnetic strength & swimming",
+      "ความเข้มแม่เหล็กกับการว่ายน้ำ"
+    ],
+    "film-servo": [
+      "3D magnetic film visual servoing",
+      "การควบคุมฟิล์มแม่เหล็กด้วยภาพสามมิติ"
+    ],
+    "sign-ai": [
+      "AI for Thai Sign Language",
+      "AI สำหรับภาษามือไทย"
+    ],
+    "squeezing-soft-robot": [
+      "Squeeze-to-release soft robot",
+      "หุ่นยนต์อ่อนนุ่มบีบปล่อยสาร"
+    ],
+    "swimming-moments": [
+      "Swimming & magnetic moments",
+      "โมเมนต์แม่เหล็กกับการว่ายน้ำ"
+    ],
+    "soft-noninvasive": [
+      "Non-invasive soft milli-robot",
+      "หุ่นยนต์อ่อนนุ่มเพื่อการรักษาแบบไม่รุกล้ำ"
+    ],
+    "swarm-icra": [
+      "Swarm transport · ICRA",
+      "ขนส่งโมเลกุลด้วยฝูงนาโนโรบอต · ICRA"
+    ],
+    "film-iros": [
+      "Magnetic film servoing · IROS",
+      "ควบคุมฟิล์มแม่เหล็กด้วยภาพ · IROS"
+    ],
+    "lotus-fiber": [
+      "Lotus-root fiber microswimmer",
+      "ไมโครโรบอตจากเส้นใยรากบัว"
+    ],
+    "hybrid-iros": [
+      "HyBrid system for the human head",
+      "ระบบ HyBrid สำหรับบริเวณศีรษะ"
+    ],
+    "sign-hand-2006": [
+      "Thai Sign Language robot hand",
+      "มือหุ่นยนต์ภาษามือไทย"
+    ],
+    "magnetic-force": [
+      "Magnetic force",
+      "แรงแม่เหล็กสำหรับการจัดการวัตถุจิ๋ว"
+    ],
+    "anisotropic-film": [
+      "Anisotropic magnetic film",
+      "ฟิล์มแม่เหล็กสมบัติไม่เท่ากันตามทิศทาง"
+    ],
+    "hybrid-prototype": [
+      "HyBrid large-bore coil",
+      "ขดลวด HyBrid พื้นที่ทำงานขนาดใหญ่"
+    ],
+    "octa-coils": [
+      "Octa double-loop solenoids",
+      "ชุดโซลินอยด์แปดตัว"
+    ],
+    "sign-education": [
+      "Sign Language learning software",
+      "ซอฟต์แวร์เรียนรู้ภาษามือไทย"
+    ],
+    "sign-hand-prototype": [
+      "Sign Language hand prototype",
+      "ต้นแบบมือหุ่นยนต์ภาษามือไทย"
+    ],
+    "pilot-transport": [
+      "Pilot transportation vehicle",
+      "ต้นแบบยานพาหนะขนส่ง"
+    ]
+  }
 }

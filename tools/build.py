@@ -88,20 +88,29 @@ class Page:
 
     def gallery(self):
         t = self.t
+        records = [r for r in RECORDS if r.get('graphic')]
+        groups = [records[n:n+4] for n in range(0,len(records),4)]
+        labels = SITE.get('graphicalAbstractTitles',{})
         slides = []
-        for index,item in enumerate(SITE['gallery']):
-            num = f'{index+1:02}'
-            inset = ''
-            if index == 0:
-                inset = f'''<div class="specimen">{self.img("microswimmer.webp",t("Micrograph of a helical swimmer with a 500-micrometre scale bar.","ภาพขยายหุ่นยนต์ว่ายน้ำทรงเกลียว มีแถบมาตราส่วน 500 ไมโครเมตร"),lazy=False)}<span>{t('Helical swimmer','หุ่นยนต์ทรงเกลียว')}</span></div>'''
-            shortlink = t('Watch video','ชมวิดีโอ') if item['id']=='g1' else t('Read paper','อ่านบทความ')
-            photo = self.img(item['image'],item['alt'][self.i],'gallery-img',lazy=(index!=0))
-            slides.append(f'''<figure class="gallery-slide slide-{item['id']}" data-slide {('hidden' if index else '')}>
-            <div class="gallery-stage"><div class="plate-top"><span class="plate-label">{t('Lab gallery','ภาพจากแล็บ')}</span><span class="plate-tag">{num} / {len(SITE['gallery']):02}</span></div>
-            {photo}{inset}<span class="view-tag">{e(item['view'][self.i])}</span></div>
-            <figcaption><div class="caption-line"><b>{e(item['title'][self.i])}</b>{link(item['link'],shortlink,'source-link','out')}</div></figcaption></figure>''')
-        return f'''<div class="gallery" role="region" aria-label="{t('Lab gallery','ภาพจากแล็บ')}" data-gallery><div class="gallery-slides" aria-live="polite">{''.join(slides)}</div>
-        <div class="gallery-controls" hidden><button type="button" data-slide-step="-1" aria-label="{t('Previous image','ภาพก่อนหน้า')}">{arrow('left')}</button><button type="button" data-slide-step="1" aria-label="{t('Next image','ภาพถัดไป')}">{arrow()}</button></div></div>'''
+        for index,group in enumerate(groups):
+            cards = []
+            for r in group:
+                graphic = r['graphic']
+                short = labels.get(r['id'],[r['title'],r['title']])[self.i]
+                photo = self.img(graphic['image'],graphic['caption'][self.i],cls='gallery-abstract-image',lazy=(index != 0),dims='width="760" height="500"')
+                cards.append(f"""<a class="gallery-abstract-card" href="{e(r['link'])}" data-contribution="{e(r['id'])}" title="{e(r['title'])}" aria-label="{e(short + ' — ' + t('Open research source','เปิดแหล่งอ้างอิงงานวิจัย'))}">
+                {photo}<span class="gallery-abstract-caption">{e(short)}<span class="arrow" aria-hidden="true">↗</span></span></a>""")
+            slides.append(f"""<div class="gallery-slide" data-slide role="group" aria-label="{e(t('Research set','ชุดผลงาน') + f' {index+1} / {len(groups)}')}" {'hidden' if index else ''}>
+            <div class="gallery-abstract-grid">{''.join(cards)}</div></div>""")
+        return f"""<div class="gallery abstract-gallery" role="region" aria-label="{t('Graphical abstracts gallery','แกลเลอรีภาพสรุปงานวิจัย')}" data-gallery data-interval="8000">
+        <div class="gallery-topline"><span class="gallery-heading">{t('Graphical abstracts','ภาพแนวคิดสรุปงานวิจัย')}</span><span class="gallery-count" data-slide-count aria-live="off">01 / {len(groups):02}</span></div>
+        <div class="gallery-slides" aria-live="off">{''.join(slides)}</div>
+        <div class="gallery-bottomline"><a class="source-link" href="{self.url('contributions.html')}">{t('Explore all contributions','ดูผลงานทั้งหมด')}{arrow('right')}</a>
+        <div class="gallery-controls" hidden>
+        <button type="button" data-slide-step="-1" aria-label="{t('Previous set','ชุดก่อนหน้า')}">{arrow('left')}</button>
+        <button type="button" class="gallery-play" data-slide-toggle data-pause-label="{t('Pause slideshow','หยุดภาพเลื่อนชั่วคราว')}" data-play-label="{t('Play slideshow','เล่นภาพเลื่อน')}" aria-label="{t('Pause slideshow','หยุดภาพเลื่อนชั่วคราว')}"><span data-play-icon aria-hidden="true"></span></button>
+        <button type="button" data-slide-step="1" aria-label="{t('Next set','ชุดถัดไป')}">{arrow()}</button>
+        </div></div></div>"""
 
     def home(self):
         t = self.t
@@ -310,7 +319,7 @@ class Page:
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="{theme_color}">{alt_links}
-<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261223-graphical-abstracts' if self.route=='contributions.html' else '?v=20261222-project-videos' if self.route in ('courses/introduction-to-robotics.html','courses/mechatronics.html','courses/intelligent-system-and-road-to-robotics.html') else '?v=20261222-course-details' if self.route=='courses.html' or self.route.startswith('courses/') else '?v=20261222-courses')}"><script src="{self.asset('site.js')}" defer></script>{internal_head}</head>
+<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261223-home-abstracts' if home else '?v=20261223-graphical-abstracts' if self.route=='contributions.html' else '?v=20261222-project-videos' if self.route in ('courses/introduction-to-robotics.html','courses/mechatronics.html','courses/intelligent-system-and-road-to-robotics.html') else '?v=20261222-course-details' if self.route=='courses.html' or self.route.startswith('courses/') else '?v=20261222-courses')}"><script src="{self.asset('site.js')+('?v=20261223-home-abstracts' if home else '')}" defer></script>{internal_head}</head>
 <body class="{body_class}">{self.header()}<main id="main" tabindex="-1">{content}</main>{self.footer()}</body></html>'''
 
 def build():

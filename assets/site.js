@@ -38,14 +38,45 @@
     const slides = [...container.querySelectorAll('[data-slide]')];
     if (slides.length < 2) return;
     container.querySelector('.gallery-controls').hidden = false;
-    let at = 0;
+    const count = container.querySelector('[data-slide-count]');
+    const toggle = container.querySelector('[data-slide-toggle]');
+    const live = container.querySelector('.gallery-slides');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const delay = Number(container.dataset.interval) || 8000;
+    let at = 0, timer = null, playing = !motion.matches, hovering = false;
+    const pad = (n) => String(n).padStart(2, '0');
+    function show(next) {
+      slides[at].hidden = true;
+      at = (next + slides.length) % slides.length;
+      slides[at].hidden = false;
+      if (count) count.textContent = pad(at + 1) + ' / ' + pad(slides.length);
+    }
+    function stopTimer() { if (timer !== null) clearTimeout(timer); timer = null; }
+    function schedule() {
+      stopTimer();
+      if (!playing || hovering || document.hidden || container.contains(document.activeElement)) return;
+      timer = setTimeout(() => { show(at + 1); schedule(); }, delay);
+    }
+    function updateToggle() {
+      if (toggle) {
+        toggle.setAttribute('aria-label', playing ? toggle.dataset.pauseLabel : toggle.dataset.playLabel);
+        toggle.dataset.playing = String(playing);
+      }
+      if (live) live.setAttribute('aria-live', playing ? 'off' : 'polite');
+      schedule();
+    }
     container.addEventListener('click', (event) => {
       const button = event.target.closest('[data-slide-step]');
-      if (!button) return;
-      slides[at].hidden = true;
-      at = (at + Number(button.dataset.slideStep) + slides.length) % slides.length;
-      slides[at].hidden = false;
+      if (button) { show(at + Number(button.dataset.slideStep)); schedule(); }
+      if (event.target.closest('[data-slide-toggle]')) { playing = !playing; updateToggle(); }
     });
+    container.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') { hovering = true; stopTimer(); } });
+    container.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+    container.addEventListener('focusin', stopTimer);
+    container.addEventListener('focusout', () => setTimeout(schedule, 0));
+    document.addEventListener('visibilitychange', schedule);
+    motion.addEventListener('change', (event) => { if (event.matches) { playing = false; updateToggle(); } });
+    updateToggle();
   }
 
   function archive() {
