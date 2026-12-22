@@ -170,6 +170,7 @@ class Page:
 
     def people(self):
         t=self.t
+        team_names=''.join(f'<li lang="th">{e(name)}</li>' for name in SITE.get('teamRoster', []))
         photo=self.img('laliphat.webp',t('Portrait of Laliphat Manamanchaiyaporn','ภาพ รศ. ดร. ลลิต์ภัทร มานะมั่นชัยพร'),'portrait',False,dims='width="570" height="619"')
         return f'''<div class="wrap inner-page"><div class="page-intro identity-intro"><div><p class="eyebrow location"><span class="blue-rule"></span>{t('Thammasat University','มหาวิทยาลัยธรรมศาสตร์')}</p><h1>{t('People','ทีมวิจัย')}</h1></div><div class="identity-logo">{self.img("mrl-display.webp", t("Official logo of the Multiscale Robotics & Applied Edge AI Lab","โลโก้ทางการของแล็บ Multiscale Robotics & Applied Edge AI"), lazy=False,dims='width="218" height="204" style="max-width:100%;max-height:204px;height:auto;object-fit:contain"')}</div></div>
         <section class="person-feature">{photo}<div><p class="eyebrow">{t('Lab lead','หัวหน้าหน่วยวิจัย')}</p><h2>{t('Laliphat Manamanchaiyaporn','ลลิต์ภัทร มานะมั่นชัยพร')}</h2><p class="role">{t('Associate Professor of Mechanical Engineering','รองศาสตราจารย์ ภาควิชาวิศวกรรมเครื่องกล')}</p>
@@ -179,6 +180,7 @@ class Page:
         {link(SITE['peopleArchive'],t('Lab team directory','รายชื่อทีมในเว็บแล็บเดิม'),'text-link','out')}</section>
         <section><p class="eyebrow">{t('Graduate research','บัณฑิตศึกษา')}</p><h2>{t('Join the lab','ร่วมวิจัยกับเรา')}</h2><p>{t('Prospective master’s and doctoral students can email a short introduction, their research interests and relevant project experience. The graduate program publishes application rounds and scholarship information.','ผู้สนใจศึกษาต่อระดับปริญญาโทหรือเอกสามารถส่งอีเมลแนะนำตัว ระบุหัวข้อที่สนใจ และเล่าประสบการณ์ทำโครงการที่เกี่ยวข้อง รอบรับสมัครและข้อมูลทุนติดตามได้จากโครงการบัณฑิตศึกษาของคณะ')}</p>
         {link(SITE['graduate'],t('Graduate program','โครงการบัณฑิตศึกษา'),'text-link','out')}</section></div>
+        <section class="team-roster" aria-labelledby="team-roster-heading"><div class="team-roster-heading"><div><h2 id="team-roster-heading">{t('Lab team','สมาชิกทีมวิจัย')}</h2><p>{t('Names listed on the original lab website.','รายชื่อจากเว็บไซต์เดิมของแล็บ')}</p></div>{link(SITE['peopleArchive'],t('Original team roster','รายชื่อต้นฉบับ'),'text-link','out')}</div><ul class="team-roster-grid">{team_names}</ul></section>
         <details class="credits" id="credits"><summary>{t('Image credits','ที่มาของภาพ')}</summary><ul>
         <li>{t('HyBrid platform photograph and faculty portrait from the original lab website.','ภาพระบบ HyBrid และภาพหัวหน้าหน่วยวิจัยมาจากเว็บไซต์เดิมของแล็บ')} {link(LEGACY_RESEARCH,t('Research','งานวิจัย'))} · {link(SITE['peopleArchive'],t('People','ทีมวิจัย'))}</li>
         <li>{t('Humanoid photograph is a cropped still from the lab’s G1 video.','ภาพฮิวแมนนอยด์ครอบตัดจากวิดีโอ G1 ของแล็บ')} {link(SITE['gallery'][2]['link'],t('Original video','วิดีโอต้นฉบับ'))}</li>
@@ -188,7 +190,7 @@ class Page:
 
     def internal(self):
         t=self.t
-        return f'''<section class="internal-page"><div class="wrap internal-wrap" data-internal-page data-vault="{self.asset('internal-content.v1.json')+'?v=6'}" data-language="{self.lang}" data-checking="{t('Unlocking…','กำลังปลดล็อก…')}" data-wrong="{t('Incorrect password. Please try again.','รหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง')}" data-error="{t('Unable to open the workspace. Please refresh and try again.','ไม่สามารถเปิดพื้นที่ภายในได้ กรุณารีเฟรชแล้วลองอีกครั้ง')}" data-unavailable="{t('A browser with HTTPS and Web Crypto support is required.','ต้องใช้เบราว์เซอร์ที่รองรับ HTTPS และ Web Crypto')}">
+        return f'''<section class="internal-page"><div class="wrap internal-wrap" data-internal-page data-vault="{self.asset('internal-content.v1.json')+'?v=7'}" data-language="{self.lang}" data-checking="{t('Unlocking…','กำลังปลดล็อก…')}" data-wrong="{t('Incorrect password. Please try again.','รหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง')}" data-error="{t('Unable to open the workspace. Please refresh and try again.','ไม่สามารถเปิดพื้นที่ภายในได้ กรุณารีเฟรชแล้วลองอีกครั้ง')}" data-unavailable="{t('A browser with HTTPS and Web Crypto support is required.','ต้องใช้เบราว์เซอร์ที่รองรับ HTTPS และ Web Crypto')}">
         <div class="internal-panel" data-lock-panel>
           <div class="internal-lock" aria-hidden="true"><span></span></div>
           <h1>Lab Internal</h1><p class="internal-lede">{t('Enter the shared lab password to access the internal workspace.','กรอกรหัสผ่านกลางของแล็บเพื่อเข้าใช้งานพื้นที่ภายใน')}</p>
@@ -211,12 +213,12 @@ class Page:
         theme_color = '#0c1522' if home else '#f8f8f5'
         body_class = 'home-page' if home else 'academic-page'
         internal = self.route == 'internal.html'
-        internal_head = f'<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{self.asset("internal-research.css")+"?v=3"}"><script src="{self.asset("internal-v5.js")}" defer></script>' if internal else ''
+        internal_head = f'<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{self.asset("internal-research.css")+"?v=4"}"><script src="{self.asset("internal-v6.js")}" defer></script>' if internal else ''
         alt_links=''.join(f'<link rel="alternate" hreflang="{code}" href="{self.url(self.route,code)}">' for code in ['en','th'])
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="{theme_color}">{alt_links}
-<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+'?v=20261222-internal'}"><script src="{self.asset('site.js')}" defer></script>{internal_head}</head>
+<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261222-team' if self.route=='people.html' else '?v=20261222-internal')}"><script src="{self.asset('site.js')}" defer></script>{internal_head}</head>
 <body class="{body_class}">{self.header()}<main id="main" tabindex="-1">{content}</main>{self.footer()}</body></html>'''
 
 def build():

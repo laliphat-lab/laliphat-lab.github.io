@@ -4,6 +4,7 @@ Install cryptography; run from a terminal:
     python tools/import_research_papers.py /private/reviewed-papers.csv
 Required columns: category,year,title,journal,publisher,doi,summary_en,summary_th,
 scopus_year,scopus_quartile,scopus_url,jcr_year,jcr_quartile,jcr_url
+Optional columns: corresponding_authors (semicolon-separated names) and corresponding_author_url (source). Only fill when explicitly identified by the source. Existing verified names are preserved on subsequent imports.
 Each row must include independently checked CiteScore or JCR Q1 status and an original summary. Either complete ranking may be omitted when unverified. Elsevier and MDPI are excluded.
 The importer validates structure, not the accuracy of bibliographic or ranking claims.
 No plaintext data or password is written to the repository.
@@ -84,10 +85,19 @@ def main():
                     rankings[key_] = {"system": system, "metric": metric, "year": rank_year, "quartile": q, "url": u}
                 if not any(r and r["quartile"] == "Q1" for r in rankings.values()):
                     raise ValueError("requires Scopus CiteScore Q1 or JCR JIF Q1")
-                p = {"title": row["title"], "year": year, "journal": row["journal"], "publisher": row["publisher"], "doi": doi,
+                existing = next((items[doi.lower()] for items in index.values() if doi.lower() in items), {})
+                p = {**existing, "title": row["title"], "year": year, "journal": row["journal"], "publisher": row["publisher"], "doi": doi,
                      "url": "https://doi.org/" + doi,
                      "summary": {"en": row["summary_en"], "th": row["summary_th"]},
                      "rankings": rankings}
+                names = [n.strip() for n in (raw.get("corresponding_authors") or "").split(";") if n.strip()]
+                source = (raw.get("corresponding_author_url") or "").strip()
+                if names or source:
+                    parsed = urlparse(source)
+                    if not names or parsed.scheme != "https" or not parsed.netloc:
+                        raise ValueError("corresponding authors require a valid HTTPS source")
+                    p["correspondingAuthors"] = list(dict.fromkeys(names))
+                    p["correspondingAuthorSource"] = {"label": "Verified source", "url": source}
                 for other_cid, other_items in index.items():
                     if other_cid != row["category"]:
                         other_items.pop(doi.lower(), None)

@@ -11,28 +11,85 @@
   ],
   "gallery": [
     {
-      "id": "hybrid", "image": "hybrid.webp",
-      "title": ["The HyBrid magnetic actuation system", "ระบบขับเคลื่อนด้วยสนามแม่เหล็ก HyBrid"],
-      "alt": ["The lab’s nested coil frame around a transparent cylindrical test chamber, with a camera above.", "ขดลวดหลายชุดล้อมรอบห้องทดสอบทรงกระบอกใส โดยมีกล้องอยู่ด้านบน"],
-      "tag": ["Magnetic actuation", "การขับเคลื่อนด้วยสนามแม่เหล็ก"],
-      "view": ["Front view", "มุมมองด้านหน้า"],
+      "id": "hybrid",
+      "image": "hybrid.webp",
+      "title": [
+        "The HyBrid magnetic actuation system",
+        "ระบบขับเคลื่อนด้วยสนามแม่เหล็ก HyBrid"
+      ],
+      "alt": [
+        "The lab’s nested coil frame around a transparent cylindrical test chamber, with a camera above.",
+        "ขดลวดหลายชุดล้อมรอบห้องทดสอบทรงกระบอกใส โดยมีกล้องอยู่ด้านบน"
+      ],
+      "tag": [
+        "Magnetic actuation",
+        "การขับเคลื่อนด้วยสนามแม่เหล็ก"
+      ],
+      "view": [
+        "Front view",
+        "มุมมองด้านหน้า"
+      ],
       "link": "https://doi.org/10.3390/en13040911"
     },
     {
-      "id": "solenoids", "image": "solenoids.webp",
-      "title": ["Inside the eight-solenoid platform", "ภายในชุดทดลองโซลินอยด์แปดตัว"],
-      "alt": ["Close-up photograph of the copper windings and pole tips around the experimental workspace.", "ภาพระยะใกล้ของขดลวดทองแดงและปลายแกนแม่เหล็กรอบพื้นที่ทดลอง"],
-      "tag": ["Magnetic actuation", "การขับเคลื่อนด้วยสนามแม่เหล็ก"],
-      "view": ["Coil detail", "รายละเอียดขดลวด"],
+      "id": "solenoids",
+      "image": "solenoids.webp",
+      "title": [
+        "Inside the eight-solenoid platform",
+        "ภายในชุดทดลองโซลินอยด์แปดตัว"
+      ],
+      "alt": [
+        "Close-up photograph of the copper windings and pole tips around the experimental workspace.",
+        "ภาพระยะใกล้ของขดลวดทองแดงและปลายแกนแม่เหล็กรอบพื้นที่ทดลอง"
+      ],
+      "tag": [
+        "Magnetic actuation",
+        "การขับเคลื่อนด้วยสนามแม่เหล็ก"
+      ],
+      "view": [
+        "Coil detail",
+        "รายละเอียดขดลวด"
+      ],
       "link": "https://doi.org/10.3390/en17051155"
     },
     {
-      "id": "g1", "image": "humanoid.webp",
-      "title": ["The G1 humanoid in motion", "การเคลื่อนไหวของหุ่นยนต์ฮิวแมนนอยด์ G1"],
-      "alt": ["Video still showing the lab’s G1 humanoid from above with its arms extended.", "ภาพจากวิดีโอของแล็บแสดงหุ่นยนต์ฮิวแมนนอยด์ G1 ขณะกางแขน"],
-      "tag": ["Humanoid robotics", "หุ่นยนต์ฮิวแมนนอยด์"],
-      "view": ["Video still", "ภาพจากวิดีโอ"],
+      "id": "g1",
+      "image": "humanoid.webp",
+      "title": [
+        "The G1 humanoid in motion",
+        "การเคลื่อนไหวของหุ่นยนต์ฮิวแมนนอยด์ G1"
+      ],
+      "alt": [
+        "Video still showing the lab’s G1 humanoid from above with its arms extended.",
+        "ภาพจากวิดีโอของแล็บแสดงหุ่นยนต์ฮิวแมนนอยด์ G1 ขณะกางแขน"
+      ],
+      "tag": [
+        "Humanoid robotics",
+        "หุ่นยนต์ฮิวแมนนอยด์"
+      ],
+      "view": [
+        "Video still",
+        "ภาพจากวิดีโอ"
+      ],
       "link": "https://drive.google.com/file/d/1Vwy5vPSJKl48enTzxOZmsC3xQ9yoVeR9/view"
     }
+  ],
+  "teamRoster": [
+    "สุธินันท์ โพธิ์คลี่",
+    "ศรายุทธ ทองพันชั่ง",
+    "สิรวิชญ์ อุสาหะการี",
+    "วิทวุฒิ ระภักดี",
+    "ญาดา จุฑาพันธ์สวัสดิ์",
+    "กฤติธี ธีระนิติกุล",
+    "สิรภพ ประภากุล",
+    "ตรัยรัตน์ ระดมงาม",
+    "ณัฐรินทร์ จงใจงาม",
+    "เกวลิน ฉวีวงศ์",
+    "ธัชอัญญ์ชัย ญุทันธีธนันท์",
+    "ณัฐวุฒิ วุฒิกรโสภณ",
+    "อิทธิวัฒน์ ฐนียธีรวงษ์",
+    "เมธวิน บุญรัตนบัณฑิ",
+    "มหานคร เตชะมณี",
+    "ณัฐิวุฒิ นุชเจริญ"
   ]
 }
