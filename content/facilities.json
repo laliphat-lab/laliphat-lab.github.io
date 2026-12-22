@@ -518,6 +518,43 @@
     "image": "facility/dsx1000.webp"
   },
   {
+    "id": "f71",
+    "group": "instruments",
+    "category": [
+      "Experimental instrumentation",
+      "เครื่องมือทดลองและตรวจวัด"
+    ],
+    "name": [
+      "Lake Shore F71 Multi-Axis Teslameter",
+      "Lake Shore F71 Multi-Axis Teslameter"
+    ],
+    "manufacturer": "Lake Shore Cryotronics",
+    "model": "F71",
+    "description": [
+      "Precision magnetic field measurement for field mapping, electromagnetic coil calibration and magnetic micro/nanorobotics research.",
+      "เครื่องวัดสนามแม่เหล็กความแม่นยำสูงสำหรับทำแผนที่สนามแม่เหล็ก สอบเทียบขดลวดแม่เหล็กไฟฟ้า และงานวิจัยหุ่นยนต์ระดับไมโครและนาโน"
+    ],
+    "specifications": [
+      [
+        "Three-axis vector measurement (X, Y, Z and magnitude) with a compatible probe",
+        "Measurement ranges: 35 mT, 350 mT, 3.5 T and 35 T (probe-dependent)",
+        "DC and AC measurement; standard AC mode up to 550 Hz"
+      ],
+      [
+        "วัดสนามแม่เหล็ก 3 แกน (X, Y, Z และขนาดเวกเตอร์) เมื่อใช้โพรบที่รองรับ",
+        "ย่านวัด 35 mT, 350 mT, 3.5 T และ 35 T (ขึ้นอยู่กับโพรบ)",
+        "วัดสนาม DC และ AC; โหมด AC มาตรฐานสูงสุด 550 Hz"
+      ]
+    ],
+    "link": "https://www.lakeshore.com/products/categories/specification/magnetic-products/gaussmeters-teslameters/f71-and-f41-teslameters",
+    "image_source": "https://www.lakeshore.com/products/categories/overview/magnetic-products/gaussmeters-teslameters/f71-and-f41-teslameters",
+    "image_credit": [
+      "Manufacturer product image",
+      "ภาพผลิตภัณฑ์จากผู้ผลิต"
+    ],
+    "image": "https://www.lakeshore.com/images/default-source/product-type-images/model-list-images/f71.png"
+  },
+  {
     "id": "h2c",
     "group": "printing",
     "category": [

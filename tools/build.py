@@ -50,6 +50,8 @@ class Page:
         return self.relative(target) + ('#' + fragment if fragment else '')
 
     def asset(self, name):
+        if name.startswith('https://'):
+            return name
         return self.relative('assets/' + name)
 
     def img(self, name, alt='', cls='', lazy=True, dims=''):
