@@ -11,6 +11,7 @@ def read(name):
 SITE = read('site')
 AREAS = read('areas')
 RECORDS = read('contributions')
+FACILITIES = read('facilities')
 BY_ID = {r['id']: r for r in RECORDS}
 TYPES = {'journal': ('Journal articles', 'บทความวารสาร'), 'conference': ('Conferences', 'งานประชุมวิชาการ'), 'prototype': ('Patents & prototypes', 'สิทธิบัตรและต้นแบบ')}
 SINGULAR = {'journal': ('Journal article', 'บทความวารสาร'), 'conference': ('Conference', 'งานประชุมวิชาการ'), 'prototype': ('Patents & prototypes', 'สิทธิบัตรและต้นแบบ')}
@@ -63,7 +64,7 @@ class Page:
             target = self.url(self.route, code)
             current = ' aria-current="true"' if code == self.lang else ''
             langs.append(f'<a class="lang-link" data-lang-link href="{target}" lang="{code}" hreflang="{code}"{current}>{label}</a>')
-        navs = [('index.html#research',t('Research','งานวิจัย')),('contributions.html',t('Contributions','ผลงาน')),('people.html',t('People','ทีมวิจัย')),('internal.html','Lab Internal'),('index.html#contact',t('Contact','ติดต่อ'))]
+        navs = [('index.html#research',t('Research','งานวิจัย')),('contributions.html',t('Contributions','ผลงาน')),('people.html',t('People','ทีมวิจัย')),('facility.html',t('Lab Facility','เครื่องมือแล็บ')),('internal.html','Lab Internal'),('index.html#contact',t('Contact','ติดต่อ'))]
         items = []
         for path,label in navs:
             active = (self.route == path or (path.endswith('#research') and self.route.startswith('research/')))
@@ -180,13 +181,35 @@ class Page:
         {link(SITE['peopleArchive'],t('Lab team directory','รายชื่อทีมในเว็บแล็บเดิม'),'text-link','out')}</section>
         <section><p class="eyebrow">{t('Graduate research','บัณฑิตศึกษา')}</p><h2>{t('Join the lab','ร่วมวิจัยกับเรา')}</h2><p>{t('Prospective master’s and doctoral students can email a short introduction, their research interests and relevant project experience. The graduate program publishes application rounds and scholarship information.','ผู้สนใจศึกษาต่อระดับปริญญาโทหรือเอกสามารถส่งอีเมลแนะนำตัว ระบุหัวข้อที่สนใจ และเล่าประสบการณ์ทำโครงการที่เกี่ยวข้อง รอบรับสมัครและข้อมูลทุนติดตามได้จากโครงการบัณฑิตศึกษาของคณะ')}</p>
         {link(SITE['graduate'],t('Graduate program','โครงการบัณฑิตศึกษา'),'text-link','out')}</section></div>
-        <section class="team-roster" aria-labelledby="team-roster-heading"><div class="team-roster-heading"><div><h2 id="team-roster-heading">{t('Lab team','สมาชิกทีมวิจัย')}</h2><p>{t('Names listed on the original lab website.','รายชื่อจากเว็บไซต์เดิมของแล็บ')}</p></div>{link(SITE['peopleArchive'],t('Original team roster','รายชื่อต้นฉบับ'),'text-link','out')}</div><ul class="team-roster-grid">{team_names}</ul></section>
+        <section class="team-roster" aria-labelledby="team-roster-heading"><div class="team-roster-heading"><div><h2 id="team-roster-heading">{t('Lab team','สมาชิกทีมวิจัย')}</h2><p>{t('Members of our research team.','รายชื่อสมาชิกทีมวิจัยของแล็บ')}</p></div>{link(SITE['peopleArchive'],t('Original team roster','รายชื่อต้นฉบับ'),'text-link','out')}</div><ul class="team-roster-grid">{team_names}</ul></section>
         <details class="credits" id="credits"><summary>{t('Image credits','ที่มาของภาพ')}</summary><ul>
         <li>{t('HyBrid platform photograph and faculty portrait from the original lab website.','ภาพระบบ HyBrid และภาพหัวหน้าหน่วยวิจัยมาจากเว็บไซต์เดิมของแล็บ')} {link(LEGACY_RESEARCH,t('Research','งานวิจัย'))} · {link(SITE['peopleArchive'],t('People','ทีมวิจัย'))}</li>
         <li>{t('Humanoid photograph is a cropped still from the lab’s G1 video.','ภาพฮิวแมนนอยด์ครอบตัดจากวิดีโอ G1 ของแล็บ')} {link(SITE['gallery'][2]['link'],t('Original video','วิดีโอต้นฉบับ'))}</li>
         <li>{t('Helical swimmer inset cropped from Table 3, Energies (2020), L. Manamanchaiyaporn, T. Xu and X. Wu.','ภาพย่อยหุ่นยนต์ทรงเกลียวครอบตัดจากตารางที่ 3 วารสาร Energies (2020) โดย L. Manamanchaiyaporn, T. Xu และ X. Wu')} {link(SITE['gallery'][0]['link'],t('Article','บทความ'))} · {link(CC,'CC BY 4.0')}</li>
         <li>{t('Solenoid close-up cropped from Fig. 4, Energies (2024), L. Manamanchaiyaporn and X. Tang.','ภาพระยะใกล้ของโซลินอยด์ครอบตัดจากรูปที่ 4 วารสาร Energies (2024) โดย L. Manamanchaiyaporn และ X. Tang')} {link(SITE['gallery'][1]['link'],t('Article','บทความ'))} · {link(CC,'CC BY 4.0')}</li>
         <li>{t('The six research illustrations were created with AI for this website.','ภาพประกอบทั้งหกสาขาสร้างด้วย AI สำหรับเว็บไซต์นี้')}</li></ul></details></div>'''
+
+    def facility(self):
+        t=self.t
+        cards=[]
+        for item in FACILITIES:
+            name=item['name'][self.i]
+            description=item.get('description',['',''])[self.i]
+            category=item.get('category',['',''])[self.i]
+            image=self.img(item['image'],name,'facility-photo',dims='width="768" height="480"') if item.get('image') else ''
+            metadata=' · '.join(item[k] for k in ('manufacturer','model') if item.get(k))
+            category_html=f'<p class="facility-category">{e(category)}</p>' if category else ''
+            metadata_html=f'<p class="facility-meta">{e(metadata)}</p>' if metadata else ''
+            description_html=f'<p class="facility-description">{e(description)}</p>' if description else ''
+            specs=''.join(f'<li>{e(spec)}</li>' for spec in item.get('specifications',[[],[]])[self.i])
+            specs_html=f'<ul class="facility-specs">{specs}</ul>' if specs else ''
+            details=link(item['link'],t('Equipment details','รายละเอียดเครื่องมือ'),'text-link','out') if item.get('link') else ''
+            cards.append(f'<article class="facility-card">{image}<div class="facility-copy">{category_html}<h2>{e(name)}</h2>{metadata_html}{description_html}{specs_html}{details}</div></article>')
+        if cards:
+            listing=f'<div class="facility-grid" aria-label="{t("Lab equipment","เครื่องมือของแล็บ")}">{"".join(cards)}</div>'
+        else:
+            listing=f'<div class="facility-empty"><h2>{t("Equipment directory","รายการเครื่องมือ")}</h2><p>{t("Equipment information will be added here as the directory is prepared.","จะทยอยเพิ่มข้อมูลและภาพเครื่องมือในหน้านี้")}</p></div>'
+        return f'''<div class="wrap inner-page facility-page"><div class="page-intro"><h1>{t('Lab Facility','เครื่องมือแล็บ')}</h1><p class="lede">{t('Research equipment and experimental facilities at the Multiscale Robotics Lab.','เครื่องมือวิจัยและระบบทดลองของแล็บ Multiscale Robotics')}</p></div>{listing}</div>'''
 
     def internal(self):
         t=self.t
@@ -218,12 +241,12 @@ class Page:
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="{theme_color}">{alt_links}
-<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261222-team' if self.route=='people.html' else '?v=20261222-internal')}"><script src="{self.asset('site.js')}" defer></script>{internal_head}</head>
+<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+'?v=20261222-facility'}"><script src="{self.asset('site.js')}" defer></script>{internal_head}</head>
 <body class="{body_class}">{self.header()}<main id="main" tabindex="-1">{content}</main>{self.footer()}</body></html>'''
 
 def build():
     for language in ('en','th'):
-        routes=[('index.html',None),('contributions.html',None),('people.html',None),('internal.html',None)] + [('research/'+a['id']+'.html',a) for a in AREAS]
+        routes=[('index.html',None),('contributions.html',None),('people.html',None),('facility.html',None),('internal.html',None)] + [('research/'+a['id']+'.html',a) for a in AREAS]
         for route,item in routes:
             p=Page(language,route)
             if item:
@@ -238,6 +261,10 @@ def build():
                 content=p.people()
                 title=p.t('People','ทีมวิจัย')+' | '+SITE['name']
                 description=p.t('Meet the lab team at Thammasat University and explore graduate research.','รู้จักทีมวิจัยที่มหาวิทยาลัยธรรมศาสตร์ และแนวทางร่วมวิจัยระดับบัณฑิตศึกษา')
+            elif route=='facility.html':
+                content=p.facility()
+                title=p.t('Lab Facility','เครื่องมือแล็บ')+' | '+SITE['name']
+                description=p.t('Research equipment and experimental facilities at the Multiscale Robotics Lab.','เครื่องมือวิจัยและระบบทดลองของแล็บ Multiscale Robotics')
             elif route=='internal.html':
                 content=p.internal()
                 title='Lab Internal | '+SITE['name']
