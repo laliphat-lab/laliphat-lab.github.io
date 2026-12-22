@@ -54,3 +54,25 @@ python tools/build.py
 หากต้องการเปลี่ยนรหัสผ่านหรือแก้เนื้อหา ให้เก็บ JSON ต้นฉบับอย่างปลอดภัย **นอก repository สาธารณะ** (ตัวอย่างโครงสร้าง: `{"en":{"title":"Lab Internal","description":"...","resources":[]},"th":{"title":"Lab Internal","description":"...","resources":[]}}` โดย resource แต่ละตัวสามารถมี `title`, `description`, `url` ที่เป็น HTTPS และ `linkLabel`) จากนั้นติดตั้งแพ็กเกจ `cryptography` ในเครื่องและรัน `python tools/encrypt_internal.py /path/to/private/internal.json` โดยป้อนรหัสผ่านที่โปรแกรมถาม ไม่ต้องพิมพ์รหัสผ่านลงใน command line หรือ commit ก่อนเผยแพร่ตรวจสอบว่า commit มีเฉพาะ ciphertext ไม่ใช่เอกสารต้นฉบับหรือรหัสผ่าน
 
 ข้อจำกัด: GitHub Pages เป็น static hosting ไม่มีการตรวจสอบบัญชีรายบุคคลที่เซิร์ฟเวอร์ ผู้เข้าชมสามารถดาวน์โหลดไฟล์ ciphertext ไปพยายามเดารหัสผ่านได้ จึงต้องใช้รหัสผ่านสุ่มที่มีความยาวและคาดเดายาก ไม่สามารถเพิกถอนการเข้าถึงสำเนาที่ดาวน์โหลดไปแล้วได้ และการเปลี่ยนรหัสผ่านจะไม่ป้องกัน ciphertext รุ่นเก่าที่ค้างอยู่ในประวัติ Git หากเคยมีผู้ทราบรหัสผ่านเดิม การเปิดลิงก์ภายนอกหรือไฟล์ดาวน์โหลดต้องใช้สิทธิ์ของบริการนั้นเอง ห้ามเผยแพร่ไฟล์ลับแบบ plaintext ใน repository นี้ สำหรับข้อมูลลับ งานที่ยังไม่ตีพิมพ์ หรือการควบคุมสิทธิ์รายบุคคล ควรใช้บริการเก็บข้อมูลที่มีระบบยืนยันตัวตนและตรวจสอบสิทธิ์ที่เซิร์ฟเวอร์
+
+### Research Papers — bulk bibliography
+
+Lab Internal → Research Papers มีคลังบทความวารสารแยกเป็น 7 หมวด (milli/micro/nano, small-scale, humanoid, quadruped, biomimetic soft robotics, soft gripper, Edge AI wearables) พร้อมการค้นหา กรองปี และแบ่งหน้า 25 รายการ เรียงปีใหม่ไปเก่า ข้อมูลทุกหมวดอยู่ใน vault ที่เข้ารหัส ไม่อยู่ใน JavaScript หรือ HTML สาธารณะ
+
+คลังชุดแรกเป็นรายการตรวจสอบรายบทความจากหน้าสำนักพิมพ์/PubMed และ SJR 2025 (best quartile) ไม่ใช่การดึงผลทั้งหมดจากฐานข้อมูล และไม่อ้างว่า Q1 ในปีตีพิมพ์ หากต้องการใช้ Q1 รายปี ให้ตรวจสอบจาก [SCImago](https://www.scimagojr.com/journalrank.php) หรือ JCR สำหรับปีนั้น แยกปีของหลักฐานอันดับออกจากปีตีพิมพ์
+
+สำหรับคลังหลายพันรายการ ให้ค้นใน Scopus, Web of Science หรือ [OpenAlex](https://docs.openalex.org/api-entities/works) แบบแบ่งตามหมวดและช่วงปี 2010–ปัจจุบัน ส่งออกชื่อเรื่อง DOI วารสาร ISSN ปีตีพิมพ์ และบทคัดย่อ, กรองเฉพาะ journal article/review, ตรวจ Q1 จากตารางวารสารตาม ISSN และปีที่เลือก, ตรวจความตรงหมวด และจัดทำสรุปใหม่หนึ่งบรรทัดต่อบทความทั้งสองภาษา สำหรับ Edge AI ให้เน้นการประมวลผลบนอุปกรณ์สวมใส่หรืออุปกรณ์พกพา (รวมงานพื้นฐานด้านการนำทางและการรับรู้ของ wearable) ไม่ใช่เพียงเซนเซอร์ที่อัปโหลดข้อมูลไปประมวลผลภายนอก
+
+ตัวนำเข้า CSV รองรับการเพิ่ม/แก้ไขรายการโดย DOI แบบ batch และการจัดหมวดซ้ำหากบทความเกี่ยวข้องหลายสาขา คลังจะนับจำนวนบทความไม่ซ้ำใน All papers โดยอัตโนมัติ
+
+```
+category,year,title,journal,doi,summary_en,summary_th,rank_system,rank_year,rank_quartile,rank_url
+```
+
+category ใช้ `micro`, `small`, `humanoid`, `quadruped`, `soft-biomimetic`, `soft-gripper`, `wearable`; rank_system ใช้ SJR หรือ JCR; rank_quartile ต้องเป็น Q1; rank_url ต้องเป็น HTTPS และเชื่อมไปหลักฐานอันดับที่ตรวจสอบได้ ตัวนำเข้าไม่ตรวจสอบความถูกต้องของหลักฐานทางวิชาการเอง
+
+```sh
+python tools/import_research_papers.py /path/outside/repo/reviewed-papers.csv
+```
+
+ป้อนรหัสผ่านปัจจุบันที่โปรแกรมถาม (ไม่พิมพ์ในคำสั่ง) จากนั้นเผยแพร่เฉพาะ `assets/internal-content.v1.json` รุ่นที่เข้ารหัสใหม่ อย่า commit CSV ต้นฉบับ ไฟล์ abstracts หรือรหัสผ่าน

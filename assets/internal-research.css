@@ -1,0 +1,43 @@
+.internal-unlocked{width:min(100%,1160px)}
+.papers-archive{margin-top:30px;border-top:1px solid #dce4eb;padding-top:26px}
+.papers-heading{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.papers-heading h2{font-size:clamp(25px,4vw,34px);letter-spacing:-.045em;line-height:1.1;margin:0 0 8px}
+.papers-heading p,.papers-note{font-size:14px;color:var(--muted);line-height:1.6}
+.papers-total{display:grid;gap:3px;text-align:right;flex:none}
+.papers-total strong{font-size:32px;line-height:1;color:#173981}
+.papers-total span{font-size:12px;color:var(--muted)}
+.papers-note{background:#eef3f8;padding:12px 14px;border-left:3px solid #4777a5;border-radius:3px;margin:18px 0 24px}
+.papers-layout{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:25px;align-items:start}
+.papers-categories{display:grid;gap:6px}
+.papers-category{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px;min-height:46px;padding:10px 12px;background:#f7f9fb;color:#223e56;border:1px solid #dce6ee;border-radius:7px;font-size:13px;font-weight:700;line-height:1.4;cursor:pointer;overflow-wrap:anywhere}
+.papers-category:hover{background:#eaf1f8}
+.papers-category[aria-pressed="true"]{color:white;background:#173981;border-color:#173981}
+.papers-category-count{font-size:12px;flex:none;min-width:24px;text-align:center;background:#dae5f0;border-radius:12px;padding:3px 5px;color:#244d69}
+.papers-category[aria-pressed="true"] .papers-category-count{background:#ffffff29;color:white}
+.papers-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:12px;margin-bottom:20px}
+.papers-field{display:grid;gap:6px;font-size:12px;font-weight:700;color:#344a60}
+.papers-field input,.papers-field select{border:1px solid #b9c9d8;border-radius:7px;background:white;color:#142335;padding:11px 10px;min-height:45px;width:100%;font-size:15px;min-width:0}
+.papers-result-heading{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:7px;margin-bottom:14px}
+.papers-result-heading h3{font-size:20px;margin:0;color:#162e48;line-height:1.3;scroll-margin-top:90px}
+.papers-count{font-size:12px;color:var(--muted);margin:0}
+.papers-list{display:grid;gap:10px;min-width:0}
+.papers-year{font-size:15px;font-weight:800;color:#244d69;padding:5px 0;margin-top:7px;border-bottom:1px solid #e1e8ef}
+.papers-card{padding:16px 17px;border:1px solid #dce4eb;border-radius:8px;min-width:0;overflow-wrap:anywhere}
+.papers-card h5{font-size:16px;line-height:1.4;font-weight:750;margin:0 0 8px}
+.papers-card-title a{color:#16365d;text-decoration:none}
+.papers-card-title a:hover,.papers-links a:hover{text-decoration:underline}
+.papers-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:12px;color:#475e73}
+.papers-rank{display:inline-flex;border:1px solid #b7dcc4;background:#edf8f0;color:#25633c;padding:3px 7px;border-radius:4px;font-weight:700;text-decoration:none}
+.papers-rank:hover{text-decoration:underline}
+.papers-summary{font-size:14px;line-height:1.55;margin:9px 0 10px;color:#334e64}
+.papers-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px 10px;font-size:12px}
+.papers-links a{color:#173981;font-weight:700}
+.papers-doi{color:#65798a;overflow-wrap:anywhere}
+.papers-empty{padding:30px 12px;text-align:center;color:var(--muted)}
+.papers-pagination{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px;font-size:13px;color:#435f76}
+.papers-pagination[hidden]{display:none}
+.papers-page-button{border:1px solid #b9c9d8;border-radius:6px;background:white;color:#173981;font-weight:700;padding:8px 12px;cursor:pointer}
+.papers-page-button:disabled{opacity:.45;cursor:default}
+.papers-category:focus-visible,.papers-page-button:focus-visible,.papers-field input:focus-visible,.papers-field select:focus-visible{outline:2px solid #3167bd;outline-offset:2px}
+@media(max-width:780px){.papers-layout{grid-template-columns:1fr;gap:20px}.papers-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.papers-category{min-height:48px}}
+@media(max-width:420px){.papers-heading{align-items:flex-start;gap:10px}.papers-total strong{font-size:25px}.papers-total span{font-size:10px}.papers-controls{grid-template-columns:1fr}.papers-card{padding:13px}.papers-category{font-size:12px;padding:8px;line-height:1.3}.papers-heading p{font-size:12px}.papers-archive{margin-top:20px}.internal-unlocked{padding:19px 15px}}
