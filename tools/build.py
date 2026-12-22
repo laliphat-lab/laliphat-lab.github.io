@@ -231,10 +231,31 @@ class Page:
     def course(self,item):
         t=self.t
         topics=''.join(f'<li>{e(topic)}</li>' for topic in item['topics'][self.i])
+        projects=self.term_projects(item.get('term_projects',[]))
         return f'''<article class="wrap inner-page course-detail"><div class="breadcrumb">{link(self.url('courses.html'),t('All courses','รายวิชาทั้งหมด'),'back-link')}</div>
         <header class="course-detail-heading"><h1 lang="en">{e(item['title'])}</h1></header>
         <div class="course-detail-grid"><section class="course-description" aria-labelledby="course-description-title"><h2 id="course-description-title">{t('Course Description','คำอธิบายรายวิชา')}</h2><p>{e(item['description'][self.i])}</p></section>
-        <section class="course-topics" aria-labelledby="course-topics-title"><h2 id="course-topics-title">{t('Key Topics','หัวข้อสำคัญ')}</h2><ul>{topics}</ul></section></div></article>'''
+        <section class="course-topics" aria-labelledby="course-topics-title"><h2 id="course-topics-title">{t('Key Topics','หัวข้อสำคัญ')}</h2><ul>{topics}</ul></section></div>{projects}</article>'''
+
+    def term_projects(self,projects):
+        if not projects:
+            return ''
+        t=self.t
+        cards=[]
+        for project in sorted(projects,key=lambda item:item['year'],reverse=True):
+            year=e(project['year'])
+            videos=[]
+            for video in project.get('videos',[]):
+                title=e(video['title'])
+                source=video['url']
+                url=e(source if source.startswith(('https://','http://')) else self.relative(source))
+                if source.split('?')[0].lower().endswith(('.mp4','.webm','.ogg')):
+                    videos.append(f'<figure class="project-video"><video controls playsinline preload="metadata" src="{url}" aria-label="{title}"></video><figcaption>{title}</figcaption></figure>')
+                else:
+                    videos.append(f'<a class="project-video-link" href="{url}" target="_blank" rel="noopener noreferrer">{title}{arrow("out")}</a>')
+            media=''.join(videos) if videos else f'<p class="project-video-empty">{t("Student project videos will be added here.","จะเพิ่มวิดีโอผลงานนักศึกษาในส่วนนี้")}</p>'
+            cards.append(f'<article class="term-project-year" id="term-project-{year}"><h3>{year}</h3><h4 lang="en">{e(project["topic"])}</h4><div class="term-project-videos">{media}</div></article>')
+        return f'<section class="term-projects" id="term-project" aria-labelledby="term-project-title"><h2 id="term-project-title">{t("Term Project","Term Project (โครงงานประจำรายวิชา)")}</h2><div class="term-project-grid">{"".join(cards)}</div></section>'
 
     def internal(self):
         t=self.t
@@ -266,7 +287,7 @@ class Page:
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="{theme_color}">{alt_links}
-<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261222-course-details' if self.route=='courses.html' or self.route.startswith('courses/') else '?v=20261222-courses')}"><script src="{self.asset('site.js')}" defer></script>{internal_head}</head>
+<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261222-term-project' if self.route in ('courses/introduction-to-robotics.html','courses/mechatronics.html') else '?v=20261222-course-details' if self.route=='courses.html' or self.route.startswith('courses/') else '?v=20261222-courses')}"><script src="{self.asset('site.js')}" defer></script>{internal_head}</head>
 <body class="{body_class}">{self.header()}<main id="main" tabindex="-1">{content}</main>{self.footer()}</body></html>'''
 
 def build():

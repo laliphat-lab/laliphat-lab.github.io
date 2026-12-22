@@ -470,3 +470,19 @@ html:lang(th) .eyebrow,html:lang(th) .view-tag,html:lang(th) .plate-top{letter-s
 .course-topics li::before{content:"";position:absolute;left:0;top:20px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
 @media(max-width:800px){.course-detail-grid{grid-template-columns:1fr;gap:30px}}
 @media(max-width:520px){.course-card-link{padding:17px 18px;min-height:64px;font-size:18px}.course-detail .course-detail-heading h1{font-size:clamp(32px,8.5vw,42px)}.course-detail-grid h2{font-size:25px}.course-topics h2{font-size:23px}}
+
+/* Student term projects, grouped by year. */
+.term-projects{margin-top:clamp(38px,6vw,76px);padding-top:clamp(24px,3vw,38px);border-top:1px solid var(--line);scroll-margin-top:28px}
+.term-projects>h2{font-size:clamp(27px,3vw,39px);line-height:1.25;letter-spacing:-.035em;margin:0 0 22px}
+.term-project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:16px}
+.term-project-year{display:flex;flex-direction:column;min-width:0;padding:clamp(18px,2.5vw,28px);border:1px solid var(--line);border-top:3px solid var(--blue);background:var(--surface);border-radius:9px;scroll-margin-top:28px}
+.term-project-year h3{font-size:clamp(24px,2.5vw,34px);line-height:1.2;letter-spacing:-.035em;color:var(--blue);margin:0 0 12px}
+.term-project-year h4{font-size:clamp(18px,1.8vw,23px);line-height:1.4;letter-spacing:-.02em;margin:0 0 18px;overflow-wrap:break-word}
+.term-project-videos{display:grid;gap:14px;margin-top:auto}
+.project-video-empty{border:1px dashed var(--line);border-radius:6px;color:var(--muted);font-size:14px;line-height:1.5;padding:18px;margin:0}
+.project-video{margin:0;min-width:0}
+.project-video video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#101b29;border-radius:6px}
+.project-video figcaption{font-size:14px;color:var(--muted);padding-top:8px}
+.project-video-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--line);border-radius:6px;color:var(--blue);font-weight:600}
+.project-video-link:hover{background:#edf4fd}
+.term-project-grid:has(>.term-project-year:only-child){grid-template-columns:minmax(0,580px)}

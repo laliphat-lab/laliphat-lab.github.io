@@ -41,6 +41,23 @@
         "พลศาสตร์ การสร้างวิถี และการควบคุมหุ่นยนต์",
         "เซนเซอร์ แมชชีนวิชัน และความอัตโนมัติของหุ่นยนต์เคลื่อนที่"
       ]
+    ],
+    "term_projects": [
+      {
+        "year": 2026,
+        "topic": "Thai Chess Robots",
+        "videos": []
+      },
+      {
+        "year": 2025,
+        "topic": "Vision-based pick and place robots",
+        "videos": []
+      },
+      {
+        "year": 2024,
+        "topic": "Vision-based pick and place robots",
+        "videos": []
+      }
     ]
   },
   {
@@ -217,6 +234,13 @@
         "การควบคุมวงเปิด วงปิด และ PID",
         "แมชชีนวิชัน การเรียนรู้ของเครื่อง และการสร้างต้นแบบแบบบูรณาการ"
       ]
+    ],
+    "term_projects": [
+      {
+        "year": 2026,
+        "topic": "Vision guided ball-balancing system",
+        "videos": []
+      }
     ]
   }
 ]
