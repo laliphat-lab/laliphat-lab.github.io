@@ -254,7 +254,11 @@ class Page:
                 title=e(video['title'])
                 source=video['url']
                 url=e(source if source.startswith(('https://','http://')) else self.relative(source))
-                if video.get('drive_id'):
+                if video.get('web_video'):
+                    web_video=e(self.relative(video['web_video']))
+                    poster=e(self.relative(video['poster']))
+                    videos.append(f'<figure class="project-video project-video-embed"><video controls muted playsinline preload="none" poster="{poster}" src="{web_video}" aria-label="{title}"></video><figcaption><span>{title}</span><a href="{url}" target="_blank" rel="noopener noreferrer">{t("Open in Drive","เปิดใน Drive")}{arrow("out")}</a></figcaption></figure>')
+                elif video.get('drive_id'):
                     drive_id=e(video['drive_id'])
                     videos.append(f'<figure class="project-video project-video-embed"><iframe src="https://drive.google.com/file/d/{drive_id}/preview" title="{title}" loading="lazy" allow="fullscreen" allowfullscreen></iframe><figcaption><span>{title}</span><a href="{url}" target="_blank" rel="noopener noreferrer">{t("Open in Drive","เปิดใน Drive")}{arrow("out")}</a></figcaption></figure>')
                 elif source.split('?')[0].lower().endswith(('.mp4','.webm','.ogg')):

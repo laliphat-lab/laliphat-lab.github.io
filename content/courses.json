@@ -51,31 +51,41 @@
             "title": "Project video 01",
             "url": "https://drive.google.com/file/d/1ODxQz0AAflZkhzwRTVajez4P2I0USF_z/view?usp=drivesdk",
             "drive_id": "1ODxQz0AAflZkhzwRTVajez4P2I0USF_z",
-            "source_file": "VID_20261214_132526.mp4"
+            "source_file": "VID_20261214_132526.mp4",
+            "web_video": "assets/videos/VID_20261214_132526.mp4",
+            "poster": "assets/videos/VID_20261214_132526.jpg"
           },
           {
             "title": "Project video 02",
             "url": "https://drive.google.com/file/d/1yJQLHehU3-wfBn94Xl4h3u2VErWTzVu0/view?usp=drivesdk",
             "drive_id": "1yJQLHehU3-wfBn94Xl4h3u2VErWTzVu0",
-            "source_file": "VID_20261214_144111.mp4"
+            "source_file": "VID_20261214_144111.mp4",
+            "web_video": "assets/videos/VID_20261214_144111.mp4",
+            "poster": "assets/videos/VID_20261214_144111.jpg"
           },
           {
             "title": "Project video 03",
             "url": "https://drive.google.com/file/d/1qxcS-HljBt6XqqDSilaLnV9fbLREVW_W/view?usp=drivesdk",
             "drive_id": "1qxcS-HljBt6XqqDSilaLnV9fbLREVW_W",
-            "source_file": "VID_20261214_144543.mp4"
+            "source_file": "VID_20261214_144543.mp4",
+            "web_video": "assets/videos/VID_20261214_144543.mp4",
+            "poster": "assets/videos/VID_20261214_144543.jpg"
           },
           {
             "title": "Project video 04",
             "url": "https://drive.google.com/file/d/19Jz-l2FheL3c-2f60_l9crxT6StQRVgo/view?usp=drivesdk",
             "drive_id": "19Jz-l2FheL3c-2f60_l9crxT6StQRVgo",
-            "source_file": "VID_20261214_145224.mp4"
+            "source_file": "VID_20261214_145224.mp4",
+            "web_video": "assets/videos/VID_20261214_145224.mp4",
+            "poster": "assets/videos/VID_20261214_145224.jpg"
           },
           {
             "title": "Project video 05",
             "url": "https://drive.google.com/file/d/1OxsUouyAvaJWIdIvk8Os0CgXRNTIxrIJ/view?usp=drivesdk",
             "drive_id": "1OxsUouyAvaJWIdIvk8Os0CgXRNTIxrIJ",
-            "source_file": "VID_20261214_150354.mp4"
+            "source_file": "VID_20261214_150354.mp4",
+            "web_video": "assets/videos/VID_20261214_150354.mp4",
+            "poster": "assets/videos/VID_20261214_150354.jpg"
           }
         ]
       },
@@ -121,67 +131,89 @@
             "title": "Project video 01",
             "url": "https://drive.google.com/file/d/1_Hv9l6OuuY-VV1dzAm0l5tuMJmGIzSj2/view?usp=drivesdk",
             "drive_id": "1_Hv9l6OuuY-VV1dzAm0l5tuMJmGIzSj2",
-            "source_file": "VID_20261214_094844.mp4"
+            "source_file": "VID_20261214_094844.mp4",
+            "web_video": "assets/videos/VID_20261214_094844.mp4",
+            "poster": "assets/videos/VID_20261214_094844.jpg"
           },
           {
             "title": "Project video 02",
             "url": "https://drive.google.com/file/d/151XwXGXZeEYd5yRWWxHZVL-FFhX4KGNR/view?usp=drivesdk",
             "drive_id": "151XwXGXZeEYd5yRWWxHZVL-FFhX4KGNR",
-            "source_file": "VID_20261214_100632.mp4"
+            "source_file": "VID_20261214_100632.mp4",
+            "web_video": "assets/videos/VID_20261214_100632.mp4",
+            "poster": "assets/videos/VID_20261214_100632.jpg"
           },
           {
             "title": "Project video 03",
             "url": "https://drive.google.com/file/d/1wtuun6mgQJmJguJpQaRs1KKflKvG_6Qx/view?usp=drivesdk",
             "drive_id": "1wtuun6mgQJmJguJpQaRs1KKflKvG_6Qx",
-            "source_file": "VID_20261214_101240.mp4"
+            "source_file": "VID_20261214_101240.mp4",
+            "web_video": "assets/videos/VID_20261214_101240.mp4",
+            "poster": "assets/videos/VID_20261214_101240.jpg"
           },
           {
             "title": "Project video 04",
             "url": "https://drive.google.com/file/d/1QFrXJYcn0LeXKEMS3TyDll26173Xrf7L/view?usp=drivesdk",
             "drive_id": "1QFrXJYcn0LeXKEMS3TyDll26173Xrf7L",
-            "source_file": "VID_20261214_104048.mp4"
+            "source_file": "VID_20261214_104048.mp4",
+            "web_video": "assets/videos/VID_20261214_104048.mp4",
+            "poster": "assets/videos/VID_20261214_104048.jpg"
           },
           {
             "title": "Project video 05",
             "url": "https://drive.google.com/file/d/1C0kYm_212kDDyYPgE3abMScSUwHvkxgK/view?usp=drivesdk",
             "drive_id": "1C0kYm_212kDDyYPgE3abMScSUwHvkxgK",
-            "source_file": "VID_20261214_105150.mp4"
+            "source_file": "VID_20261214_105150.mp4",
+            "web_video": "assets/videos/VID_20261214_105150.mp4",
+            "poster": "assets/videos/VID_20261214_105150.jpg"
           },
           {
             "title": "Project video 06",
             "url": "https://drive.google.com/file/d/1NbtKNfxkyg2XgULV61w83b5K_t93WcXL/view?usp=drivesdk",
             "drive_id": "1NbtKNfxkyg2XgULV61w83b5K_t93WcXL",
-            "source_file": "VID_20261214_110309.mp4"
+            "source_file": "VID_20261214_110309.mp4",
+            "web_video": "assets/videos/VID_20261214_110309.mp4",
+            "poster": "assets/videos/VID_20261214_110309.jpg"
           },
           {
             "title": "Project video 07",
             "url": "https://drive.google.com/file/d/1sNH2dc0XMW296kOb1y41-cuTkVnCaHRS/view?usp=drivesdk",
             "drive_id": "1sNH2dc0XMW296kOb1y41-cuTkVnCaHRS",
-            "source_file": "VID_20261214_111300.mp4"
+            "source_file": "VID_20261214_111300.mp4",
+            "web_video": "assets/videos/VID_20261214_111300.mp4",
+            "poster": "assets/videos/VID_20261214_111300.jpg"
           },
           {
             "title": "Project video 08",
             "url": "https://drive.google.com/file/d/1oheLgL3Cm7LvAq2R8qH7uXh7IP9Wtemj/view?usp=drivesdk",
             "drive_id": "1oheLgL3Cm7LvAq2R8qH7uXh7IP9Wtemj",
-            "source_file": "VID_20261214_111841.mp4"
+            "source_file": "VID_20261214_111841.mp4",
+            "web_video": "assets/videos/VID_20261214_111841.mp4",
+            "poster": "assets/videos/VID_20261214_111841.jpg"
           },
           {
             "title": "Project video 09",
             "url": "https://drive.google.com/file/d/15QtonanYIdsVU4g1J8bd1ssIxzqMgM-J/view?usp=drivesdk",
             "drive_id": "15QtonanYIdsVU4g1J8bd1ssIxzqMgM-J",
-            "source_file": "VID_20261214_112552.mp4"
+            "source_file": "VID_20261214_112552.mp4",
+            "web_video": "assets/videos/VID_20261214_112552.mp4",
+            "poster": "assets/videos/VID_20261214_112552.jpg"
           },
           {
             "title": "Project video 10",
             "url": "https://drive.google.com/file/d/1e_P_YUnHQz1BE-n-p2HLrUUkhaNGlnVy/view?usp=drivesdk",
             "drive_id": "1e_P_YUnHQz1BE-n-p2HLrUUkhaNGlnVy",
-            "source_file": "VID_20261214_113018.mp4"
+            "source_file": "VID_20261214_113018.mp4",
+            "web_video": "assets/videos/VID_20261214_113018.mp4",
+            "poster": "assets/videos/VID_20261214_113018.jpg"
           },
           {
             "title": "Project video 11",
             "url": "https://drive.google.com/file/d/1gF2-YiEjz1n6TVlFI4oNvU10PBgQ6V_N/view?usp=drivesdk",
             "drive_id": "1gF2-YiEjz1n6TVlFI4oNvU10PBgQ6V_N",
-            "source_file": "VID_20261214_114101.mp4"
+            "source_file": "VID_20261214_114101.mp4",
+            "web_video": "assets/videos/VID_20261214_114101.mp4",
+            "poster": "assets/videos/VID_20261214_114101.jpg"
           }
         ]
       }
@@ -217,13 +249,17 @@
             "title": "Project video 01",
             "url": "https://drive.google.com/file/d/1rudAfapfu9EBCwLAUgGXDOL2R1yWcm1e/view?usp=drivesdk",
             "drive_id": "1rudAfapfu9EBCwLAUgGXDOL2R1yWcm1e",
-            "source_file": "VID_20260910_191416.mp4"
+            "source_file": "VID_20260910_191416.mp4",
+            "web_video": "assets/videos/VID_20260910_191416.mp4",
+            "poster": "assets/videos/VID_20260910_191416.jpg"
           },
           {
             "title": "Project video 02",
             "url": "https://drive.google.com/file/d/1O3cTiORvSq44o80KmTY_Fk3whoHwptcA/view?usp=drivesdk",
             "drive_id": "1O3cTiORvSq44o80KmTY_Fk3whoHwptcA",
-            "source_file": "VID_20260911_103939.mp4"
+            "source_file": "VID_20260911_103939.mp4",
+            "web_video": "assets/videos/VID_20260911_103939.mp4",
+            "poster": "assets/videos/VID_20260911_103939.jpg"
           }
         ]
       }
