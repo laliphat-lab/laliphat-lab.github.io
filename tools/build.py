@@ -82,7 +82,7 @@ class Page:
         <p>{t('Interested in graduate research or a collaboration? Tell us what you would like to work on.','หากสนใจศึกษาต่อหรือทำวิจัยร่วมกัน เขียนมาเล่าโจทย์ที่อยากทำกับเราได้ครับ')}</p>
         {link(MAIL,SITE['email'],'email-link','out')}</div>
         <div class="visit"><h3>{t('Visit our lab','เยี่ยมชมแล็บของเรา')}</h3><p>{t('Room 613 · 6th floor','ห้องแล็บ 613 ชั้น 6')}<br>{t('Department of Mechanical Engineering','ภาควิชาวิศวกรรมเครื่องกล')}<br>{t('Thammasat University, Rangsit Campus','มหาวิทยาลัยธรรมศาสตร์ ศูนย์รังสิต')}<br>{t('Pathum Thani, Thailand','จังหวัดปทุมธานี ประเทศไทย')}</p>
-        <a href="{e(MAP_URL)}" class="map-link" target="_blank" rel="noopener noreferrer" aria-label="{t('Open the lab location in Google Maps','เปิดที่ตั้งแล็บใน Google Maps')}"><span class="map-pin" aria-hidden="true"></span>Let navigate you{arrow('out')}</a>
+        <a href="{e(MAP_URL)}" class="map-link" target="_blank" rel="noopener noreferrer" aria-label="{t('Open the lab location in Google Maps','เปิดที่ตั้งแล็บใน Google Maps')}"><span class="map-pin" aria-hidden="true"></span>Let me navigate{arrow('out')}</a>
         {link(SITE['graduate'],t('Graduate admissions','การรับสมัครระดับบัณฑิตศึกษา'),'light-link','out')}</div></div>
         <div class="wrap footer-base"><span lang="en">{e(SITE['name'])}</span><div>{link(self.url('people.html#credits'),t('Image credits','ที่มาของภาพ'))}{link(SITE['legacy'],t('Original lab archive','คลังผลงานเดิม'),'','out')}</div></div></footer>'''
 
