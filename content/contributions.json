@@ -1,5 +1,19 @@
 [
   {
+    "id": "wearable-assistive-vision",
+    "type": "conference",
+    "year": 2026,
+    "title": "Development of a Wearable Assistive Vision Device for Blinds Using Machine Learning and Vision",
+    "authors": "X. Tang, T. Radomngam, L. Manamanchaiyaporn",
+    "venue": "ICRCA · 10th International Conference on Robotics, Control and Automation",
+    "link": "https://ieeexplore.ieee.org/xpl/conhome/11749791/proceeding",
+    "source": "proceedings",
+    "summary": [
+      "A Raspberry Pi-based wearable headband combines machine vision, face recognition, text-to-speech and obstacle sensing to assist people with visual impairments.",
+      "พัฒนาอุปกรณ์สวมศีรษะบน Raspberry Pi ที่ใช้การประมวลผลภาพ การจดจำใบหน้า การอ่านออกเสียงข้อความ และการตรวจจับสิ่งกีดขวาง เพื่อช่วยเหลือผู้พิการทางสายตา"
+    ]
+  },
+  {
     "id": "risk-perception",
     "type": "journal",
     "year": 2026,

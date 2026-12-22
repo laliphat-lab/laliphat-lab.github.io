@@ -117,7 +117,7 @@
       ["On-device inference", "การประมวลผลบนอุปกรณ์", "We consider detection accuracy alongside the delay from image capture to the cue delivered to the user.", "เราพิจารณาทั้งความแม่นยำในการตรวจจับและเวลาตั้งแต่กล้องรับภาพจนผู้ใช้ได้รับสัญญาณ"],
       ["Assistive feedback", "การสื่อสารกับผู้ใช้", "Indoor obstacle scenarios help us examine missed objects, false alerts and how easily a user can interpret each cue.", "สถานการณ์ที่มีสิ่งกีดขวางภายในอาคารช่วยให้เราตรวจสอบทั้งการพลาดวัตถุ การเตือนผิด และความเข้าใจของผู้ใช้ต่อสัญญาณแต่ละแบบ"]
     ],
-    "records": [],
+    "records": ["wearable-assistive-vision"],
     "link": ["Eye for Blinds in the lab archive", "โครงการ Eye for Blinds บนเว็บแล็บเดิม", "https://sites.google.com/view/laliphatlab/upcoming-and-past-research"]
   }
 ]

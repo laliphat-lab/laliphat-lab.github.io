@@ -134,11 +134,12 @@ class Page:
         title=record['title']
         tag=SINGULAR[record['type']][self.i]
         year=record['year'] or t('Undated','ไม่ระบุปี')
-        label=t('Publisher','สำนักพิมพ์') if record['source']=='publisher' else t('Lab archive','คลังแล็บเดิม')
+        label=t('Publisher','สำนักพิมพ์') if record['source']=='publisher' else t('IEEE proceedings','เอกสารรวมบทความ IEEE') if record['source']=='proceedings' else t('Lab archive','คลังแล็บเดิม')
         metadata=' · '.join(e(v) for v in (tag,record['venue']) if v)
         authors=f'<p class="authors" lang="en">{e(record["authors"])}</p>' if record['authors'] else ''
+        summary=f'<p class="authors">{e(record["summary"][self.i])}</p>' if record.get('summary') else ''
         return f'''<article class="record" id="{e(record['id'])}" data-record data-type="{e(record['type'])}">
-        <span class="record-year">{e(year)}</span><div><p class="record-meta">{metadata}</p><h2 lang="en">{e(title)}</h2>{authors}</div>
+        <span class="record-year">{e(year)}</span><div><p class="record-meta">{metadata}</p><h2 lang="en">{e(title)}</h2>{authors}{summary}</div>
         {link(record['link'],label,'record-link','out')}</article>'''
 
     def archive(self):
@@ -162,7 +163,11 @@ class Page:
         more=[]
         for k in sorted(item['records'], key=lambda k: -(BY_ID[k]['year'] or 0)):
             r=BY_ID[k]
-            more.append(f'<div class="related-row"><small>{r["year"]} · {e(r["venue"])}</small>{link(r["link"],r["title"],"related-title","out")}</div>')
+            venue=e(r["venue"])
+            if r["source"]=="proceedings":
+                venue+=" · "+t("IEEE proceedings","เอกสารรวมบทความ IEEE")
+            summary=f'<p>{e(r["summary"][self.i])}</p>' if r.get("summary") else ""
+            more.append(f'<div class="related-row"><small>{r["year"]} · {venue}</small>{link(r["link"],r["title"],"related-title","out")}{summary}</div>')
         if item.get('link'):
             en,th,url=item['link']
             more.append(f'<div class="related-row">{link(url,t(en,th),"related-title","out")}</div>')
