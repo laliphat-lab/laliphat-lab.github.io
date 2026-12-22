@@ -111,7 +111,7 @@ class Page:
                 <span class="gallery-abstract-visual">{photo}{kind_label}</span><span class="gallery-abstract-caption">{e(short)}<span class="arrow" aria-hidden="true">↗</span></span></a>""")
             slides.append(f"""<div class="gallery-slide" data-slide role="group" aria-label="{e(t('Research set','ชุดผลงาน') + f' {index+1} / {len(groups)}')}" {'hidden' if index else ''}>
             <div class="gallery-abstract-grid">{''.join(cards)}</div></div>""")
-        return f"""<div class="gallery abstract-gallery" role="region" aria-label="{t('Graphical abstracts gallery','แกลเลอรีภาพสรุปงานวิจัย')}" data-gallery data-interval="8000">
+        return f"""<div class="gallery abstract-gallery" role="region" aria-label="{t('Graphical abstracts gallery','แกลเลอรีภาพสรุปงานวิจัย')}" data-gallery data-interval="3000">
         <div class="gallery-topline"><span class="gallery-heading">{t('Research gallery','ภาพงานวิจัยของแล็บ')}</span><span class="gallery-count" data-slide-count aria-live="off">01 / {len(groups):02}</span></div>
         <div class="gallery-slides" aria-live="off">{''.join(slides)}</div>
         <div class="gallery-bottomline"><a class="source-link" href="{self.url('contributions.html')}">{t('Explore all contributions','ดูผลงานทั้งหมด')}{arrow('right')}</a>
