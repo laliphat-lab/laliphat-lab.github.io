@@ -12,6 +12,7 @@ import argparse
 import base64
 import csv
 import getpass
+import gzip
 import hashlib
 import json
 import re
@@ -42,7 +43,12 @@ def main():
     enc = lambda b: base64.b64encode(b).decode("ascii")
     key = lambda salt: hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 600000, dklen=32)
     try:
-        data = json.loads(AESGCM(key(b64(envelope["salt"]))).decrypt(b64(envelope["iv"]), b64(envelope["ciphertext"]), None))
+        plain = AESGCM(key(b64(envelope["salt"]))).decrypt(b64(envelope["iv"]), b64(envelope["ciphertext"]), None)
+        if envelope.get("compression") == "gzip":
+            plain = gzip.decompress(plain)
+        elif envelope.get("compression"):
+            raise ValueError("Unsupported compression")
+        data = json.loads(plain)
     except Exception:
         parser.error("Unable to decrypt vault with the current password.")
     archive = data["researchPapers"]
@@ -82,6 +88,9 @@ def main():
                      "url": "https://doi.org/" + doi,
                      "summary": {"en": row["summary_en"], "th": row["summary_th"]},
                      "rankings": rankings}
+                for other_cid, other_items in index.items():
+                    if other_cid != row["category"]:
+                        other_items.pop(doi.lower(), None)
                 index[row["category"]][doi.lower()] = p
                 changes += 1
             except ValueError as exc:
@@ -95,7 +104,7 @@ def main():
     # Preserve the explicit partial-coverage designation.
     salt, iv = secrets.token_bytes(16), secrets.token_bytes(12)
     plain = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
-    ciphertext = AESGCM(key(salt)).encrypt(iv, plain, None)
+    ciphertext = AESGCM(key(salt)).encrypt(iv, gzip.compress(plain, compresslevel=9) if envelope.get("compression") == "gzip" else plain, None)
     result = {**envelope, "salt": enc(salt), "iv": enc(iv), "ciphertext": enc(ciphertext)}
     temp = VAULT.with_suffix(".tmp")
     temp.write_text(json.dumps(result, separators=(",", ":")) + "\n", encoding="utf-8")

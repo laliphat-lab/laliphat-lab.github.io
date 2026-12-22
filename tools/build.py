@@ -188,7 +188,7 @@ class Page:
 
     def internal(self):
         t=self.t
-        return f'''<section class="internal-page"><div class="wrap internal-wrap" data-internal-page data-vault="{self.asset('internal-content.v1.json')+'?v=5'}" data-language="{self.lang}" data-checking="{t('Unlocking…','กำลังปลดล็อก…')}" data-wrong="{t('Incorrect password. Please try again.','รหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง')}" data-error="{t('Unable to open the workspace. Please refresh and try again.','ไม่สามารถเปิดพื้นที่ภายในได้ กรุณารีเฟรชแล้วลองอีกครั้ง')}" data-unavailable="{t('A browser with HTTPS and Web Crypto support is required.','ต้องใช้เบราว์เซอร์ที่รองรับ HTTPS และ Web Crypto')}">
+        return f'''<section class="internal-page"><div class="wrap internal-wrap" data-internal-page data-vault="{self.asset('internal-content.v1.json')+'?v=6'}" data-language="{self.lang}" data-checking="{t('Unlocking…','กำลังปลดล็อก…')}" data-wrong="{t('Incorrect password. Please try again.','รหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง')}" data-error="{t('Unable to open the workspace. Please refresh and try again.','ไม่สามารถเปิดพื้นที่ภายในได้ กรุณารีเฟรชแล้วลองอีกครั้ง')}" data-unavailable="{t('A browser with HTTPS and Web Crypto support is required.','ต้องใช้เบราว์เซอร์ที่รองรับ HTTPS และ Web Crypto')}">
         <div class="internal-panel" data-lock-panel>
           <div class="internal-lock" aria-hidden="true"><span></span></div>
           <h1>Lab Internal</h1><p class="internal-lede">{t('Enter the shared lab password to access the internal workspace.','กรอกรหัสผ่านกลางของแล็บเพื่อเข้าใช้งานพื้นที่ภายใน')}</p>
@@ -211,7 +211,7 @@ class Page:
         theme_color = '#0c1522' if home else '#f8f8f5'
         body_class = 'home-page' if home else 'academic-page'
         internal = self.route == 'internal.html'
-        internal_head = f'<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{self.asset("internal-research.css")+"?v=3"}"><script src="{self.asset("internal-v4.js")}" defer></script>' if internal else ''
+        internal_head = f'<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{self.asset("internal-research.css")+"?v=3"}"><script src="{self.asset("internal-v5.js")}" defer></script>' if internal else ''
         alt_links=''.join(f'<link rel="alternate" hreflang="{code}" href="{self.url(self.route,code)}">' for code in ['en','th'])
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
