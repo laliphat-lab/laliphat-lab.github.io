@@ -207,5 +207,60 @@
       "Pilot transportation vehicle",
       "ต้นแบบยานพาหนะขนส่ง"
     ]
-  }
+  },
+  "researchConceptGallery": [
+    {
+      "id": "humanoid-bin-picking-delivery",
+      "title": [
+        "Humanoid bin picking & delivery",
+        "ฮิวแมนนอยด์หยิบแยกและเดินส่งของ"
+      ],
+      "alt": [
+        "Conceptual humanoid robot picking items from a bin and carrying a tote to a destination.",
+        "ภาพแนวคิดฮิวแมนนอยด์หยิบชิ้นงานจากกล่องและเดินนำกล่องส่งยังปลายทาง"
+      ],
+      "image": "research-concepts/humanoid-bin-picking-delivery.webp",
+      "area": "humanoid-robots"
+    },
+    {
+      "id": "go2-tunnel-exploration",
+      "title": [
+        "Unitree Go2 · Metro tunnel inspection",
+        "Unitree Go2 สำรวจอุโมงค์รถไฟฟ้าใต้ดิน"
+      ],
+      "alt": [
+        "Conceptual rear view of Unitree Go2 walking into an underground metro construction tunnel, projecting forward headlights and scanning the concrete lining with its onboard LiDAR.",
+        "ภาพแนวคิด Unitree Go2 มุมมองด้านหลังขณะเดินเข้าสู่อุโมงค์ก่อสร้างรถไฟฟ้าใต้ดิน ส่องไฟไปด้านหน้าและสแกนผนังคอนกรีตด้วย LiDAR บนตัวหุ่นยนต์"
+      ],
+      "image": "research-concepts/go2-tunnel-exploration.webp",
+      "area": "quadruped-robots"
+    },
+    {
+      "id": "ur5-table-tennis",
+      "title": [
+        "UR5 · Human–robot table tennis",
+        "UR5 ตีปิงปองกับมนุษย์"
+      ],
+      "alt": [
+        "Conceptual UR5-series collaborative robot holding a paddle and playing table tennis with a person.",
+        "ภาพแนวคิดแขนกลตระกูล UR5 ถือไม้ปิงปองและเล่นปิงปองกับมนุษย์"
+      ],
+      "image": "research-concepts/ur5-table-tennis.webp",
+      "area": "robot-manipulators"
+    },
+    {
+      "id": "lattice-soft-gripper",
+      "title": [
+        "Lattice soft gripper · Ball manipulation",
+        "กริปเปอร์อ่อนนุ่มแบบแลตทิซคลึงลูกบอล"
+      ],
+      "alt": [
+        "Conceptual open-cell lattice elastomer gripper conforming to and rolling a ball.",
+        "ภาพแนวคิดกริปเปอร์อีลาสโตเมอร์โครงสร้างแลตทิซปรับรูปเพื่อคลึงลูกบอล"
+      ],
+      "image": "research-concepts/lattice-soft-gripper.webp",
+      "area": "soft-robotics"
+    }
+  ],
+  "includeLabGalleryPhotos": false
 }

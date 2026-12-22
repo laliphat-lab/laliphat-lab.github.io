@@ -88,22 +88,31 @@ class Page:
 
     def gallery(self):
         t = self.t
-        records = [r for r in RECORDS if r.get('graphic')]
-        groups = [records[n:n+4] for n in range(0,len(records),4)]
         labels = SITE.get('graphicalAbstractTitles',{})
+        cards_data = [{'id':r['id'],'kind':'contribution','title':labels.get(r['id'],[r['title'],r['title']]),'alt':r['graphic']['caption'],'image':r['graphic']['image'],'href':r['link'],'full_title':r['title']} for r in RECORDS if r.get('graphic')]
+        for r in SITE.get('researchConceptGallery',[]):
+            cards_data.append({**r,'kind':'concept','href':self.url('research/'+r['area']+'.html')})
+        if SITE.get('includeLabGalleryPhotos'):
+            for r in SITE['gallery']:
+                cards_data.append({**r,'kind':'lab-photo','href':r['link']})
+        groups = [cards_data[n:n+4] for n in range(0,len(cards_data),4)]
         slides = []
         for index,group in enumerate(groups):
             cards = []
             for r in group:
-                graphic = r['graphic']
-                short = labels.get(r['id'],[r['title'],r['title']])[self.i]
-                photo = self.img(graphic['image'],graphic['caption'][self.i],cls='gallery-abstract-image',lazy=(index != 0),dims='width="760" height="500"')
-                cards.append(f"""<a class="gallery-abstract-card" href="{e(r['link'])}" data-contribution="{e(r['id'])}" title="{e(r['title'])}" aria-label="{e(short + ' — ' + t('Open research source','เปิดแหล่งอ้างอิงงานวิจัย'))}">
-                {photo}<span class="gallery-abstract-caption">{e(short)}<span class="arrow" aria-hidden="true">↗</span></span></a>""")
+                short = r['title'][self.i]
+                is_record = r['kind']=='contribution'
+                is_concept = r['kind']=='concept'
+                label = (t('Research concept','แนวคิดงานวิจัย') if is_concept else t('Lab photo','ภาพจริงจากแล็บ')) if not is_record else ''
+                kind_label = f'<span class="gallery-kind">{e(label)}</span>' if label else ''
+                photo = self.img(r['image'],r['alt'][self.i],cls='gallery-abstract-image',lazy=(index != 0),dims='width="760" height="500"')
+                action = t('Open research area','เปิดสาขาวิจัย') if is_concept else t('Open research source','เปิดแหล่งอ้างอิงงานวิจัย') if is_record else t('Open source','เปิดแหล่งที่มา')
+                cards.append(f"""<a class="gallery-abstract-card gallery-kind-{e(r['kind'])}" href="{e(r['href'])}" data-{e(r['kind'])}="{e(r['id'])}" title="{e(r.get('full_title',short))}" aria-label="{e(short + ' — ' + action)}">
+                <span class="gallery-abstract-visual">{photo}{kind_label}</span><span class="gallery-abstract-caption">{e(short)}<span class="arrow" aria-hidden="true">↗</span></span></a>""")
             slides.append(f"""<div class="gallery-slide" data-slide role="group" aria-label="{e(t('Research set','ชุดผลงาน') + f' {index+1} / {len(groups)}')}" {'hidden' if index else ''}>
             <div class="gallery-abstract-grid">{''.join(cards)}</div></div>""")
         return f"""<div class="gallery abstract-gallery" role="region" aria-label="{t('Graphical abstracts gallery','แกลเลอรีภาพสรุปงานวิจัย')}" data-gallery data-interval="8000">
-        <div class="gallery-topline"><span class="gallery-heading">{t('Graphical abstracts','ภาพแนวคิดสรุปงานวิจัย')}</span><span class="gallery-count" data-slide-count aria-live="off">01 / {len(groups):02}</span></div>
+        <div class="gallery-topline"><span class="gallery-heading">{t('Research gallery','ภาพงานวิจัยของแล็บ')}</span><span class="gallery-count" data-slide-count aria-live="off">01 / {len(groups):02}</span></div>
         <div class="gallery-slides" aria-live="off">{''.join(slides)}</div>
         <div class="gallery-bottomline"><a class="source-link" href="{self.url('contributions.html')}">{t('Explore all contributions','ดูผลงานทั้งหมด')}{arrow('right')}</a>
         <div class="gallery-controls" hidden>
@@ -319,7 +328,7 @@ class Page:
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="{theme_color}">{alt_links}
-<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261223-home-abstracts' if home else '?v=20261223-graphical-abstracts' if self.route=='contributions.html' else '?v=20261222-project-videos' if self.route in ('courses/introduction-to-robotics.html','courses/mechatronics.html','courses/intelligent-system-and-road-to-robotics.html') else '?v=20261222-course-details' if self.route=='courses.html' or self.route.startswith('courses/') else '?v=20261222-courses')}"><script src="{self.asset('site.js')+('?v=20261223-home-abstracts' if home else '')}" defer></script>{internal_head}</head>
+<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261223-home-research-gallery' if home else '?v=20261223-graphical-abstracts' if self.route=='contributions.html' else '?v=20261222-project-videos' if self.route in ('courses/introduction-to-robotics.html','courses/mechatronics.html','courses/intelligent-system-and-road-to-robotics.html') else '?v=20261222-course-details' if self.route=='courses.html' or self.route.startswith('courses/') else '?v=20261222-courses')}"><script src="{self.asset('site.js')+('?v=20261223-home-research-gallery' if home else '')}" defer></script>{internal_head}</head>
 <body class="{body_class}">{self.header()}<main id="main" tabindex="-1">{content}</main>{self.footer()}</body></html>'''
 
 def build():
