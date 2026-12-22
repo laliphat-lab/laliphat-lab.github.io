@@ -318,6 +318,34 @@
     ]
   },
   {
+    "id": "miniature-robotics",
+    "title": "Miniature Robotics",
+    "description": [
+      "Study of the principles, design and control of miniature robotic systems at millimeter, micro- and nanometer scales. The course explores scaling laws, small-scale mechanics, locomotion in confined and fluid environments, fabrication and materials, and untethered actuation using magnetic and other external fields. Topics include sensing, localization, navigation and collective robotic behavior, with applications in biomedical engineering, targeted therapy and precision manipulation.",
+      "ศึกษาหลักการ การออกแบบ และการควบคุมระบบหุ่นยนต์ขนาดเล็กตั้งแต่ระดับมิลลิเมตร ไมโครเมตร ไปจนถึงนาโนเมตร ครอบคลุมกฎการเปลี่ยนสเกล กลศาสตร์ขนาดเล็ก การเคลื่อนที่ในพื้นที่จำกัดและของไหล การขึ้นรูปและวัสดุ ตลอดจนการขับเคลื่อนแบบไร้สายด้วยสนามแม่เหล็กและสนามภายนอกอื่น ๆ รวมถึงการตรวจวัด การระบุตำแหน่ง การนำทาง และพฤติกรรมของหุ่นยนต์แบบฝูง โดยเชื่อมโยงกับงานวิศวกรรมชีวการแพทย์ การรักษาแบบมุ่งเป้า และการจัดการวัตถุอย่างแม่นยำ"
+    ],
+    "topics": [
+      [
+        "Scaling laws and small-scale mechanics",
+        "Design, materials and fabrication of miniature robots",
+        "Locomotion in confined spaces and low-Reynolds-number flows",
+        "Magnetic and other untethered actuation methods",
+        "Sensing, localization and closed-loop navigation",
+        "Collective behavior and swarm robotics",
+        "Biomedical and precision-manipulation applications"
+      ],
+      [
+        "กฎการเปลี่ยนสเกลและกลศาสตร์ขนาดเล็ก",
+        "การออกแบบ วัสดุ และการสร้างหุ่นยนต์ขนาดเล็ก",
+        "การเคลื่อนที่ในพื้นที่จำกัดและของไหลที่มีเลขเรย์โนลด์ต่ำ",
+        "การขับเคลื่อนแบบไร้สายด้วยสนามแม่เหล็กและวิธีอื่น ๆ",
+        "การตรวจวัด การระบุตำแหน่ง และการนำทางแบบป้อนกลับ",
+        "พฤติกรรมรวมกลุ่มและหุ่นยนต์แบบฝูง",
+        "การประยุกต์ใช้ทางชีวการแพทย์และการจัดการวัตถุอย่างแม่นยำ"
+      ]
+    ]
+  },
+  {
     "id": "gyroscope-lab",
     "title": "Gyroscope Lab",
     "description": [
