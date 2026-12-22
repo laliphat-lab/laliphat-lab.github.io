@@ -57,7 +57,7 @@ python tools/build.py
 
 ### Research Papers — bulk bibliography
 
-Lab Internal → Research Papers มีคลังบทความวารสารแยกเป็น 7 หมวด (milli/micro/nano, small-scale, humanoid, quadruped, biomimetic soft robotics, soft gripper, Edge AI wearables) พร้อมการค้นหา กรองปี (2000–ปัจจุบัน) สำนักพิมพ์ วารสาร และ Scopus Q1 / JCR Q1 / Q1 ทั้งสองฐาน และแบ่งหน้า 25 รายการ เรียงปีใหม่ไปเก่า ข้อมูลทุกหมวดอยู่ใน vault ที่เข้ารหัส ไม่อยู่ใน JavaScript หรือ HTML สาธารณะ
+Lab Internal → Research Papers มีคลังบทความวารสารแยกเป็น 8 หมวด (milli/micro/nano, small-scale, humanoid, quadruped, biomimetic soft robotics, soft gripper, Edge AI wearables และ Advanced & Learning-Based Control) พร้อมการค้นหา กรองปี (2000–ปัจจุบัน) สำนักพิมพ์ วารสาร และ Scopus Q1 / JCR Q1 / Q1 ทั้งสองฐาน และแบ่งหน้า 25 รายการ เรียงปีใหม่ไปเก่า ข้อมูลทุกหมวดอยู่ใน vault ที่เข้ารหัส ไม่อยู่ใน JavaScript หรือ HTML สาธารณะ หมวด Advanced & Learning-Based Control และป้ายเทคนิคการควบคุมจะจำแนกเพิ่มเติมจากข้อมูลดัชนีที่ถอดรหัสแล้วในเบราว์เซอร์ (ไม่ใช่การตรวจสอบฉบับเต็ม) บทความหนึ่งรายการอยู่ได้หลายหมวดและนับ DOI เพียงครั้งเดียวในยอดรวม
 
 คลังฉบับขยายไม่รวมบทความ Elsevier หรือ MDPI และรับวารสาร Q1 อย่างน้อยหนึ่งฐานใน Scopus (CiteScore) หรือ JCR (JIF) โดยแสดงอันดับที่ดีที่สุดพร้อมปีอ้างอิงและลิงก์หลักฐานแยกกัน (ส่วนใหญ่ปี 2025) ข้อมูลอันดับได้จากแหล่งอ้างอิงสาธารณะ ไม่ใช่การส่งออกโดยตรงจากฐานสมาชิก และไม่ได้ยืนยันอันดับในปีตีพิมพ์ของแต่ละบทความ คลังยังไม่ใช่การรวบรวมแบบครบถ้วนทั้งสองฐาน
 
@@ -69,7 +69,7 @@ Lab Internal → Research Papers มีคลังบทความวาร�
 category,year,title,journal,publisher,doi,summary_en,summary_th,scopus_year,scopus_quartile,scopus_url,jcr_year,jcr_quartile,jcr_url
 ```
 
-category ใช้ `micro`, `small`, `humanoid`, `quadruped`, `soft-biomimetic`, `soft-gripper`, `wearable`; ต้องมีอันดับ Q1 จาก Scopus (CiteScore) หรือ JCR (JIF) อย่างน้อยหนึ่งฐาน; แต่ละฐานระบุปี ควอไทล์ (Q1–Q4) และ URL HTTPS ของหลักฐาน หรือเว้นครบทั้งสามช่องหากยังไม่ยืนยัน; ไม่รับสำนักพิมพ์ Elsevier หรือ MDPI ตัวนำเข้าไม่ตรวจสอบความถูกต้องของหลักฐานทางวิชาการเอง
+category ใช้ `micro`, `small`, `humanoid`, `quadruped`, `soft-biomimetic`, `soft-gripper`, `wearable`, `advanced-control` โดยระบุได้หลายหมวดคั่นด้วย semicolon (เช่น `micro;advanced-control`) และการนำเข้าใหม่จะรักษาหมวดที่อยู่เดิมไว้; ต้องมีอันดับ Q1 จาก Scopus (CiteScore) หรือ JCR (JIF) อย่างน้อยหนึ่งฐาน; แต่ละฐานระบุปี ควอไทล์ (Q1–Q4) และ URL HTTPS ของหลักฐาน หรือเว้นครบทั้งสามช่องหากยังไม่ยืนยัน; ไม่รับสำนักพิมพ์ Elsevier หรือ MDPI ตัวนำเข้าไม่ตรวจสอบความถูกต้องของหลักฐานทางวิชาการเอง
 
 ```sh
 python tools/import_research_papers.py /path/outside/repo/reviewed-papers.csv

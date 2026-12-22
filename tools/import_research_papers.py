@@ -4,6 +4,7 @@ Install cryptography; run from a terminal:
     python tools/import_research_papers.py /private/reviewed-papers.csv
 Required columns: category,year,title,journal,publisher,doi,summary_en,summary_th,
 scopus_year,scopus_quartile,scopus_url,jcr_year,jcr_quartile,jcr_url
+The category column accepts one or more semicolon-separated category IDs. Existing memberships are retained.
 Optional columns: corresponding_authors (semicolon-separated names) and corresponding_author_url (source). Only fill when explicitly identified by the source. Existing verified names are preserved on subsequent imports.
 Each row must include independently checked CiteScore or JCR Q1 status and an original summary. Either complete ranking may be omitted when unverified. Elsevier and MDPI are excluded.
 The importer validates structure, not the accuracy of bibliographic or ranking claims.
@@ -56,6 +57,10 @@ def main():
     if archive.get("version") != 2:
         parser.error("Archive must be migrated to version 2 first.")
     categories = {c["id"]: c for c in archive["categories"]}
+    if "advanced-control" not in categories:
+        category = {"id": "advanced-control", "label": {"en": "Advanced & Learning-Based Control", "th": "การควบคุมขั้นสูงและการควบคุมด้วยการเรียนรู้"}, "papers": []}
+        archive["categories"].append(category)
+        categories["advanced-control"] = category
     index = {cid: {p["doi"].lower(): p for p in c["papers"]} for cid,c in categories.items()}
     changes = 0
     with path.open(encoding="utf-8-sig", newline="") as file:
@@ -67,7 +72,8 @@ def main():
             try:
                 year = int(row["year"])
                 doi = row["doi"].removeprefix("https://doi.org/").removeprefix("http://doi.org/")
-                if (not all(row[k] for k in BASE) or row["category"] not in categories or
+                category_ids = list(dict.fromkeys(c.strip() for c in row["category"].split(";") if c.strip()))
+                if (not all(row[k] for k in BASE) or not category_ids or any(cid not in categories for cid in category_ids) or
                     not archive["startYear"] <= year <= date.today().year or not DOI.fullmatch(doi)):
                     raise ValueError("invalid category, date, DOI or empty field")
                 if re.search(r"elsevier|mdpi|cell press|academic press|pergamon", row["publisher"], re.I) or doi.lower().startswith(("10.1016/", "10.3390/")):
@@ -85,11 +91,15 @@ def main():
                     rankings[key_] = {"system": system, "metric": metric, "year": rank_year, "quartile": q, "url": u}
                 if not any(r and r["quartile"] == "Q1" for r in rankings.values()):
                     raise ValueError("requires Scopus CiteScore Q1 or JCR JIF Q1")
-                existing = next((items[doi.lower()] for items in index.values() if doi.lower() in items), {})
+                existing_records = [items[doi.lower()] for items in index.values() if doi.lower() in items]
+                existing = max(existing_records, key=lambda paper: len(paper.get("correspondingAuthors") or []), default={})
+                existing_topics = list(dict.fromkeys(topic for paper in existing_records for topic in paper.get("topics", []) if isinstance(topic, str)))
                 p = {**existing, "title": row["title"], "year": year, "journal": row["journal"], "publisher": row["publisher"], "doi": doi,
                      "url": "https://doi.org/" + doi,
                      "summary": {"en": row["summary_en"], "th": row["summary_th"]},
                      "rankings": rankings}
+                if existing_topics:
+                    p["topics"] = existing_topics
                 names = [n.strip() for n in (raw.get("corresponding_authors") or "").split(";") if n.strip()]
                 source = (raw.get("corresponding_author_url") or "").strip()
                 if names or source:
@@ -98,10 +108,11 @@ def main():
                         raise ValueError("corresponding authors require a valid HTTPS source")
                     p["correspondingAuthors"] = list(dict.fromkeys(names))
                     p["correspondingAuthorSource"] = {"label": "Verified source", "url": source}
-                for other_cid, other_items in index.items():
-                    if other_cid != row["category"]:
-                        other_items.pop(doi.lower(), None)
-                index[row["category"]][doi.lower()] = p
+                # Update shared metadata across existing and newly assigned memberships;
+                # adding a category is not a request to remove the others.
+                memberships = set(category_ids) | {cid for cid, items in index.items() if doi.lower() in items}
+                for cid in memberships:
+                    index[cid][doi.lower()] = p
                 changes += 1
             except ValueError as exc:
                 parser.error(f"Invalid CSV row {i}: {exc}. No changes saved.")
