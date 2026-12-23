@@ -5,7 +5,7 @@ Install cryptography; run from a terminal:
 Required columns: category,year,title,journal,publisher,doi,summary_en,summary_th,
 scopus_year,scopus_quartile,scopus_url,jcr_year,jcr_quartile,jcr_url
 The category column accepts one or more semicolon-separated category IDs. Existing memberships are retained.
-Optional columns: corresponding_authors (semicolon-separated names) and corresponding_author_url (source). Only fill when explicitly identified by the source. Existing verified names are preserved on subsequent imports.
+Optional columns: topics (semicolon-separated indexed or verified material/control terms), corresponding_authors (semicolon-separated names) and corresponding_author_url (source). Only fill when explicitly identified by the source. Existing verified names are preserved on subsequent imports.
 Each row must include independently checked CiteScore or JCR Q1 status and an original summary. Either complete ranking may be omitted when unverified. Elsevier and MDPI are excluded.
 The importer validates structure, not the accuracy of bibliographic or ranking claims.
 No plaintext data or password is written to the repository.
@@ -61,6 +61,10 @@ def main():
         category = {"id": "advanced-control", "label": {"en": "Advanced & Learning-Based Control", "th": "การควบคุมขั้นสูงและการควบคุมด้วยการเรียนรู้"}, "papers": []}
         archive["categories"].append(category)
         categories["advanced-control"] = category
+    if "smart-materials" not in categories:
+        category = {"id": "smart-materials", "label": {"en": "Smart Composite & Soft Materials", "th": "วัสดุผสมอัจฉริยะและวัสดุอ่อน"}, "papers": []}
+        archive["categories"].append(category)
+        categories["smart-materials"] = category
     index = {cid: {p["doi"].lower(): p for p in c["papers"]} for cid,c in categories.items()}
     changes = 0
     with path.open(encoding="utf-8-sig", newline="") as file:
@@ -98,8 +102,9 @@ def main():
                      "url": "https://doi.org/" + doi,
                      "summary": {"en": row["summary_en"], "th": row["summary_th"]},
                      "rankings": rankings}
-                if existing_topics:
-                    p["topics"] = existing_topics
+                incoming_topics = [topic.strip() for topic in (raw.get("topics") or "").split(";") if topic.strip()]
+                if existing_topics or incoming_topics:
+                    p["topics"] = list(dict.fromkeys(existing_topics + incoming_topics))
                 names = [n.strip() for n in (raw.get("corresponding_authors") or "").split(";") if n.strip()]
                 source = (raw.get("corresponding_author_url") or "").strip()
                 if names or source:
