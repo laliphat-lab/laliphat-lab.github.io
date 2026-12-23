@@ -203,19 +203,18 @@ class Page:
         if item.get('link'):
             en,th,url=item['link']
             more.append(f'<div class="related-row">{link(url,t(en,th),"related-title","out")}</div>')
-        readings=f'<section class="readings"><h2>{t("Related work","ผลงานที่เกี่ยวข้อง")}</h2>{"".join(more)}</section>' if more else ''
-        course_projects=''
         if item.get('course_project'):
             reference=item['course_project']
             course=next(c for c in COURSES if c['id']==reference['course_id'])
             project=next(p for p in course['term_projects'] if p['year']==reference['year'])
-            source_url=self.url('courses/'+course['id']+'.html#term-project-'+str(project['year']))
-            source_label=t('Term Project: ','โครงงานประจำรายวิชา: ')+course['title']
-            course_projects=self.term_projects([project], heading=t('Student term project','โครงงานนักศึกษา'), source_link=(source_url,source_label))
+            url=self.url('courses/'+course['id']+'.html#term-project-'+str(project['year']))
+            label=t('Watch ','ชมวิดีโอ ')+project['topic']+' — Term Project '+str(project['year'])
+            more.append(f'<div class="related-row">{link(url,label,"related-title","out")}</div>')
+        readings=f'<section class="readings"><h2>{t("Related work","ผลงานที่เกี่ยวข้อง")}</h2>{"".join(more)}</section>' if more else ''
         return f'''<div class="wrap inner-page"><div class="breadcrumb">{link(self.url('index.html#research'),t('Research areas','สาขาวิจัย'),'back-link')}</div><div class="area-heading">
         <div style="min-width:0"><h1>{e(item['title'][self.i])}</h1><p class="lede">{e(item['short'][self.i])}</p></div><figure class="detail-art" style="min-width:0">{self.img(research_image(item['id']),lazy=False,dims='width="768" height="341"')}<figcaption>{t('Research illustration','ภาพประกอบสาขาวิจัย')}</figcaption></figure></div>
         <div class="research-detail"><div><h2>{e(item['question'][self.i])}</h2><p>{e(item['body'][self.i])}</p></div>
-        <section><h2 class="smaller">{t('How we study it','แนวทางการศึกษา')}</h2>{''.join(study)}</section></div>{readings}{course_projects}</div>'''
+        <section><h2 class="smaller">{t('How we study it','แนวทางการศึกษา')}</h2>{''.join(study)}</section></div>{readings}</div>'''
 
     def funding(self):
         t = self.t
@@ -300,7 +299,7 @@ class Page:
         <div class="course-detail-grid"><section class="course-description" aria-labelledby="course-description-title"><h2 id="course-description-title">{t('Course Description','คำอธิบายรายวิชา')}</h2><p>{e(item['description'][self.i])}</p></section>
         <section class="course-topics" aria-labelledby="course-topics-title"><h2 id="course-topics-title">{t('Key Topics','หัวข้อสำคัญ')}</h2><ul>{topics}</ul></section></div>{projects}</article>'''
 
-    def term_projects(self,projects,heading=None,source_link=None):
+    def term_projects(self,projects):
         if not projects:
             return ''
         t=self.t
@@ -326,9 +325,7 @@ class Page:
             media=''.join(videos) if videos else f'<p class="project-video-empty">{t("Student project videos will be added here.","จะเพิ่มวิดีโอผลงานนักศึกษาในส่วนนี้")}</p>'
             gallery_class=' project-video-gallery' if videos else ''
             cards.append(f'<article class="term-project-year{gallery_class}" id="term-project-{year}"><h3>{year}</h3><h4 lang="en">{e(project["topic"])}</h4><div class="term-project-videos">{media}</div></article>')
-        heading=heading or t("Term Project","Term Project (โครงงานประจำรายวิชา)")
-        source=f'<p>{link(source_link[0],source_link[1],"text-link","right")}</p>' if source_link else ''
-        return f'<section class="term-projects" id="term-project" aria-labelledby="term-project-title"><h2 id="term-project-title">{e(heading)}</h2><div class="term-project-grid">{"".join(cards)}</div>{source}</section>'
+        return f'<section class="term-projects" id="term-project" aria-labelledby="term-project-title"><h2 id="term-project-title">{t("Term Project","Term Project (โครงงานประจำรายวิชา)")}</h2><div class="term-project-grid">{"".join(cards)}</div></section>'
 
     def internal(self):
         t=self.t
