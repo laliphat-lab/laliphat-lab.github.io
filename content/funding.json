@@ -1,0 +1,155 @@
+{
+  "grants": [
+    {
+      "funder": [
+        "National Research Council of Thailand (NRCT)",
+        "สำนักงานการวิจัยแห่งชาติ (วช.)"
+      ],
+      "items": [
+        {
+          "label": [
+            "Research grant · 2025",
+            "ทุนวิจัย · 2568"
+          ],
+          "reference": "N84A680759",
+          "source": "ieee"
+        },
+        {
+          "label": [
+            "Joint research grant with Thammasat University · 2024",
+            "ทุนวิจัยร่วมกับมหาวิทยาลัยธรรมศาสตร์ · 2567"
+          ],
+          "reference": "N42A671063",
+          "source": "ieee"
+        }
+      ]
+    },
+    {
+      "funder": [
+        "Thailand Science Research and Innovation (TSRI)",
+        "สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (สกสว.)"
+      ],
+      "items": [
+        {
+          "label": [
+            "Fundamental Fund · fiscal year 2026",
+            "ทุนสนับสนุนงานมูลฐาน (FF) · ปีงบประมาณ 2569"
+          ],
+          "reference": "TUFF64/2569",
+          "source": "ieee"
+        },
+        {
+          "label": [
+            "Fundamental Fund · fiscal year 2023",
+            "ทุนสนับสนุนงานมูลฐาน (FF) · ปีงบประมาณ 2566"
+          ],
+          "source": "energies"
+        }
+      ]
+    },
+    {
+      "funder": [
+        "Thammasat University",
+        "มหาวิทยาลัยธรรมศาสตร์"
+      ],
+      "items": [
+        {
+          "label": [
+            "University research grant",
+            "ทุนวิจัยมหาวิทยาลัยธรรมศาสตร์"
+          ],
+          "reference": "TUFT026/2568",
+          "source": "ieee"
+        },
+        {
+          "label": [
+            "University research fund",
+            "ทุนวิจัยมหาวิทยาลัยธรรมศาสตร์"
+          ],
+          "reference": "TUFT 62/2565",
+          "source": "energies"
+        },
+        {
+          "label": [
+            "Postdoctoral fellowship",
+            "ทุนวิจัยหลังปริญญาเอก"
+          ],
+          "reference": "TUPD19/2565",
+          "source": "energies"
+        }
+      ]
+    },
+    {
+      "funder": [
+        "Thammasat School of Engineering (TSE)",
+        "คณะวิศวกรรมศาสตร์ มหาวิทยาลัยธรรมศาสตร์ (TSE)"
+      ],
+      "items": [
+        {
+          "label": [
+            "Faculty research support",
+            "ทุนสนับสนุนการวิจัยจากคณะวิศวกรรมศาสตร์"
+          ],
+          "sources": [
+            "ieee",
+            "energies"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "ieee": {
+      "label": "IEEE Access · 2026",
+      "title": "Risk-Assessment and Visual Perception of Autonomous Microrobots Using Model-Free Reinforcement Learning to Cope With Multi-Challenging Environments",
+      "url": "https://doi.org/10.1109/ACCESS.2026.3686841"
+    },
+    "energies": {
+      "label": "Energies · 2024",
+      "title": "Electromechanical Energy-Based 3D-Controllable Motion of Small Matter toward Tiny Machines",
+      "url": "https://doi.org/10.3390/en17051155"
+    }
+  },
+  "opportunities": [
+    {
+      "title": [
+        "Sponsored and joint research",
+        "ทุนวิจัยและโครงการวิจัยร่วม"
+      ],
+      "body": [
+        "Support fundamental and applied research, collaborative R&D, technology development and proof-of-concept studies.",
+        "สนับสนุนการวิจัยพื้นฐานและประยุกต์ การวิจัยและพัฒนาร่วมกัน การพัฒนาเทคโนโลยี และการพิสูจน์แนวคิด"
+      ]
+    },
+    {
+      "title": [
+        "Research talent",
+        "การพัฒนาบุคลากรวิจัย"
+      ],
+      "body": [
+        "Support undergraduate interns, graduate researchers and postdoctoral fellows through research scholarships, fellowships and mobility.",
+        "สนับสนุนนักศึกษาฝึกงาน นักวิจัยระดับบัณฑิตศึกษา และนักวิจัยหลังปริญญาเอก ผ่านทุนวิจัย ทุนการศึกษา และการแลกเปลี่ยน"
+      ]
+    },
+    {
+      "title": [
+        "Equipment and infrastructure",
+        "เครื่องมือและโครงสร้างพื้นฐาน"
+      ],
+      "body": [
+        "Provide funding or in-kind support for laboratory equipment, experimental platforms, materials, software and computing resources.",
+        "สนับสนุนงบประมาณหรือทรัพยากรสำหรับเครื่องมือแล็บ ระบบทดลอง วัสดุ ซอฟต์แวร์ และทรัพยากรประมวลผล"
+      ]
+    },
+    {
+      "title": [
+        "Translational research and impact",
+        "การนำงานวิจัยไปใช้ประโยชน์"
+      ],
+      "body": [
+        "Partner on experiments, validation, clinical or industrial collaborations and responsible technology transfer.",
+        "ร่วมทดสอบ ตรวจสอบความถูกต้อง สร้างความร่วมมือด้านคลินิกหรืออุตสาหกรรม และถ่ายทอดเทคโนโลยีอย่างรับผิดชอบ"
+      ]
+    }
+  ]
+}

@@ -538,3 +538,41 @@ html:lang(th) .eyebrow,html:lang(th) .view-tag,html:lang(th) .plate-top{letter-s
 .gallery-kind{position:absolute;left:6px;top:6px;background:#102738e8;border:1px solid #659697;border-radius:4px;color:#b8fff9;font-size:10px;font-weight:700;padding:3px 6px;line-height:1.15}
 .gallery-kind-lab-photo .gallery-abstract-image{object-fit:contain;background:#e7edf6}
 @media(max-width:480px){.gallery-kind{font-size:9px;padding:2px 4px;left:4px;top:4px}}
+
+/* Funding: public acknowledgements and partnership opportunities. */
+@media(min-width:1281px){
+  .head-in{gap:24px}
+  .main-nav{gap:clamp(12px,1.45vw,22px)}
+  .main-nav a{white-space:nowrap}
+  .languages{padding-left:16px}
+}
+.funding-intro{max-width:800px;margin-bottom:clamp(40px,5vw,72px)}
+.funding-intro .button{margin-top:24px}
+.funding-section{scroll-margin-top:100px;margin-bottom:clamp(48px,6vw,84px)}
+.funding-section:last-child{margin-bottom:0}
+.funding-section-heading{border-top:1px solid var(--line);padding-top:26px;margin-bottom:24px;max-width:none}
+.funding-section-heading h2{font-size:clamp(27px,3vw,42px);line-height:1.2;letter-spacing:-.045em;margin:0 0 10px}
+.funding-section-heading p{color:var(--muted);max-width:85ch;line-height:1.65;margin:0}
+.funding-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.funding-card,.funding-opportunity{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,2.3vw,30px);min-width:0}
+.funding-card h3,.funding-opportunity h3,.funding-contact h3{font-size:clamp(18px,1.7vw,23px);line-height:1.35;letter-spacing:-.025em;margin:0 0 12px}
+.funding-card h3{border-bottom:2px solid var(--blue);padding-bottom:14px}
+.funding-card ul,.funding-sources ul{list-style:none;padding:0;margin:0}
+.funding-card li{padding:13px 0;border-bottom:1px solid var(--line)}
+.funding-card li:last-child{border-bottom:0;padding-bottom:0}
+.funding-grant-label{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 14px;font-size:16px;line-height:1.55;font-weight:600}
+.funding-ref{font:13px/1.6 var(--mono);color:var(--blue);overflow-wrap:anywhere}
+.funding-evidence{font-size:13px;line-height:1.55;margin-top:5px;color:var(--muted)}
+.funding-evidence .source-link{font-size:13px;display:inline}
+.funding-sources{margin-top:23px;padding:18px 22px;background:var(--ice);border-left:3px solid var(--blue)}
+.funding-sources h3{font-size:16px;margin:0 0 6px}
+.funding-sources li{padding:6px 0;line-height:1.55;overflow-wrap:anywhere}
+.funding-sources .text-link{display:inline}
+.funding-source-meta{color:var(--muted);font-size:13px}
+.funding-opportunity p,.funding-contact p{color:var(--muted);line-height:1.65;margin:0}
+.funding-contact{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--ice);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,3vw,38px);margin:24px 0 24px}
+.funding-contact>div{max-width:72ch;min-width:0}
+.funding-contact .button{flex-shrink:0}
+.funding-contact .funding-email{margin-top:12px;color:var(--blue);font-weight:600;overflow-wrap:anywhere}
+html[lang="th"] .funding-section-heading h2,html[lang="th"] .funding-card h3,html[lang="th"] .funding-opportunity h3,html[lang="th"] .funding-contact h3{letter-spacing:0}
+@media(max-width:680px){.funding-grid{grid-template-columns:1fr}.funding-contact{align-items:flex-start;flex-direction:column}.funding-sources{padding:16px}.funding-ref{font-size:12px}}
