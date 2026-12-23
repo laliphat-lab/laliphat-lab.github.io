@@ -81,3 +81,8 @@ python tools/import_research_papers.py /path/outside/repo/reviewed-papers.csv
 ```
 
 ป้อนรหัสผ่านปัจจุบันที่โปรแกรมถาม (ไม่พิมพ์ในคำสั่ง) จากนั้นเผยแพร่เฉพาะ `assets/internal-content.v1.json` รุ่นที่เข้ารหัสใหม่ อย่า commit CSV ต้นฉบับ ไฟล์ abstracts หรือรหัสผ่าน
+
+
+## Website analytics
+
+GA4 stream `G-ZN74SVHTDL`, property `571443691`, reports in Asia/Bangkok time. The 48 public pages load the measurement tag only after informed consent. Internal pages never load the tag. `assets/internal-analytics.js` derives a separate analytics read token only after successful vault decryption, posts it to the domain-restricted Google Apps Script web app, validates the nonce and Google script origin, and renders aggregate sessions, visitors, views, and country data. The token is not persisted and report DOM and pending requests are removed on relock. The endpoint requires an authorized TU Engineering Google account plus a matching server-side verifier. To configure or rotate the verifier, the administrator opens `internal.html?analytics-setup=1`, unlocks locally, copies only the verifier, and sets private script property `LAB_ANALYTICS_VERIFIER_V1` in Apps Script. Do not log or commit passwords, read tokens, or verifiers. GA4 reports are estimates, may arrive with delay, and only cover consenting visitors after installation.
