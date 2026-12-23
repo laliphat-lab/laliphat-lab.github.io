@@ -350,7 +350,7 @@ class Page:
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="{theme_color}">{alt_links}
-<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261223-funding-thanks' if self.route=='funding.html' else '?v=20261223-funding')}"><script src="{self.asset('site.js')+('?v=20261223-home-research-gallery' if home else '')}" defer></script>{internal_head}</head>
+<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261223-funding-thanks' if self.route=='funding.html' else '?v=20261223-funding')}"><script src="{self.asset('site.js')+('?v=20261223-home-research-gallery' if home else '')}" defer></script>{'' if internal else f'<script src="{self.asset("visitor-analytics.js")}?v=1" defer></script>'}{internal_head}</head>
 <body class="{body_class}">{self.header()}<main id="main" tabindex="-1">{content}</main>{self.footer()}</body></html>'''
 
 def build():
