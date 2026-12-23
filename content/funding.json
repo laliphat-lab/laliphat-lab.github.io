@@ -8,19 +8,15 @@
       "items": [
         {
           "label": [
-            "Research grant · 2025",
-            "ทุนวิจัย · 2568"
-          ],
-          "reference": "N84A680759",
-          "source": "ieee"
+            "Research grants",
+            "ทุนวิจัย"
+          ]
         },
         {
           "label": [
-            "Joint research grant with Thammasat University · 2024",
-            "ทุนวิจัยร่วมกับมหาวิทยาลัยธรรมศาสตร์ · 2567"
-          ],
-          "reference": "N42A671063",
-          "source": "ieee"
+            "Joint research grants with Thammasat University",
+            "ทุนวิจัยร่วมกับมหาวิทยาลัยธรรมศาสตร์"
+          ]
         }
       ]
     },
@@ -32,18 +28,9 @@
       "items": [
         {
           "label": [
-            "Fundamental Fund · fiscal year 2026",
-            "ทุนสนับสนุนงานมูลฐาน (FF) · ปีงบประมาณ 2569"
-          ],
-          "reference": "TUFF64/2569",
-          "source": "ieee"
-        },
-        {
-          "label": [
-            "Fundamental Fund · fiscal year 2023",
-            "ทุนสนับสนุนงานมูลฐาน (FF) · ปีงบประมาณ 2566"
-          ],
-          "source": "energies"
+            "Fundamental Fund",
+            "ทุนสนับสนุนงานมูลฐาน (FF)"
+          ]
         }
       ]
     },
@@ -55,27 +42,15 @@
       "items": [
         {
           "label": [
-            "University research grant",
+            "University research grants",
             "ทุนวิจัยมหาวิทยาลัยธรรมศาสตร์"
-          ],
-          "reference": "TUFT026/2568",
-          "source": "ieee"
+          ]
         },
         {
           "label": [
-            "University research fund",
-            "ทุนวิจัยมหาวิทยาลัยธรรมศาสตร์"
-          ],
-          "reference": "TUFT 62/2565",
-          "source": "energies"
-        },
-        {
-          "label": [
-            "Postdoctoral fellowship",
+            "Postdoctoral fellowships",
             "ทุนวิจัยหลังปริญญาเอก"
-          ],
-          "reference": "TUPD19/2565",
-          "source": "energies"
+          ]
         }
       ]
     },
@@ -89,27 +64,11 @@
           "label": [
             "Faculty research support",
             "ทุนสนับสนุนการวิจัยจากคณะวิศวกรรมศาสตร์"
-          ],
-          "sources": [
-            "ieee",
-            "energies"
           ]
         }
       ]
     }
   ],
-  "sources": {
-    "ieee": {
-      "label": "IEEE Access · 2026",
-      "title": "Risk-Assessment and Visual Perception of Autonomous Microrobots Using Model-Free Reinforcement Learning to Cope With Multi-Challenging Environments",
-      "url": "https://doi.org/10.1109/ACCESS.2026.3686841"
-    },
-    "energies": {
-      "label": "Energies · 2024",
-      "title": "Electromechanical Energy-Based 3D-Controllable Motion of Small Matter toward Tiny Machines",
-      "url": "https://doi.org/10.3390/en17051155"
-    }
-  },
   "opportunities": [
     {
       "title": [

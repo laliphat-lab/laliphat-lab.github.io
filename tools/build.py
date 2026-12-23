@@ -216,21 +216,17 @@ class Page:
         for group in FUNDING['grants']:
             rows = []
             for item in group['items']:
-                ref = f'<span class="funding-ref">{e(item["reference"])}</span>' if item.get('reference') else ''
-                keys = item.get('sources', [item.get('source')])
-                refs = ' · '.join(link(FUNDING['sources'][key]['url'], FUNDING['sources'][key]['label'], 'source-link', 'out') for key in keys)
-                rows.append(f'<li><div class="funding-grant-label">{local(item["label"])}{ref}</div><div class="funding-evidence">{refs}</div></li>')
+                rows.append(f'<li><div class="funding-grant-label">{local(item["label"])}</div></li>')
             groups.append(f'<article class="funding-card"><h3>{local(group["funder"])}</h3><ul>{"".join(rows)}</ul></article>')
         opportunities = ''.join(f'<article class="funding-opportunity"><h3>{local(item["title"])}</h3><p>{local(item["body"])}</p></article>' for item in FUNDING['opportunities'])
-        source_links = ''.join(f'<li>{link(s["url"],s["title"],"text-link","out")} <span class="funding-source-meta">({e(s["label"])})</span></li>' for s in FUNDING['sources'].values())
         inquiry = MAIL + '?subject=Research%20funding%20and%20collaboration%20inquiry'
         return f'''<div class="wrap inner-page funding-page">
           <div class="page-intro funding-intro"><p class="eyebrow location"><span class="blue-rule"></span>{t('Thammasat University','มหาวิทยาลัยธรรมศาสตร์')}</p><h1>{t('Funding','ทุนวิจัย')}</h1>
           <p class="lede">{t('Explore the research support behind our work and opportunities to advance multiscale robotics and applied edge AI with us.','รู้จักทุนที่สนับสนุนงานวิจัยของแล็บ และร่วมสนับสนุนการพัฒนาหุ่นยนต์หลายสเกลและปัญญาประดิษฐ์บนอุปกรณ์ปลายทาง')}</p>
           {link('#support',t('Support our research','ร่วมสนับสนุนงานวิจัย'),'button','down')}</div>
-          <section class="funding-section" aria-labelledby="funding-recorded"><div class="funding-section-heading"><h2 id="funding-recorded">{t('Research funding and support','ทุนวิจัยและการสนับสนุนที่ได้รับ')}</h2><p>{t('Acknowledged in published lab research. Grant references are shown where publicly documented; the list does not indicate whether a grant is currently active.','รวบรวมจากการระบุแหล่งทุนในบทความวิจัยที่เผยแพร่แล้ว แสดงเลขทุนเมื่อมีหลักฐานสาธารณะ โดยไม่ได้ระบุว่าทุนแต่ละรายการยังมีผลอยู่ในปัจจุบันหรือไม่')}</p></div>
+          <section class="funding-section" aria-labelledby="funding-recorded"><div class="funding-section-heading"><h2 id="funding-recorded">{t('Research funding and support','ทุนวิจัยและการสนับสนุนที่ได้รับ')}</h2></div>
           <div class="funding-grid">{''.join(groups)}</div>
-          <div class="funding-sources"><h3>{t('Funding acknowledgements','แหล่งอ้างอิงการสนับสนุนทุน')}</h3><ul>{source_links}</ul></div></section>
+          </section>
           <section class="funding-section" id="support" aria-labelledby="funding-support"><div class="funding-section-heading"><h2 id="funding-support">{t('Support and partner with us','ร่วมให้ทุนและเป็นพันธมิตรกับแล็บ')}</h2><p>{t('We welcome funding and collaboration from all sectors, including government agencies, industry, academic institutions, hospitals, foundations, non-profit organizations, international partners and individuals. Both financial and in-kind support are welcome.','แล็บเปิดรับทุนและความร่วมมือจากทุกภาคส่วน ทั้งหน่วยงานภาครัฐ ภาคอุตสาหกรรม สถาบันการศึกษา โรงพยาบาล มูลนิธิ องค์กรไม่แสวงหากำไร พันธมิตรต่างประเทศ และบุคคลทั่วไป ทั้งการสนับสนุนทางการเงินและทรัพยากร')}</p></div>
           <div class="funding-grid opportunity-grid">{opportunities}</div>
           <div class="funding-contact"><div><h3>{t('Discuss a funding opportunity','หารือโอกาสในการสนับสนุนทุน')}</h3><p>{t('Tell us about your organization, area of interest and proposed support. Funding arrangements can be discussed and coordinated through Thammasat University.','แจ้งข้อมูลหน่วยงาน หัวข้อที่สนใจ และรูปแบบการสนับสนุนที่เสนอ เพื่อหารือและประสานการดำเนินงานผ่านมหาวิทยาลัยธรรมศาสตร์')}</p><p class="funding-email">{e(SITE['email'])}</p></div>{link(inquiry,t('Contact the lab','ติดต่อแล็บ'),'button','out')}</div>
