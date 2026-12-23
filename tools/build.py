@@ -13,6 +13,7 @@ AREAS = read('areas')
 RECORDS = read('contributions')
 FACILITIES = read('facilities')
 COURSES = read('courses')
+FUNDING = read('funding')
 MAP_URL = 'https://maps.app.goo.gl/FVNMxugChLLVTq3D8'
 BY_ID = {r['id']: r for r in RECORDS}
 TYPES = {'journal': ('Journal articles', 'บทความวารสาร'), 'conference': ('Conferences', 'งานประชุมวิชาการ'), 'prototype': ('Patents & prototypes', 'สิทธิบัตรและต้นแบบ')}
@@ -68,7 +69,7 @@ class Page:
             target = self.url(self.route, code)
             current = ' aria-current="true"' if code == self.lang else ''
             langs.append(f'<a class="lang-link" data-lang-link href="{target}" lang="{code}" hreflang="{code}"{current}>{label}</a>')
-        navs = [('index.html#research',t('Research','งานวิจัย')),('contributions.html',t('Contributions','ผลงาน')),('people.html',t('People','ทีมวิจัย')),('facility.html',t('Lab Facility','เครื่องมือแล็บ')),('courses.html',t('Lecture Course','รายวิชา')),('internal.html','Lab Internal'),('index.html#contact',t('Contact','ติดต่อ'))]
+        navs = [('index.html#research',t('Research','งานวิจัย')),('contributions.html',t('Contributions','ผลงาน')),('people.html',t('People','ทีมวิจัย')),('facility.html',t('Lab Facility','เครื่องมือแล็บ')),('courses.html',t('Lecture Course','รายวิชา')),('funding.html',t('Funding','ทุนวิจัย')),('internal.html','Lab Internal'),('index.html#contact',t('Contact','ติดต่อ'))]
         items = []
         for path,label in navs:
             active = (self.route == path or (path.endswith('#research') and self.route.startswith('research/')) or (path=='courses.html' and self.route.startswith('courses/')))
@@ -208,6 +209,33 @@ class Page:
         <div class="research-detail"><div><h2>{e(item['question'][self.i])}</h2><p>{e(item['body'][self.i])}</p></div>
         <section><h2 class="smaller">{t('How we study it','แนวทางการศึกษา')}</h2>{''.join(study)}</section></div>{readings}</div>'''
 
+    def funding(self):
+        t = self.t
+        local = lambda pair: e(pair[self.i])
+        groups = []
+        for group in FUNDING['grants']:
+            rows = []
+            for item in group['items']:
+                ref = f'<span class="funding-ref">{e(item["reference"])}</span>' if item.get('reference') else ''
+                keys = item.get('sources', [item.get('source')])
+                refs = ' · '.join(link(FUNDING['sources'][key]['url'], FUNDING['sources'][key]['label'], 'source-link', 'out') for key in keys)
+                rows.append(f'<li><div class="funding-grant-label">{local(item["label"])}{ref}</div><div class="funding-evidence">{refs}</div></li>')
+            groups.append(f'<article class="funding-card"><h3>{local(group["funder"])}</h3><ul>{"".join(rows)}</ul></article>')
+        opportunities = ''.join(f'<article class="funding-opportunity"><h3>{local(item["title"])}</h3><p>{local(item["body"])}</p></article>' for item in FUNDING['opportunities'])
+        source_links = ''.join(f'<li>{link(s["url"],s["title"],"text-link","out")} <span class="funding-source-meta">({e(s["label"])})</span></li>' for s in FUNDING['sources'].values())
+        inquiry = MAIL + '?subject=Research%20funding%20and%20collaboration%20inquiry'
+        return f'''<div class="wrap inner-page funding-page">
+          <div class="page-intro funding-intro"><p class="eyebrow location"><span class="blue-rule"></span>{t('Thammasat University','มหาวิทยาลัยธรรมศาสตร์')}</p><h1>{t('Funding','ทุนวิจัย')}</h1>
+          <p class="lede">{t('Explore the research support behind our work and opportunities to advance multiscale robotics and applied edge AI with us.','รู้จักทุนที่สนับสนุนงานวิจัยของแล็บ และร่วมสนับสนุนการพัฒนาหุ่นยนต์หลายสเกลและปัญญาประดิษฐ์บนอุปกรณ์ปลายทาง')}</p>
+          {link('#support',t('Support our research','ร่วมสนับสนุนงานวิจัย'),'button','down')}</div>
+          <section class="funding-section" aria-labelledby="funding-recorded"><div class="funding-section-heading"><h2 id="funding-recorded">{t('Research funding and support','ทุนวิจัยและการสนับสนุนที่ได้รับ')}</h2><p>{t('Acknowledged in published lab research. Grant references are shown where publicly documented; the list does not indicate whether a grant is currently active.','รวบรวมจากการระบุแหล่งทุนในบทความวิจัยที่เผยแพร่แล้ว แสดงเลขทุนเมื่อมีหลักฐานสาธารณะ โดยไม่ได้ระบุว่าทุนแต่ละรายการยังมีผลอยู่ในปัจจุบันหรือไม่')}</p></div>
+          <div class="funding-grid">{''.join(groups)}</div>
+          <div class="funding-sources"><h3>{t('Funding acknowledgements','แหล่งอ้างอิงการสนับสนุนทุน')}</h3><ul>{source_links}</ul></div></section>
+          <section class="funding-section" id="support" aria-labelledby="funding-support"><div class="funding-section-heading"><h2 id="funding-support">{t('Support and partner with us','ร่วมให้ทุนและเป็นพันธมิตรกับแล็บ')}</h2><p>{t('We welcome funding and collaboration from all sectors, including government agencies, industry, academic institutions, hospitals, foundations, non-profit organizations, international partners and individuals. Both financial and in-kind support are welcome.','แล็บเปิดรับทุนและความร่วมมือจากทุกภาคส่วน ทั้งหน่วยงานภาครัฐ ภาคอุตสาหกรรม สถาบันการศึกษา โรงพยาบาล มูลนิธิ องค์กรไม่แสวงหากำไร พันธมิตรต่างประเทศ และบุคคลทั่วไป ทั้งการสนับสนุนทางการเงินและทรัพยากร')}</p></div>
+          <div class="funding-grid opportunity-grid">{opportunities}</div>
+          <div class="funding-contact"><div><h3>{t('Discuss a funding opportunity','หารือโอกาสในการสนับสนุนทุน')}</h3><p>{t('Tell us about your organization, area of interest and proposed support. Funding arrangements can be discussed and coordinated through Thammasat University.','แจ้งข้อมูลหน่วยงาน หัวข้อที่สนใจ และรูปแบบการสนับสนุนที่เสนอ เพื่อหารือและประสานการดำเนินงานผ่านมหาวิทยาลัยธรรมศาสตร์')}</p><p class="funding-email">{e(SITE['email'])}</p></div>{link(inquiry,t('Contact the lab','ติดต่อแล็บ'),'button','out')}</div>
+          {link(self.url('index.html#research'),t('Explore research areas','ดูสาขาวิจัยของแล็บ'),'text-link','right')}</section></div>'''
+
     def people(self):
         t=self.t
         team_names=''.join(f'<li lang="th">{e(name)}</li>' for name in SITE.get('teamRoster', []))
@@ -331,12 +359,12 @@ class Page:
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="{theme_color}">{alt_links}
-<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261223-home-research-gallery' if home else '?v=20261223-graphical-abstracts' if self.route=='contributions.html' else '?v=20261222-project-videos' if self.route in ('courses/introduction-to-robotics.html','courses/mechatronics.html','courses/intelligent-system-and-road-to-robotics.html') else '?v=20261222-course-details' if self.route=='courses.html' or self.route.startswith('courses/') else '?v=20261222-courses')}"><script src="{self.asset('site.js')+('?v=20261223-home-research-gallery' if home else '')}" defer></script>{internal_head}</head>
+<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+'?v=20261223-funding'}"><script src="{self.asset('site.js')+('?v=20261223-home-research-gallery' if home else '')}" defer></script>{internal_head}</head>
 <body class="{body_class}">{self.header()}<main id="main" tabindex="-1">{content}</main>{self.footer()}</body></html>'''
 
 def build():
     for language in ('en','th'):
-        routes=[('index.html',None),('contributions.html',None),('people.html',None),('facility.html',None),('courses.html',None),('internal.html',None)] + [('research/'+a['id']+'.html',a) for a in AREAS] + [('courses/'+c['id']+'.html',c) for c in COURSES]
+        routes=[('index.html',None),('contributions.html',None),('people.html',None),('facility.html',None),('courses.html',None),('funding.html',None),('internal.html',None)] + [('research/'+a['id']+'.html',a) for a in AREAS] + [('courses/'+c['id']+'.html',c) for c in COURSES]
         for route,item in routes:
             p=Page(language,route)
             if route.startswith('courses/'):
@@ -363,6 +391,10 @@ def build():
                 content=p.courses()
                 title=p.t('Lecture Course','รายวิชา')+' | '+SITE['name']
                 description=p.t('Courses in mechanics, dynamics, robotics, intelligent systems and machine learning.','รายวิชากลศาสตร์ พลศาสตร์ วิทยาการหุ่นยนต์ ระบบอัจฉริยะ และการเรียนรู้ของเครื่อง')
+            elif route=='funding.html':
+                content=p.funding()
+                title=p.t('Funding','ทุนวิจัย')+' | '+SITE['name']
+                description=p.t('Research grants and funding collaboration opportunities at the Multiscale Robotics Lab.','ทุนวิจัยและโอกาสสนับสนุนงานวิจัยของแล็บ Multiscale Robotics')
             elif route=='internal.html':
                 content=p.internal()
                 title='Lab Internal | '+SITE['name']
