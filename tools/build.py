@@ -212,7 +212,7 @@ class Page:
     def funding(self):
         t = self.t
         local = lambda pair: e(pair[self.i])
-        supporters = ' · '.join(local(name) for name in FUNDING['supporters'])
+        supporters = ', '.join(local(name) for name in FUNDING['supporters'])
         opportunities = ''.join(f'<article class="funding-opportunity"><h3>{local(item["title"])}</h3><p>{local(item["body"])}</p></article>' for item in FUNDING['opportunities'])
         inquiry = MAIL + '?subject=Research%20funding%20and%20collaboration%20inquiry'
         return f'''<div class="wrap inner-page funding-page">
