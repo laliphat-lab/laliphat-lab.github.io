@@ -463,5 +463,18 @@
         "videos": []
       }
     ]
+  },
+  {
+    "id": "senior-project",
+    "title": "Senior Project",
+    "description": [
+      "Senior project topics and demonstration videos.",
+      "หัวข้อโครงงานวิศวกรรมและวิดีโอสาธิตผลงาน"
+    ],
+    "topics": [
+      [],
+      []
+    ],
+    "project_topics": []
   }
 ]
