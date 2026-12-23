@@ -576,3 +576,7 @@ html:lang(th) .eyebrow,html:lang(th) .view-tag,html:lang(th) .plate-top{letter-s
 .funding-contact .funding-email{margin-top:12px;color:var(--blue);font-weight:600;overflow-wrap:anywhere}
 html[lang="th"] .funding-section-heading h2,html[lang="th"] .funding-card h3,html[lang="th"] .funding-opportunity h3,html[lang="th"] .funding-contact h3{letter-spacing:0}
 @media(max-width:680px){.funding-grid{grid-template-columns:1fr}.funding-contact{align-items:flex-start;flex-direction:column}.funding-sources{padding:16px}.funding-ref{font-size:12px}}
+
+/* A compact acknowledgement line followed by a personal thank-you. */
+.funding-supporters{font-size:clamp(14px,1.15vw,17px);font-weight:600;line-height:1.8;color:var(--ink);margin:0 0 14px;overflow-wrap:break-word}
+.funding-gratitude{font-size:clamp(16px,1.3vw,19px);line-height:1.7;color:var(--muted);max-width:100ch;margin:0}
