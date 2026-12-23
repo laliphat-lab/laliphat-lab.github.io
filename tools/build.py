@@ -212,12 +212,7 @@ class Page:
     def funding(self):
         t = self.t
         local = lambda pair: e(pair[self.i])
-        groups = []
-        for group in FUNDING['grants']:
-            rows = []
-            for item in group['items']:
-                rows.append(f'<li><div class="funding-grant-label">{local(item["label"])}</div></li>')
-            groups.append(f'<article class="funding-card"><h3>{local(group["funder"])}</h3><ul>{"".join(rows)}</ul></article>')
+        supporters = ' · '.join(local(name) for name in FUNDING['supporters'])
         opportunities = ''.join(f'<article class="funding-opportunity"><h3>{local(item["title"])}</h3><p>{local(item["body"])}</p></article>' for item in FUNDING['opportunities'])
         inquiry = MAIL + '?subject=Research%20funding%20and%20collaboration%20inquiry'
         return f'''<div class="wrap inner-page funding-page">
@@ -225,8 +220,8 @@ class Page:
           <p class="lede">{t('Explore the research support behind our work and opportunities to advance multiscale robotics and applied edge AI with us.','รู้จักทุนที่สนับสนุนงานวิจัยของแล็บ และร่วมสนับสนุนการพัฒนาหุ่นยนต์หลายสเกลและปัญญาประดิษฐ์บนอุปกรณ์ปลายทาง')}</p>
           {link('#support',t('Support our research','ร่วมสนับสนุนงานวิจัย'),'button','down')}</div>
           <section class="funding-section" aria-labelledby="funding-recorded"><div class="funding-section-heading"><h2 id="funding-recorded">{t('Research funding and support','ทุนวิจัยและการสนับสนุนที่ได้รับ')}</h2></div>
-          <div class="funding-grid">{''.join(groups)}</div>
-          </section>
+          <p class="funding-supporters">{supporters}</p>
+          <p class="funding-gratitude">{local(FUNDING['gratitude'])}</p></section>
           <section class="funding-section" id="support" aria-labelledby="funding-support"><div class="funding-section-heading"><h2 id="funding-support">{t('Support and partner with us','ร่วมให้ทุนและเป็นพันธมิตรกับแล็บ')}</h2><p>{t('We welcome funding and collaboration from all sectors, including government agencies, industry, academic institutions, hospitals, foundations, non-profit organizations, international partners and individuals. Both financial and in-kind support are welcome.','แล็บเปิดรับทุนและความร่วมมือจากทุกภาคส่วน ทั้งหน่วยงานภาครัฐ ภาคอุตสาหกรรม สถาบันการศึกษา โรงพยาบาล มูลนิธิ องค์กรไม่แสวงหากำไร พันธมิตรต่างประเทศ และบุคคลทั่วไป ทั้งการสนับสนุนทางการเงินและทรัพยากร')}</p></div>
           <div class="funding-grid opportunity-grid">{opportunities}</div>
           <div class="funding-contact"><div><h3>{t('Discuss a funding opportunity','หารือโอกาสในการสนับสนุนทุน')}</h3><p>{t('Tell us about your organization, area of interest and proposed support. Funding arrangements can be discussed and coordinated through Thammasat University.','แจ้งข้อมูลหน่วยงาน หัวข้อที่สนใจ และรูปแบบการสนับสนุนที่เสนอ เพื่อหารือและประสานการดำเนินงานผ่านมหาวิทยาลัยธรรมศาสตร์')}</p><p class="funding-email">{e(SITE['email'])}</p></div>{link(inquiry,t('Contact the lab','ติดต่อแล็บ'),'button','out')}</div>
@@ -355,7 +350,7 @@ class Page:
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="{theme_color}">{alt_links}
-<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+'?v=20261223-funding'}"><script src="{self.asset('site.js')+('?v=20261223-home-research-gallery' if home else '')}" defer></script>{internal_head}</head>
+<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261223-funding-thanks' if self.route=='funding.html' else '?v=20261223-funding')}"><script src="{self.asset('site.js')+('?v=20261223-home-research-gallery' if home else '')}" defer></script>{internal_head}</head>
 <body class="{body_class}">{self.header()}<main id="main" tabindex="-1">{content}</main>{self.footer()}</body></html>'''
 
 def build():

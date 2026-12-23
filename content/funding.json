@@ -1,73 +1,29 @@
 {
-  "grants": [
-    {
-      "funder": [
-        "National Research Council of Thailand (NRCT)",
-        "สำนักงานการวิจัยแห่งชาติ (วช.)"
-      ],
-      "items": [
-        {
-          "label": [
-            "Research grants",
-            "ทุนวิจัย"
-          ]
-        },
-        {
-          "label": [
-            "Joint research grants with Thammasat University",
-            "ทุนวิจัยร่วมกับมหาวิทยาลัยธรรมศาสตร์"
-          ]
-        }
-      ]
-    },
-    {
-      "funder": [
-        "Thailand Science Research and Innovation (TSRI)",
-        "สำนักงานคณะกรรมการส่งเสริมวิทยาศาสตร์ วิจัยและนวัตกรรม (สกสว.)"
-      ],
-      "items": [
-        {
-          "label": [
-            "Fundamental Fund",
-            "ทุนสนับสนุนงานมูลฐาน (FF)"
-          ]
-        }
-      ]
-    },
-    {
-      "funder": [
-        "Thammasat University",
-        "มหาวิทยาลัยธรรมศาสตร์"
-      ],
-      "items": [
-        {
-          "label": [
-            "University research grants",
-            "ทุนวิจัยมหาวิทยาลัยธรรมศาสตร์"
-          ]
-        },
-        {
-          "label": [
-            "Postdoctoral fellowships",
-            "ทุนวิจัยหลังปริญญาเอก"
-          ]
-        }
-      ]
-    },
-    {
-      "funder": [
-        "Thammasat School of Engineering (TSE)",
-        "คณะวิศวกรรมศาสตร์ มหาวิทยาลัยธรรมศาสตร์ (TSE)"
-      ],
-      "items": [
-        {
-          "label": [
-            "Faculty research support",
-            "ทุนสนับสนุนการวิจัยจากคณะวิศวกรรมศาสตร์"
-          ]
-        }
-      ]
-    }
+  "supporters": [
+    [
+      "National Research Council of Thailand (NRCT)",
+      "สำนักงานการวิจัยแห่งชาติ (วช.)"
+    ],
+    [
+      "Guangdong Joint Research",
+      "ความร่วมมือวิจัยกับกวางตุ้ง (Guangdong Joint Research)"
+    ],
+    [
+      "Thammasat University",
+      "มหาวิทยาลัยธรรมศาสตร์"
+    ],
+    [
+      "Faculty of Engineering, Thammasat University",
+      "คณะวิศวกรรมศาสตร์ มหาวิทยาลัยธรรมศาสตร์"
+    ],
+    [
+      "Thai Government (National Budget)",
+      "งบประมาณแผ่นดิน"
+    ]
+  ],
+  "gratitude": [
+    "We are deeply grateful to our funding and research partners for their trust and generous support. Your contributions make our research possible, nurture the next generation of researchers, and help us turn ideas into meaningful advances. Thank you for being part of our journey.",
+    "แล็บขอขอบพระคุณทุกหน่วยงานและพันธมิตรวิจัยจากใจจริง สำหรับความไว้วางใจและการสนับสนุนที่มอบให้ การสนับสนุนของท่านทำให้งานวิจัยของเราเกิดขึ้นได้ ช่วยสร้างนักวิจัยรุ่นใหม่ และผลักดันแนวคิดให้เกิดประโยชน์อย่างแท้จริง ขอบพระคุณที่ร่วมเป็นส่วนหนึ่งของการเดินทางของเรา"
   ],
   "opportunities": [
     {
