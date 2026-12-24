@@ -1150,5 +1150,483 @@
         "https://nriis.go.th/FileUpload/AttatchFile/News/256911141555436640231.pdf"
       ]
     }
-  ]
+  ],
+  "internalRecords": [
+    {
+      "id": "internal-1",
+      "scope": "research",
+      "category": "พัฒนานักวิจัย",
+      "agency": "กองทุนวิจัย มธ.",
+      "title": "ทุนวิจัยและนวัตกรรมสำหรับนักวิจัยรุ่นใหม่",
+      "opens": "ประกาศ 16 พ.ย. 2569; ตามรอบ",
+      "closes": "รอบ 1: 25 พ.ย. 2569; รอบ 2: 15 ม.ค. 2570; รอบ 3: 9 เม.ย. 2570; รอบ 4: 15 ก.ค. 2570",
+      "endorsement": "คณะส่งมหาวิทยาลัยภายใน พ.ย. 69 / ม.ค., เม.ย., ก.ค. 70",
+      "expected": "ธ.ค. 2569 / มี.ค., มิ.ย., ก.ย. 2570 ตามรอบ",
+      "status": "upcoming",
+      "statusDetail": "ปิดรอบ 1; รอบ 2 กำหนดส่งคณะ 15 ม.ค. 2570; ยังไม่พบผลรอบ 1 ในหน้าทุน ณ 25 ธ.ค. 2569",
+      "eligibility": "อาจารย์ประจำ/นักวิจัย/ครูกระบวนการ มธ. อายุ ≤40 ปี และทำงานไม่เกิน 5 ปี; ไม่ค้างหรือมีทุน FF/กองทุน มธ. ตามประกาศ; ไม่อยู่ระหว่างลา; มี mentor มธ. ผลงานนานาชาติ ≥3 เรื่องใน 5 ปี และรับดูแลทุนไม่เกิน 5 คน",
+      "privateSector": "ไม่บังคับทั่วไป",
+      "partners": "ต้องมีที่ปรึกษาใน มธ.",
+      "notes": "150,000 บาท/โครงการ 1 ปี + ที่ปรึกษา 20,000 บาท; เงินรางวัลเพิ่มตามผลงาน | ยื่นผ่านระบบบริหารจัดการงานวิจัย มธ. (NEX Research); ตรวจวันเปิดระบบจริงก่อนยื่น",
+      "sources": [
+        "https://research.tu.ac.th/new-researcher",
+        "https://engr.tu.ac.th/research/article/news-res20261116-01",
+        "https://research.tu.ac.th/nexresearch"
+      ]
+    },
+    {
+      "id": "internal-2",
+      "scope": "research",
+      "category": "วิจัย",
+      "agency": "กองทุนวิจัย มธ.",
+      "title": "Fast Track — ทุนพัฒนาศักยภาพผลงานวิจัย",
+      "opens": "ประกาศ 16 พ.ย. 2569; ตามรอบ",
+      "closes": "รอบ 1: 25 พ.ย. 2569; รอบ 2: 15 ม.ค. 2570; รอบ 3: 9 เม.ย. 2570; รอบ 4: 15 ก.ค. 2570",
+      "endorsement": "คณะส่งมหาวิทยาลัยภายใน พ.ย. 69 / ม.ค., เม.ย., ก.ค. 70",
+      "expected": "ธ.ค. 2569 / มี.ค., มิ.ย., ก.ย. 2570 ตามรอบ",
+      "status": "upcoming",
+      "statusDetail": "ปิดรอบ 1; รอบ 2 กำหนดส่งคณะ 15 ม.ค. 2570; ยังไม่พบผลรอบ 1 ในหน้าทุน ณ 25 ธ.ค. 2569",
+      "eligibility": "บุคลากร มธ.; ไม่มีทุน FF/กองทุน มธ. อยู่ระหว่างวิจัยหรือค้างส่งตามประกาศ; หัวหน้า CoE/RU ต้องไม่ค้าง/ขยายส่งผลงาน; ไม่อยู่ระหว่างลา/ยืมตัว",
+      "privateSector": "ไม่บังคับทั่วไป",
+      "partners": "ไม่มีข้อบังคับเอกชนตามสรุปประกาศ",
+      "notes": "ไม่เกิน 250,000 บาท/โครงการ; ไม่เกิน 2 ปี | ยื่นผ่านระบบบริหารจัดการงานวิจัย มธ. (NEX Research); ตรวจวันเปิดระบบจริงก่อนยื่น",
+      "sources": [
+        "https://research.tu.ac.th/fast-track",
+        "https://engr.tu.ac.th/research/article/news-res20261116-02",
+        "https://research.tu.ac.th/nexresearch"
+      ]
+    },
+    {
+      "id": "internal-3",
+      "scope": "research",
+      "category": "วิจัยสังคม",
+      "agency": "กองทุนวิจัย มธ.",
+      "title": "ทุนวิจัยพัฒนาองค์ความรู้ทางสังคมและชุมชนท้องถิ่น",
+      "opens": "ประกาศ 16 พ.ย. 2569; ตามรอบ",
+      "closes": "รอบ 1: 25 พ.ย. 2569; รอบ 2: 15 ม.ค. 2570; รอบ 3: 9 เม.ย. 2570; รอบ 4: 15 ก.ค. 2570",
+      "endorsement": "คณะส่งมหาวิทยาลัยภายใน พ.ย. 69 / ม.ค., เม.ย., ก.ค. 70",
+      "expected": "ธ.ค. 2569 / มี.ค., มิ.ย., ก.ย. 2570 ตามรอบ",
+      "status": "upcoming",
+      "statusDetail": "ปิดรอบ 1; รอบ 2 กำหนดส่งคณะ 15 ม.ค. 2570; ยังไม่พบผลรอบ 1 ในหน้าทุน ณ 25 ธ.ค. 2569",
+      "eligibility": "บุคลากร มธ.; ไม่มีทุน FF/กองทุน มธ. อยู่ระหว่างวิจัยหรือค้างส่งตามประกาศ; หัวหน้า CoE/RU ต้องไม่ค้าง/ขยายส่งผลงาน; ไม่อยู่ระหว่างลา/ยืมตัว",
+      "privateSector": "ไม่บังคับทั่วไป",
+      "partners": "โจทย์ชุมชน/สังคมและผลใช้ประโยชน์ตามประกาศ",
+      "notes": "ไม่เกิน 200,000 บาท/โครงการ; ไม่เกิน 2 ปี | ยื่นผ่านระบบบริหารจัดการงานวิจัย มธ. (NEX Research); ตรวจวันเปิดระบบจริงก่อนยื่น",
+      "sources": [
+        "https://research.tu.ac.th/social-knowledge",
+        "https://engr.tu.ac.th/research/article/news-res20261116-03",
+        "https://research.tu.ac.th/nexresearch"
+      ]
+    },
+    {
+      "id": "internal-4",
+      "scope": "research",
+      "category": "ประชุมวิชาการ",
+      "agency": "กองทุนวิจัย มธ.",
+      "title": "ทุนจัดประชุมวิชาการระดับนานาชาติ",
+      "opens": "ประกาศ 16 พ.ย. 2569",
+      "closes": "ส่งคณะ: 25 พ.ย. 2569 / 1 ธ.ค. 2569 / 1 ก.พ. 2570 / 3 พ.ค. 2570",
+      "endorsement": "พ.ย. 69 / ม.ค., เม.ย., ก.ค. 70",
+      "expected": "ธ.ค. 2569 / มี.ค., มิ.ย., ก.ย. 2570 ตามรอบ",
+      "status": "upcoming",
+      "statusDetail": "รอบ 1–2 ส่งคณะผ่านกำหนดแล้ว; รอบ 3 ส่งคณะ 1 ก.พ. 2570; ยังไม่พบผลปี 2570",
+      "eligibility": "ส่วนงานจัดประชุมระดับนานาชาติ; คณะกรรมการต่างประเทศ ≥2 ประเทศ; ผู้ร่วมประชุมต่างชาติ ≥10%; ตรวจเกณฑ์ครบตามประกาศ",
+      "privateSector": "ไม่บังคับบริษัท",
+      "partners": "คณะกรรมการนานาชาติ; ต้นสังกัด",
+      "notes": "100,000 บาท; เพิ่ม 50,000 บาทเมื่อ proceedings Scopus ตามเงื่อนไข (ผลงานผู้ปฏิบัติงาน/นักศึกษา มธ. ≥10 เรื่อง, 180 วัน)",
+      "sources": [
+        "https://research.tu.ac.th/conference-grants",
+        "https://engr.tu.ac.th/research/article/news-res20261116-04"
+      ]
+    },
+    {
+      "id": "internal-5",
+      "scope": "research",
+      "category": "ความร่วมมือ",
+      "agency": "กองทุนวิจัย มธ.",
+      "title": "Matching Fund — ทุนวิจัยร่วมหน่วยงานภายนอก",
+      "opens": "ตลอดปีงบเมื่อคู่ภาคีแจ้งร่วมทุน",
+      "closes": "ตามกรอบคู่ภาคี/จนกว่างบหมด",
+      "endorsement": "ผ่านคณะและ NEX Research",
+      "expected": "ภายใน 60 วันนับจากได้รับหนังสือสมัคร",
+      "status": "open",
+      "statusDetail": "รับตามเงื่อนไขตลอดปี; ตรวจงบคงเหลือ; ไม่พบผลปี 2570",
+      "eligibility": "ตามประกาศ มธ. 2569: บุคลากร มธ.; ไม่มีทุน FF/กองทุน มธ. อยู่ระหว่างวิจัยหรือค้างส่งตามประกาศ; หัวหน้า CoE/RU ต้องไม่ค้าง/ขยายส่งผลงาน; ไม่อยู่ระหว่างลา/ยืมตัว; 1 โครงการต่อปี; หน้าเว็บคณะมีเกณฑ์อายุ ≤40 ปี/อายุงาน ≤5 ปีเพิ่ม ซึ่งไม่ปรากฏในข้อ 6 ของประกาศ มธ.; ต้องยืนยันกับกองบริหารการวิจัย",
+      "privateSector": "ไม่จำเป็นต้องเป็นบริษัทเอกชน",
+      "partners": "ต้องมีหน่วยงานวิจัยภายนอกทั้งใน/ต่างประเทศร่วมงบชัดเจน; ไม่ใช้สัดส่วนเก่าปี 2566",
+      "notes": "วงเงิน 3 ระดับ ≤100,000 / >100,000 ถึง 250,000 / >250,000 ถึง 500,000 บาท; 2 ปี; ยื่น NEX Research",
+      "sources": [
+        "https://research.tu.ac.th/matching-fund",
+        "https://engr.tu.ac.th/research/article/news-res20261116-05",
+        "https://research.tu.ac.th/uploads/research_admin/grants-award/research-grants/matchingfund/MatchingFundAnnouncement_2569-TH.pdf"
+      ]
+    },
+    {
+      "id": "internal-6",
+      "scope": "research",
+      "category": "ความร่วมมือต่างประเทศ",
+      "agency": "กองทุนวิจัย มธ.",
+      "title": "Overseas Research & Innovation Collaboration Grant",
+      "opens": "ประกาศ 16 พ.ย. 2569",
+      "closes": "รอบ 1: 25 พ.ย. 2569; รอบ 2: 15 ม.ค. 2570; รอบ 3: 9 เม.ย. 2570; รอบ 4: 15 ก.ค. 2570",
+      "endorsement": "คณะส่งมหาวิทยาลัยภายใน พ.ย. 69 / ม.ค., เม.ย., ก.ค. 70",
+      "expected": "ธ.ค. 2569 / ก.พ., พ.ค., ส.ค. 2570",
+      "status": "results",
+      "statusDetail": "ประกาศผลรอบ 1 วันที่ 17 ธ.ค. 2569; รอบถัดไปกำหนดส่งคณะ 15 ม.ค. 2570",
+      "eligibility": "บุคลากร มธ. ไม่อยู่ระหว่างลา/ยืมตัว ไม่ค้างรายงาน; ผู้เคยรับทุนเว้นอย่างน้อย 1 ปีหลังยื่นปิดทุนครบ",
+      "privateSector": "ไม่บังคับบริษัท",
+      "partners": "ต้องมีเจ้าภาพต่างประเทศ หนังสือตอบรับอย่างเป็นทางการและแผนกิจกรรม",
+      "notes": "เหมาจ่าย ASEAN 30,000; เอเชียอื่น/โอเชียเนีย 60,000; ยุโรป 80,000; อเมริกา/แอฟริกา 100,000 บาท; รอบ 2 สำหรับเดินทาง มี.ค.–พ.ค. 2570",
+      "sources": [
+        "https://research.tu.ac.th/collaboration-grants",
+        "https://engr.tu.ac.th/research/article/news-res20261116-06",
+        "https://research.tu.ac.th/uploads/research_admin/grants-award/research-grants/collaborationgrant/ResearchCooperationGrants-70-1.pdf"
+      ]
+    },
+    {
+      "id": "internal-7",
+      "scope": "research",
+      "category": "พัฒนานักวิจัย",
+      "agency": "กองทุนวิจัย มธ.",
+      "title": "Thammasat Postdoctoral Fellowship",
+      "opens": "ประกาศ 16 พ.ย. 2569",
+      "closes": "รอบ 1: 25 พ.ย. 2569; รอบ 2: 25 มี.ค. 2570 (ส่งคณะ)",
+      "endorsement": "พ.ย. 2569 / เม.ย. 2570",
+      "expected": "ธ.ค. 2569 / มิ.ย. 2570",
+      "status": "upcoming",
+      "statusDetail": "ปิดรอบ 1; รอบ 2 ส่งคณะ 25 มี.ค.; ยังไม่พบผลปี 2570",
+      "eligibility": "นักวิจัยภายนอก มธ. วุฒิ ป.เอก/เทียบเท่า และผลงานตามเกณฑ์สาขา; ไม่เคยรับทุนนี้ครบ 2 ครั้ง; อาจารย์/นักวิจัยที่ปรึกษาตามคุณสมบัติประกาศ",
+      "privateSector": "ไม่บังคับเอกชน",
+      "partners": "ที่ปรึกษา มธ. รับรอง",
+      "notes": "50,000 บาท/เดือน; นักวิจัยต่างชาติค่าที่พัก 10,000 บาท/เดือน; ≤12 เดือน; ที่ปรึกษา 40,000 บาท/ปี; ส่งหน่วยวิจัยคณะ",
+      "sources": [
+        "https://research.tu.ac.th/postdoctoral",
+        "https://engr.tu.ac.th/research/article/news-res20261116-07"
+      ]
+    },
+    {
+      "id": "internal-8",
+      "scope": "research",
+      "category": "นวัตกรรมสังคม",
+      "agency": "มธ. × ธนาคารกรุงเทพ",
+      "title": "ทุนบัวหลวงนวัตกรรมเพื่อสังคม FY2570",
+      "opens": "พ.ย. 2569",
+      "closes": "25 พ.ย. 2569 (คณะ)",
+      "endorsement": "คณะส่ง มธ. ภายใน 15 ธ.ค. 2569 ตามประกาศเฉพาะ",
+      "expected": "พ.ค. 2570 (คาดตามแผน)",
+      "status": "pending",
+      "statusDetail": "ปิด Concept Paper; คัดกรอง ธ.ค.; full proposal ม.ค.–มี.ค.; pitching เม.ย.; ยังไม่พบผลจัดสรร",
+      "eligibility": "บุคลากร มธ.; ไม่เป็นหัวหน้าทุน FF/ทุน มธ. ที่ขยายหรือค้าง; CoE/RU ไม่ค้าง/ขยาย; ไม่อยู่ระหว่างลา; TRL ≥5 หรือ SRL ≥5 ตามประกาศ 2570",
+      "privateSector": "ไม่บังคับทั่วไป",
+      "partners": "อาจมีหน่วยรัฐ เอกชน วิสาหกิจเพื่อสังคม ชุมชน หรือท้องถิ่น",
+      "notes": "1,000,000 บาท/1 ปี ตามประกาศคณะ; Concept Paper ไม่เกิน 1 หน้า; อ่านประกาศ มธ. ฉบับ 2570",
+      "sources": [
+        "https://research.tu.ac.th/innovetion-bbl",
+        "https://engr.tu.ac.th/research/article/news-res20261116-08",
+        "https://research.tu.ac.th/uploads/research_admin/grants-award/innovetion-bbl/InnovetionBBL_Announcement_2570-TH.pdf"
+      ]
+    },
+    {
+      "id": "internal-9",
+      "scope": "research",
+      "category": "วิจัยมูลฐาน",
+      "agency": "มธ. / กองทุน ววน.",
+      "title": "Fundamental Fund (FF) FY2570",
+      "opens": "ประกาศปี 2568",
+      "closes": "15 ส.ค. 2568",
+      "endorsement": "ตามกำหนด มธ.",
+      "expected": "ไม่ยืนยันวันประกาศผล",
+      "status": "pending",
+      "statusDetail": "ปิดรับ; มธ. เผยแพร่คำสั่งมอบหมายผู้รับผิดชอบโครงการ 4 ธ.ค. 2569 (ไม่ใช่รายชื่อประกาศทุนแยกที่ยืนยันได้)",
+      "eligibility": "อาจารย์/บุคลากร มธ.; ผลงาน ≥1 ใน 5 ปี ตามฐานข้อมูลที่กำหนด; ไม่ค้างรายงาน/เงื่อนไข FF และ CoE/RU",
+      "privateSector": "ไม่บังคับทั่วไป",
+      "partners": "ขึ้นกับกรอบแผนและผู้ใช้",
+      "notes": "วงเงินตามกรอบ FF สูงสุด 3 ล้านบาทในกรอบที่ระบุ; ตรวจประเภทโครงการและแผนการจัดสรร ไม่ใช่ทุนแข่งขันเปิดนอกสถาบัน",
+      "sources": [
+        "https://research.tu.ac.th/fundamental-fund",
+        "https://research.tu.ac.th/uploads/research_admin/grants-award/fundamental-fund/ff70/OpenFF70.pdf",
+        "https://research.tu.ac.th/uploads/research_admin/grants-award/fundamental-fund/ff70/FFGuideline70-Update.pdf",
+        "https://research.tu.ac.th/uploads/research_admin/grants-award/fundamental-fund/ff70/FF_Regulation-70-Update.pdf"
+      ]
+    },
+    {
+      "id": "internal-10",
+      "scope": "related",
+      "category": "ต่างปีงบ (2571)",
+      "agency": "มธ. / กองทุน ววน.",
+      "title": "Fundamental Fund (FF) FY2571",
+      "opens": "25 พ.ค. 2569",
+      "closes": "15 ก.ค. 2569 16:00",
+      "endorsement": "ตามกำหนด มธ.",
+      "expected": "ยังไม่ยืนยัน",
+      "status": "pending",
+      "statusDetail": "ปิดรอบรับเดิม; มีแบบฟอร์มอัปเดต 12 พ.ย. 2569",
+      "eligibility": "อาจารย์/นักวิจัย มธ. ตามแนวทาง FF71",
+      "privateSector": "ตามกรอบ",
+      "partners": "ตามแผนวิจัย",
+      "notes": "ข้อมูลปีงบ 2571 แยกจากปี 2570",
+      "sources": [
+        "https://research.tu.ac.th/fundamental-fund",
+        "https://research.tu.ac.th/uploads/research_admin/grants-award/fundamental-fund/ff71/OpenFF71.pdf",
+        "https://research.tu.ac.th/uploads/research_admin/grants-award/fundamental-fund/ff71/FFGuideline71.pdf"
+      ]
+    },
+    {
+      "id": "internal-11",
+      "scope": "related",
+      "category": "ต่างปีงบ (2571)",
+      "agency": "มธ. / กองทุน ววน.",
+      "title": "Science and Technology Development Fund (ST) FY2571",
+      "opens": "พบหน้าแผนและแบบฟอร์ม 2571",
+      "closes": "ยังไม่ยืนยันวันปิด",
+      "endorsement": "ตามระบบ มธ.",
+      "expected": "ยังไม่ยืนยัน",
+      "status": "pending",
+      "statusDetail": "พบกรอบและแบบฟอร์ม ไม่ยืนยันรอบเปิดจริง",
+      "eligibility": "ผู้เสนอภายใน มธ. ตามคุณสมบัติ ST71",
+      "privateSector": "ตามกรอบ",
+      "partners": "ตามโครงการ",
+      "notes": "ทุนด้านการพัฒนาวิทยาศาสตร์และเทคโนโลยี; ไม่ใช่ FY2570",
+      "sources": [
+        "https://research.tu.ac.th/fundamental-fund",
+        "https://research.tu.ac.th/uploads/research_admin/grants-award/st/ST_ApplicantQualifications_2571.pdf",
+        "https://research.tu.ac.th/uploads/research_admin/grants-award/st/ST_Plan_2571.pdf"
+      ]
+    },
+    {
+      "id": "internal-12",
+      "scope": "related",
+      "category": "ทุนเผยแพร่",
+      "agency": "กองทุน มธ.",
+      "title": "ทุนนำเสนอผลงานทางวิชาการ/นวัตกรรมในต่างประเทศ FY2570",
+      "opens": "ประกาศ 27 ก.ค. 2569",
+      "closes": "รอบ 1 ส.ค. 69; รอบ 2 ต.ค. 69; รอบ 3 ม.ค. 70; รอบ 4 เม.ย. 70",
+      "endorsement": "ผ่านส่วนงาน; วันส่งคณะให้ตรวจประกาศ",
+      "expected": "ก.ย./พ.ย. 69; ก.พ./พ.ค. 70",
+      "status": "results",
+      "statusDetail": "ประกาศผลรอบ 2 อัปเดต 26 พ.ย. 2569; รอบ 3 ม.ค. 2570",
+      "eligibility": "อาจารย์/นักวิจัย/ครูกระบวนการประจำ มธ.; ไม่ค้างผลงาน/ไม่ลา; ผู้รับทุนเดิมเว้น ≥1 ปีหลังกลับและมีหลักฐานผลลัพธ์",
+      "privateSector": "ไม่",
+      "partners": "งานประชุม; หนังสือตอบรับ/หลักฐานส่งผลงาน",
+      "notes": "30,000 / 60,000 / 80,000 / 100,000 บาทตามภูมิภาค; ค่าลงทะเบียน/วีซ่าและรายการอื่นตามจริงตามประกาศ; รอบ 3 สำหรับประชุม เม.ย.–มิ.ย.",
+      "sources": [
+        "https://research.tu.ac.th/foreign-publish",
+        "https://research.tu.ac.th/uploads/research_admin/grants-award/publication-grants/foreign-publish/ForeignPublishAnnouncement_2570.pdf"
+      ]
+    },
+    {
+      "id": "internal-13",
+      "scope": "related",
+      "category": "รางวัลผลงาน",
+      "agency": "กองทุนวิจัย มธ.",
+      "title": "รางวัลตีพิมพ์บทความวิจัย FY2570",
+      "opens": "พบประกาศ/แบบสมัครล่าสุด 23 ธ.ค. 2569",
+      "closes": "ตรวจรอบในประกาศ",
+      "endorsement": "ต้นสังกัดตามเกณฑ์",
+      "expected": "ยังไม่ยืนยัน",
+      "status": "pending",
+      "statusDetail": "พบแบบฟอร์มปี 2570 อัปเดต 23 ธ.ค.; ผลปี 2569 ไม่ใช่ผลปี 2570",
+      "eligibility": "ผู้มีผลงานตีพิมพ์และสถานะผู้ประพันธ์/สัดส่วนงานตามเกณฑ์ มธ.",
+      "privateSector": "ไม่",
+      "partners": "เอกสารรับรองการมีส่วนร่วม/สัดส่วนผลงานตามประเภท",
+      "notes": "รางวัลหลังตีพิมพ์ ไม่ใช่ทุนวิจัย/APC; ตรวจอัตราและกำหนดในประกาศปัจจุบัน",
+      "sources": [
+        "https://research.tu.ac.th/research-publication"
+      ]
+    },
+    {
+      "id": "internal-14",
+      "scope": "related",
+      "category": "รางวัลผลงาน",
+      "agency": "กองทุนวิจัย มธ.",
+      "title": "รางวัลสนับสนุนสิทธิทรัพย์สินทางปัญญา FY2570",
+      "opens": "ประกาศคณะ 9 ต.ค. 2569",
+      "closes": "ไม่ยืนยันรอบ",
+      "endorsement": "ผ่านส่วนงาน",
+      "expected": "ไม่ยืนยัน",
+      "status": "pending",
+      "statusDetail": "พบประกาศเปิดรับ; ยังไม่พบผลปี 2570",
+      "eligibility": "ผู้มีผลงานที่ได้รับการจดทะเบียนสิทธิตามเกณฑ์ปัจจุบัน",
+      "privateSector": "ไม่",
+      "partners": "หลักฐานการจดทะเบียนและสิทธิ/สัดส่วนตามประกาศ",
+      "notes": "ตรวจแบบฟอร์มที่ระบุปี 2570 โดยตรง (หน้า มธ. อาจแสดงปีเดิม)",
+      "sources": [
+        "https://research.tu.ac.th/patent-publication",
+        "https://engr.tu.ac.th/research/article/news-res20261009-05"
+      ]
+    },
+    {
+      "id": "internal-15",
+      "scope": "related",
+      "category": "กองทุนส่วนงาน",
+      "agency": "มธ.",
+      "title": "กองทุนวิจัยส่วนงาน FY2570",
+      "opens": "พบแบบฟอร์มปี 2570",
+      "closes": "ไม่ยืนยัน",
+      "endorsement": "ตามประกาศส่วนงาน",
+      "expected": "ไม่ยืนยัน",
+      "status": "pending",
+      "statusDetail": "พบแบบฟอร์มปี 2570; ไม่ยืนยันการเปิดรับ PI โดยตรง",
+      "eligibility": "ส่วนงานตามเกณฑ์จัดสรร",
+      "privateSector": "ไม่ยืนยัน",
+      "partners": "คณะหรือส่วนงาน",
+      "notes": "การจัดสรรเงินสู่ส่วนงาน ไม่ใช่การรับสมัครนักวิจัยทั่วไปโดยตรง",
+      "sources": [
+        "https://research.tu.ac.th/section-grants"
+      ]
+    },
+    {
+      "id": "internal-16",
+      "scope": "related",
+      "category": "ทุนคณะวิศวกรรมศาสตร์",
+      "agency": "คณะวิศวกรรมศาสตร์ มธ.",
+      "title": "ทุนพัฒนาศักยภาพและเผยแพร่งานวิจัยสำหรับอาจารย์",
+      "opens": "ประกาศบนหน้าทุนคณะ 6 ต.ค. 2569",
+      "closes": "ตามแบบ/ประกาศคณะ; ไม่ยืนยันวันปิด",
+      "endorsement": "หน่วยวิจัยคณะ",
+      "expected": "ไม่ยืนยัน",
+      "status": "pending",
+      "statusDetail": "พบประกาศอัปเดต 6 ต.ค.; ตรวจสถานะเปิดรับกับคณะ",
+      "eligibility": "อาจารย์คณะวิศวกรรมศาสตร์ ตามประกาศฉบับเต็ม",
+      "privateSector": "ไม่บังคับทั่วไป",
+      "partners": "ตามประเภททุนสมทบ",
+      "notes": "ครอบคลุมการนำเสนอผลงาน อบรมสัมมนา สมัครสมาชิกสมาคม Page Charge และทุนสมทบภายนอก; ไม่ยืนยันอัตราใหม่หรือรอบ",
+      "sources": [
+        "https://engr.tu.ac.th/research/rfengr",
+        "https://engr.tu.ac.th/research/rfform"
+      ]
+    },
+    {
+      "id": "internal-17",
+      "scope": "related",
+      "category": "ทุนคณะวิศวกรรมศาสตร์",
+      "agency": "คณะวิศวกรรมศาสตร์ มธ.",
+      "title": "ทุนวิจัยสำหรับอาจารย์ คณะวิศวกรรมศาสตร์",
+      "opens": "มีแบบฟอร์ม/ประกาศในหน้าคณะ",
+      "closes": "ยังไม่ยืนยันปีงบ 2570",
+      "endorsement": "หน่วยวิจัยคณะ",
+      "expected": "ไม่ยืนยัน",
+      "status": "pending",
+      "statusDetail": "พบในสารบัญแบบฟอร์ม ไม่ยืนยันรอบ FY2570",
+      "eligibility": "อาจารย์สังกัดคณะ; ยังต้องอ่านข้อกำหนดเต็ม",
+      "privateSector": "ตรวจประกาศ",
+      "partners": "ตามกรอบทุน",
+      "notes": "ไม่ใช่ประกาศเปิดรับรอบปัจจุบันที่ยืนยันแล้ว",
+      "sources": [
+        "https://engr.tu.ac.th/research/rfform",
+        "https://engr.tu.ac.th/research/rfengr"
+      ]
+    },
+    {
+      "id": "internal-18",
+      "scope": "related",
+      "category": "ทุนคณะวิศวกรรมศาสตร์",
+      "agency": "คณะวิศวกรรมศาสตร์ มธ.",
+      "title": "ทุนพัฒนาศักยภาพการวิจัยอาจารย์ใหม่ คณะวิศวกรรมศาสตร์",
+      "opens": "มีแบบฟอร์ม/ประกาศในหน้าคณะ",
+      "closes": "ยังไม่ยืนยันปีงบ 2570",
+      "endorsement": "หน่วยวิจัยคณะ",
+      "expected": "ไม่ยืนยัน",
+      "status": "pending",
+      "statusDetail": "พบในสารบัญแบบฟอร์ม ไม่ยืนยันรอบ FY2570",
+      "eligibility": "อาจารย์ใหม่สังกัดคณะ; ยังต้องอ่านข้อกำหนดเต็ม",
+      "privateSector": "ตรวจประกาศ",
+      "partners": "ตามกรอบทุน",
+      "notes": "ไม่ใช่ประกาศเปิดรับรอบปัจจุบันที่ยืนยันแล้ว",
+      "sources": [
+        "https://engr.tu.ac.th/research/rfform",
+        "https://engr.tu.ac.th/research/rfengr"
+      ]
+    },
+    {
+      "id": "internal-19",
+      "scope": "related",
+      "category": "ทุนคณะวิศวกรรมศาสตร์",
+      "agency": "คณะวิศวกรรมศาสตร์ มธ.",
+      "title": "ทุนวิจัยในต่างประเทศ คณะวิศวกรรมศาสตร์",
+      "opens": "มีแบบฟอร์ม/ประกาศในหน้าคณะ",
+      "closes": "ยังไม่ยืนยันปีงบ 2570",
+      "endorsement": "หน่วยวิจัยคณะ",
+      "expected": "ไม่ยืนยัน",
+      "status": "pending",
+      "statusDetail": "พบในสารบัญแบบฟอร์ม ไม่ยืนยันรอบ FY2570",
+      "eligibility": "ผู้มีคุณสมบัติตามประกาศคณะ; ยังต้องอ่านข้อกำหนดเต็ม",
+      "privateSector": "ตรวจประกาศ",
+      "partners": "ตามกรอบทุน",
+      "notes": "ไม่ใช่ประกาศเปิดรับรอบปัจจุบันที่ยืนยันแล้ว",
+      "sources": [
+        "https://engr.tu.ac.th/research/rfform",
+        "https://engr.tu.ac.th/research/rfengr"
+      ]
+    },
+    {
+      "id": "internal-20",
+      "scope": "related",
+      "category": "ทุนคณะวิศวกรรมศาสตร์",
+      "agency": "คณะวิศวกรรมศาสตร์ มธ.",
+      "title": "ทุนวิจัยบุคลากรสายสนับสนุนวิชาการ คณะวิศวกรรมศาสตร์",
+      "opens": "มีแบบฟอร์ม/ประกาศในหน้าคณะ",
+      "closes": "ยังไม่ยืนยันปีงบ 2570",
+      "endorsement": "หน่วยวิจัยคณะ",
+      "expected": "ไม่ยืนยัน",
+      "status": "pending",
+      "statusDetail": "พบในสารบัญแบบฟอร์ม ไม่ยืนยันรอบ FY2570",
+      "eligibility": "บุคลากรสายสนับสนุนตามประกาศคณะ; ยังต้องอ่านข้อกำหนดเต็ม",
+      "privateSector": "ตรวจประกาศ",
+      "partners": "ตามกรอบทุน",
+      "notes": "ไม่ใช่ประกาศเปิดรับรอบปัจจุบันที่ยืนยันแล้ว",
+      "sources": [
+        "https://engr.tu.ac.th/research/rfform",
+        "https://engr.tu.ac.th/research/rfengr"
+      ]
+    },
+    {
+      "id": "internal-21",
+      "scope": "related",
+      "category": "ทุนคณะวิศวกรรมศาสตร์",
+      "agency": "คณะวิศวกรรมศาสตร์ มธ.",
+      "title": "ทุนสนับสนุนกลุ่มวิจัย คณะวิศวกรรมศาสตร์",
+      "opens": "มีแบบฟอร์ม/ประกาศในหน้าคณะ",
+      "closes": "ยังไม่ยืนยันปีงบ 2570",
+      "endorsement": "หน่วยวิจัยคณะ",
+      "expected": "ไม่ยืนยัน",
+      "status": "pending",
+      "statusDetail": "พบในสารบัญแบบฟอร์ม ไม่ยืนยันรอบ FY2570",
+      "eligibility": "กลุ่มวิจัยตามประกาศคณะ; ยังต้องอ่านข้อกำหนดเต็ม",
+      "privateSector": "ตรวจประกาศ",
+      "partners": "ตามกรอบทุน",
+      "notes": "ไม่ใช่ประกาศเปิดรับรอบปัจจุบันที่ยืนยันแล้ว",
+      "sources": [
+        "https://engr.tu.ac.th/research/rfform",
+        "https://engr.tu.ac.th/research/rfengr"
+      ]
+    },
+    {
+      "id": "internal-22",
+      "scope": "related",
+      "category": "ทุนการศึกษา",
+      "agency": "มธ.",
+      "title": "ทุนปริญญาเอกเพื่อการวิจัย",
+      "opens": "ตามปีการศึกษา",
+      "closes": "ยังไม่พบรอบ 2570",
+      "endorsement": "ต้นสังกัด/หลักสูตร",
+      "expected": "ไม่ยืนยันปี 2570",
+      "status": "pending",
+      "statusDetail": "ผลปีการศึกษา 2569 ภาค 1 เผยแพร่ 27 ส.ค. 2569; ยังไม่พบรอบ 2570",
+      "eligibility": "ผู้สมัครปริญญาเอก/อาจารย์ที่ปรึกษาตามเกณฑ์ทุน",
+      "privateSector": "ไม่",
+      "partners": "หลักสูตรและที่ปรึกษา",
+      "notes": "เป็นทุนการศึกษา ไม่ใช่ทุนวิจัย PI ทั่วไป",
+      "sources": [
+        "https://research.tu.ac.th/phd-scholarship"
+      ]
+    }
+  ],
+  "internalAsOf": "2026-12-25",
+  "internalSourceStatus": {
+    "legacy": "https://research.engr.tu.ac.th/",
+    "faculty": "https://engr.tu.ac.th/research/rfengr",
+    "requested": "https://engr.tu.ac.th/research/article/news-res20260206",
+    "unavailable": true
+  }
 }
