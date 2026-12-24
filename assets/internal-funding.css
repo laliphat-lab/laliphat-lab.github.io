@@ -86,3 +86,10 @@
   .internal-page .papers-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .internal-page .papers-card,.internal-page .funding-card{overflow-wrap:anywhere}
 }
+
+/* Funding source tabs — keep the shared accessible typography. */
+.funding-subtabs{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0 14px;border-bottom:1px solid #dce4eb;margin:8px 0 24px}
+.funding-subtab{min-width:140px}
+.funding-group-heading{font-size:clamp(22px,3vw,28px);color:#162e48;margin:0 0 8px;line-height:1.3}
+.funding-subpanel[hidden]{display:none!important}
+@media(max-width:460px){.funding-subtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.funding-subtab{min-width:0;width:100%;padding:9px 6px}}
