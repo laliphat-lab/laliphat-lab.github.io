@@ -31,3 +31,58 @@
 .funding-links a{color:#173981}
 @media(max-width:780px){.funding-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.funding-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.funding-controls,.funding-details{grid-template-columns:1fr}.funding-card{padding:13px}.funding-stat{padding:12px}.internal-tab{padding:10px 12px}}
+
+/* Shared Lab Internal typography — Thai and English, desktop and mobile.
+   Preserve heading sizes and apply readable sizes to both internal tabs only. */
+.internal-page .internal-lede,
+.internal-page .internal-resource p,
+.internal-page .internal-resource a,
+.internal-page .internal-submit,
+.internal-page .internal-tab,
+.internal-page .papers-heading p,
+.internal-page .papers-note,
+.internal-page .papers-summary,
+.internal-page .papers-field input,
+.internal-page .papers-field select,
+.internal-page .funding-subtitle,
+.internal-page .funding-field dd{font-size:16px;line-height:1.6}
+.internal-page .internal-form label,
+.internal-page .internal-password button,
+.internal-page .internal-status,
+.internal-page .internal-lock-button,
+.internal-page .papers-category,
+.internal-page .papers-category-count,
+.internal-page .papers-total span,
+.internal-page .papers-field,
+.internal-page .papers-count,
+.internal-page .papers-meta,
+.internal-page .papers-links,
+.internal-page .papers-pagination,
+.internal-page .papers-publisher,
+.internal-page .papers-quick-label,
+.internal-page .papers-quick-button,
+.internal-page .papers-clear,
+.internal-page .papers-corresponding,
+.internal-page .papers-author-note,
+.internal-page .papers-category-hint,
+.internal-page .papers-membership-tags,
+.internal-page .funding-meta,
+.internal-page .funding-stat span,
+.internal-page .funding-count,
+.internal-page .funding-badge,
+.internal-page .funding-field dt,
+.internal-page .funding-extra,
+.internal-page .funding-links{font-size:14px;line-height:1.5}
+.internal-page .papers-category,
+.internal-page .papers-quick-button{align-items:center;overflow-wrap:anywhere;min-width:0}
+.internal-page .papers-meta,
+.internal-page .funding-meta,
+.internal-page .funding-field dd{overflow-wrap:anywhere}
+.internal-page .papers-field select{width:100%;min-width:0}
+.internal-page .papers-category-count{min-width:28px}
+@media(max-width:420px){
+  .internal-page .papers-category,.internal-page .papers-quick-button{padding:9px;gap:5px}
+  .internal-page .papers-category-count{min-width:24px}
+  .internal-page .papers-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .internal-page .papers-card,.internal-page .funding-card{overflow-wrap:anywhere}
+}
