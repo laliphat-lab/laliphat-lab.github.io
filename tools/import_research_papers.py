@@ -102,6 +102,10 @@ def main():
                      "url": "https://doi.org/" + doi,
                      "summary": {"en": row["summary_en"], "th": row["summary_th"]},
                      "rankings": rankings}
+                # Preserve the most recent structured abstract review across all memberships.
+                reviewed = [paper["abstract5w1h"] for paper in existing_records if isinstance(paper.get("abstract5w1h"), dict)]
+                if reviewed:
+                    p["abstract5w1h"] = max(reviewed, key=lambda review: str(review.get("reviewedAt", "")))
                 incoming_topics = [topic.strip() for topic in (raw.get("topics") or "").split(";") if topic.strip()]
                 if existing_topics or incoming_topics:
                     p["topics"] = list(dict.fromkeys(existing_topics + incoming_topics))

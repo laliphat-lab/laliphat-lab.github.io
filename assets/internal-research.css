@@ -65,3 +65,16 @@
 .papers-category-tag,.papers-technique-tag{display:inline-block;max-width:100%;overflow-wrap:anywhere;padding:3px 7px;border-radius:5px;border:1px solid #d3e0ec;color:#244d69;background:#f1f6fb}
 .papers-technique-tag{border-color:#b9d8d2;color:#205a52;background:#edf8f5}
 @media(max-width:780px){.papers-technique-field,.papers-category-hint{grid-column:1/-1}.papers-technique-field{margin-top:4px}}
+
+/* Abstract-based structured review; only verified records are expanded. */
+.papers-review-progress{font-size:13px;line-height:1.55;color:#244d69;margin:-8px 0 19px}
+.papers-abstract-review{border:1px solid #d3e0ec;background:#f7fafc;border-radius:6px;margin:11px 0;padding:10px 12px}
+.papers-abstract-review>summary{cursor:pointer;color:#173981;font-size:14px;font-weight:700;line-height:1.5}
+.papers-abstract-review>summary:focus-visible{outline:2px solid #3167bd;outline-offset:3px}
+.papers-abstract-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px;margin:12px 0 8px}
+.papers-abstract-field{min-width:0;border-top:1px solid #dce6ee;padding-top:7px}
+.papers-abstract-field dt{font-size:12px;font-weight:750;color:#244d69;margin:0 0 3px;line-height:1.45}
+.papers-abstract-field dd{font-size:14px;line-height:1.6;color:#334e64;margin:0;overflow-wrap:anywhere}
+.papers-abstract-source,.papers-abstract-pending{font-size:12px;line-height:1.5;color:#526476;margin:10px 0}
+.papers-abstract-source a{color:#173981;font-weight:700}
+@media(max-width:600px){.papers-abstract-fields{grid-template-columns:1fr}}

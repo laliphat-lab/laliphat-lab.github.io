@@ -81,3 +81,24 @@ python tools/import_research_papers.py /path/outside/repo/reviewed-papers.csv
 ```
 
 ป้อนรหัสผ่านปัจจุบันที่โปรแกรมถาม (ไม่พิมพ์ในคำสั่ง) จากนั้นเผยแพร่เฉพาะ `assets/internal-content.v1.json` รุ่นที่เข้ารหัสใหม่ อย่า commit CSV ต้นฉบับ ไฟล์ abstracts หรือรหัสผ่าน
+
+
+### Abstract 5W1H — bilingual structured reviews
+
+สรุปจาก abstract จริงที่ตรวจ DOI ตรงกัน (หน้า publisher, OpenAlex, Crossref, PubMed/Europe PMC ตามที่เข้าถึงได้) โดยใช้ภาษาง่าย ไทย–อังกฤษ ไม่อ้างว่าอ่านฉบับเต็มและไม่คัดลอก abstract ทั้งฉบับ ให้แยก Who (ผู้ศึกษา/กลุ่มเป้าหมายหรือสิ่งที่ศึกษา), What (สิ่งที่ศึกษา/ผลหลัก), When (ปีเผยแพร่และช่วงศึกษาถ้าระบุ), Where (บริบทหรือสถานที่ทดลองถ้าระบุ), Why (ปัญหาและวัตถุประสงค์), How (วิธีการและผลเชิงปริมาณที่ abstract ระบุ). ใช้ metadata ที่ยืนยันจริงสำหรับปี/ชื่อผู้แต่ง; หากไม่มีข้อมูล ให้ระบุ "ไม่ระบุในบทคัดย่อ" / "Not stated in the abstract" ไม่อนุมานสถานที่หรือผลทดลอง หากไม่พบ abstract ไม่สร้าง 5W1H จากชื่อเรื่องเพียงอย่างเดียว และคงสถานะยังไม่ได้ตรวจทานไว้
+
+เก็บฟิลด์เพิ่มเติมในแต่ละ paper object ของ vault version 2 โดยไม่เปลี่ยน schema version:
+
+```json
+{"abstract5w1h":{"sourceUrl":"https://…","sourceLabel":"Publisher abstract","reviewedAt":"YYYY-MM-DD","fields":{"who":{"en":"…","th":"…"},"what":{"en":"…","th":"…"},"when":{"en":"…","th":"…"},"where":{"en":"…","th":"…"},"why":{"en":"…","th":"…"},"how":{"en":"…","th":"…"}}}}
+```
+
+ตัวนำเข้า batch สำหรับ DOI ที่มีอยู่ในคลังแล้ว:
+```csv
+doi,source_url,source_label,reviewed_at,who_en,who_th,what_en,what_th,when_en,when_th,where_en,where_th,why_en,why_th,how_en,how_th
+```
+```sh
+python tools/import_abstract_5w1h.py /path/outside/repo/reviewed-abstracts.csv
+```
+
+ต้องมีทุกช่อง สรุปต้นฉบับอย่างกระชับ ตรวจแหล่งที่มา HTTPS และวันที่ตรวจ; ตัวนำเข้าใช้ DOI canonical อัปเดตทุกหมวดที่มี DOI เดียวกันโดยไม่เพิ่ม DOI ใหม่หรือเปลี่ยนอันดับ/metadata เดิม ตัวนำเข้าตรวจโครงสร้างเท่านั้น ไม่ตรวจความถูกต้องทางวิชาการ เรียกตัวนำเข้าหลังเพิ่มเปเปอร์ใหม่ด้วยตัวนำเข้า Research Papers ตามปกติ ผู้ใช้ป้อนรหัสผ่านเดิมใน terminal เฉพาะเมื่อมีสิทธิ์ ห้าม commit CSV ต้นฉบับ/บทคัดย่อ/รหัสผ่าน เผยแพร่เฉพาะ ciphertext ที่เข้ารหัสใหม่ การ์ดแสดงผลแบบขยายพร้อมลิงก์ source และวันที่ตรวจ และตัวนับไม่ซ้ำใช้เฉพาะ DOI ที่มีครบทั้ง 6 ช่องในสองภาษาและแหล่งที่มา; สรุปเดิมยังคงอยู่

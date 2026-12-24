@@ -373,6 +373,14 @@
     return types;
   }
 
+  const ABSTRACT_KEYS = ['who','what','when','where','why','how'];
+  const hasAbstractReview = review => {
+    if (!review || typeof review.sourceUrl !== 'string' || typeof review.sourceLabel !== 'string' || !review.sourceLabel.trim() ||
+        typeof review.reviewedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(review.reviewedAt)) return false;
+    try { if (new URL(review.sourceUrl).protocol !== 'https:') return false; } catch { return false; }
+    return ABSTRACT_KEYS.every(key => ['en','th'].every(lang => typeof review.fields?.[key]?.[lang] === 'string' && review.fields[key][lang].trim()));
+  };
+
   function prepareArchive(archive) {
     const all = new Map();
     const categories = new Map();
@@ -397,6 +405,7 @@
             paper.correspondingAuthorSource = p.correspondingAuthorSource;
           }
           if (!paper.summary?.en && p.summary?.en) paper.summary = p.summary;
+          if (hasAbstractReview(p.abstract5w1h) && (!hasAbstractReview(paper.abstract5w1h) || p.abstract5w1h.reviewedAt > paper.abstract5w1h.reviewedAt)) paper.abstract5w1h = p.abstract5w1h;
         }
         if (!paper.categoryIds.includes(category.id)) paper.categoryIds.push(category.id);
       }
@@ -415,7 +424,7 @@
       const materialLabels=MATERIAL_TYPES.filter(rule=>paper.materialIds.includes(rule.id)).flatMap(rule=>[rule.label.en,rule.label.th]);
       const categoryLabels = paper.categoryIds.flatMap(id=>[categories.get(id)?.label?.en,categories.get(id)?.label?.th]);
       const techniqueLabels = CONTROL_TECHNIQUES.filter(rule=>paper.techniqueIds.includes(rule.id)).flatMap(rule=>[rule.label.en,rule.label.th]);
-      paper.needle = [paper.title,paper.journal,paper.publisher,paper.doi,paper.year,paper.summary?.en,paper.summary?.th,...paper.topics,...strings(paper.correspondingAuthors),...categoryLabels,...techniqueLabels,...materialLabels].join(' ').toLocaleLowerCase();
+      paper.needle = [paper.title,paper.journal,paper.publisher,paper.doi,paper.year,paper.summary?.en,paper.summary?.th,...paper.topics,...(hasAbstractReview(paper.abstract5w1h) ? ABSTRACT_KEYS.flatMap(key => [paper.abstract5w1h.fields[key].en,paper.abstract5w1h.fields[key].th]) : []),...strings(paper.correspondingAuthors),...categoryLabels,...techniqueLabels,...materialLabels].join(' ').toLocaleLowerCase();
       for(const id of paper.categoryIds) categories.get(id)?.papers.push(paper);
     }
     return {all,prepared:[...categories.values()]};
@@ -462,6 +471,11 @@
       'คลังฉบับขยาย (ยังไม่ครอบคลุมทั้งหมด) ไม่รวม Elsevier และ MDPI คัดวารสารที่เป็น Q1 อย่างน้อยหนึ่งฐาน แสดงควอไทล์ที่ดีที่สุดของ Scopus (CiteScore) และ JCR (JIF) ตามปีอันดับที่ตรวจสอบได้ ไม่ใช่อันดับในปีตีพิมพ์ อ้างอิงข้อมูลอันดับสาธารณะ ไม่ใช่ผลส่งออกโดยตรงจากฐานสมาชิก อัปเดต ' + archive.updated + '.'
     ));
     archiveSection.append(note);
+    const reviewedCount = [...all.values()].filter(p => hasAbstractReview(p.abstract5w1h)).length;
+    archiveSection.append(create('p','papers-review-progress',t(
+      'Abstract 5W1H: '+reviewedCount.toLocaleString()+' of '+all.size.toLocaleString()+' unique papers reviewed. Abstract-only summaries; not full-text reviews.',
+      'สรุปบทคัดย่อ 5W1H: '+reviewedCount.toLocaleString()+' / '+all.size.toLocaleString()+' บทความไม่ซ้ำ · สรุปจากบทคัดย่อ ไม่ใช่การอ่านฉบับเต็ม'
+    )));
     if (archive.method) archiveSection.append(create('p', 'papers-note', local(archive.method)));
     if (archive.correspondingAuthorMethod) {
       const named=Array.from(all.values()).filter(p=>p.correspondingAuthors?.length).length;
@@ -627,6 +641,32 @@
           tags.append(tag);
         }
         article.append(title,meta,tags,summaryNode);
+        const review = paper.abstract5w1h;
+        if (hasAbstractReview(review)) {
+          const details = create('details','papers-abstract-review');
+          details.append(create('summary','',t('Abstract in plain language · 5W1H','สรุปบทคัดย่อแบบเข้าใจง่าย · 5W1H')));
+          const fields = create('dl','papers-abstract-fields');
+          const labels = [
+            ['who','Who · Researchers / subjects','Who · ผู้วิจัย / กลุ่มหรือสิ่งที่ศึกษา'],
+            ['what','What · Study and key findings','What · ศึกษาอะไร / ผลสำคัญ'],
+            ['when','When · Publication / study period','When · ปีเผยแพร่ / ช่วงเวลาศึกษา'],
+            ['where','Where · Study context','Where · บริบท / สถานที่ทดลอง'],
+            ['why','Why · Problem and purpose','Why · ปัญหาและวัตถุประสงค์'],
+            ['how','How · Method and evidence','How · วิธีการและหลักฐานผล']
+          ];
+          for (const [key,en,thai] of labels) {
+            const item = create('div','papers-abstract-field');
+            item.append(create('dt','',t(en,thai)),create('dd','',local(review.fields[key])));
+            fields.append(item);
+          }
+          const source = create('p','papers-abstract-source');
+          appendLink(source,review.sourceUrl,t('Abstract source: ','แหล่งบทคัดย่อ: ')+review.sourceLabel,'');
+          source.append(create('span','',t(' · Reviewed ',' · ตรวจเมื่อ ')+review.reviewedAt));
+          details.append(fields,source);
+          article.append(details);
+        } else {
+          article.append(create('p','papers-abstract-pending',t('Abstract 5W1H · Not yet reviewed','สรุปบทคัดย่อ 5W1H · ยังไม่ได้ตรวจทาน')));
+        }
         const actions=create('div','papers-links');
         appendLink(actions,paper.url,t('DOI / Publisher','DOI / สำนักพิมพ์'),'');
         actions.append(create('span','papers-doi',paper.doi));
