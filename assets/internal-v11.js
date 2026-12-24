@@ -216,10 +216,11 @@
     if(internal){
       note.textContent=tx('Public announcements from the research administration and faculty. Dates reflect the applicable program and academic/fiscal year; check official notices and institutional deadlines. An unverified result does not mean no result was announced.','สรุปประกาศสาธารณะของ มธ. และคณะ วันส่งคณะอาจเร็วกว่าวันส่งมหาวิทยาลัย รายการที่ยังไม่ยืนยันไม่ถือว่าเปิดรับหรือยังไม่มีผล โปรดตรวจประกาศต้นฉบับ');
       const sourceLinks=el('div','funding-links');
-      for(const [url,label] of [['https://research.tu.ac.th/research-grants','TU Research'],['https://engr.tu.ac.th/research/rfengr','Engineering Research'],[data.internalSourceStatus?.requested,tx('Faculty research grant forms','แบบฟอร์มทุนคณะวิศวกรรมศาสตร์')]]){
+      for(const [url,label] of [['https://research.tu.ac.th/research-grants','TU Research'],['https://engr.tu.ac.th/research/rfengr','Engineering Research'],['https://engr.tu.ac.th/research/rfform',tx('Faculty research grant forms (official index)','แบบฟอร์มทุนคณะวิศวกรรมศาสตร์ (หน้ารวมแบบฟอร์ม)')],[data.internalSourceStatus?.requested,tx('Faculty research grant forms (original link)','แบบฟอร์มทุนคณะวิศวกรรมศาสตร์ (ลิงก์เดิม)')]]){
         if(!url)continue;try{const u=new URL(url);if(u.protocol!=='https:')continue;const a=el('a','',label+' ↗');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';sourceLinks.append(a);}catch{}
       }
       note.append(sourceLinks);
+      if(data.internalSourceStatus?.unavailable) note.append(el('span','',tx(' The original forms link could not be verified at the last check; use the official forms index above.',' ลิงก์แบบฟอร์มเดิมยังตรวจสอบการเข้าถึงไม่ได้ ณ รอบล่าสุด โปรดใช้หน้ารวมแบบฟอร์มทางการด้านบน')));
     }
     const controls=el('div','funding-controls');
     function field(label,control){const wrap=el('label','papers-field');wrap.append(el('span','',label),control);controls.append(wrap);return control;}
