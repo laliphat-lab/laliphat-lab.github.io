@@ -78,3 +78,6 @@
 .papers-abstract-source,.papers-abstract-pending{font-size:12px;line-height:1.5;color:#526476;margin:10px 0}
 .papers-abstract-source a{color:#173981;font-weight:700}
 @media(max-width:600px){.papers-abstract-fields{grid-template-columns:1fr}}
+
+/* Local bilingual concept search */
+.papers-search-field{grid-column:span 2}.papers-search-hint{grid-column:1/-1;font-size:12px;color:#526476;line-height:1.5;margin:-4px 0 2px}.papers-search-hint+label{min-width:0}@media(max-width:700px){.papers-search-field{grid-column:1/-1}}@media(max-width:420px){.papers-search-field{grid-column:1/-1}}

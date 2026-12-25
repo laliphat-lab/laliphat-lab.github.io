@@ -381,6 +381,72 @@
     return ABSTRACT_KEYS.every(key => ['en','th'].every(lang => typeof review.fields?.[key]?.[lang] === 'string' && review.fields[key][lang].trim()));
   };
 
+  // Local, transparent concept expansion: no search text or vault data leaves the browser.
+  // Curated aliases are not embeddings or a generative AI model.
+  const SEARCH_CONCEPTS = [["magnetic actuation",["magnetic actuation","magnetic field","magnetic robot","magnetic micro","magnetic nano","magnetic milli","magnetic soft","magnetically actuated","magnetic steering","electromagnetic actuation","magnetically driven","magnetoactive","magnetic propulsion","แม่เหล็ก","สนามแม่เหล็ก","ขับเคลื่อนด้วยแม่เหล็ก","magnetic","magnetically","magnetic microrobot","magnetic nanoparticle","magnetic microswimmer","magnetic nanorobot","magnetic millirobot"]],["miniature robots",["microrobot","micro robot","microbot","microswimmer","micro swimmer","nanorobot","nano robot","nanobot","millirobot","milli robot","miniature robot","small scale robot","ไมโครโรบอต","ไมโครโรบอท","ไมโครหุ่นยนต์","นาโนโรบอต","นาโนโรบอท","หุ่นยนต์ขนาดเล็ก","หุ่นยนต์จิ๋ว"]],["drug delivery",["drug delivery","drug transport","targeted therapy","targeted delivery","therapeutic delivery","drug carrier","liquid drug","drug payload","นำส่งยา","ส่งยา","ขนส่งยา","พายา","รักษาแบบเจาะจง","รักษาเฉพาะจุด"]],["controlled release",["drug release","controlled release","on demand release","release on demand","cargo release","payload release","squeeze to release","release mechanism","releasing drugs","ปล่อยยา","ปลดปล่อยยา","ควบคุมการปล่อย","ปล่อยสาร","ปล่อยของเหลว"]],["navigation",["autonomous navigation","path planning","motion planning","path following","path planner","trajectory planning","route planning","waypoint","obstacle avoidance","collision avoidance","นำทาง","วางแผนเส้นทาง","หลบสิ่งกีดขวาง","ติดตามเส้นทาง"]],["image feedback",["visual servoing","vision based","vision guided","visual feedback","image based","camera feedback","image feedback","microscope image","image processing","machine vision","computer vision","กล้อง","ภาพป้อนกลับ","การมองเห็น","ประมวลผลภาพ"]],["depth tracking",["depth estimation","depth feedback","axial position","3d navigation","three dimensional navigation","3d tracking","depth regulation","ความลึก","นำทางสามมิติ","ตำแหน่งสามมิติ"]],["feedback control",["closed loop","feedback control","feedback controller","closed loop control","วงปิด","ป้อนกลับ"]],["predictive control",["model predictive control","mpc","nmpc","การควบคุมเชิงทำนาย","ควบคุมแบบทำนาย"]],["reinforcement learning",["reinforcement learning","deep rl","drl","soft actor critic","proximal policy optimization","ddpg","ppo","การเรียนรู้แบบเสริมกำลัง","การเรียนรู้แบบเสริมแรง"]],["imitation learning",["imitation learning","learning from demonstration","behavior cloning","behaviour cloning","เลียนแบบ","เรียนรู้จากการสาธิต"]],["vision language action",["vision language action","vision language model","vla","vlm","diffusion policy","โมเดลภาษาและภาพ","โมเดลภาพภาษา","โมเดลภาพและภาษา"]],["legged robots",["quadruped","four legged robot","four legged","robot dog","หุ่นยนต์สี่ขา","สุนัขหุ่นยนต์","หุ่นยนต์สี่ขา"]],["humanoid robots",["humanoid","bipedal robot","biped robot","anthropomorphic robot","หุ่นยนต์ฮิวแมนนอยด์","หุ่นยนต์คล้ายมนุษย์","หุ่นยนต์สองขา"]],["robot manipulation",["manipulation","pick and place","object handling","grasping","grasp","หยิบจับ","จับวัตถุ","จัดการวัตถุ","หยิบวาง"]],["soft robot",["soft robot","soft robotics","compliant robot","soft actuator","soft machine","หุ่นยนต์อ่อนตัว","หุ่นยนต์นิ่ม","หุ่นยนต์แบบอ่อน","หุ่นยนต์อ่อน"]],["soft gripper",["soft gripper","compliant gripper","adaptive gripper","soft robotic gripper","flexible gripper","กริปเปอร์อ่อน","กริปเปอร์นิ่ม","มือจับอ่อน","อุปกรณ์จับยึดอ่อน"]],["bioinspired",["bioinspired","bio inspired","biomimetic","biomimicry","biologically inspired","animal inspired","เลียนแบบธรรมชาติ","เลียนแบบสิ่งมีชีวิต","ชีวเลียนแบบ","เลียนแบบสัตว์"]],["underwater robotics",["underwater robot","aquatic robot","underwater locomotion","aquatic locomotion","underwater swimmer","หุ่นยนต์ใต้น้ำ","ใต้น้ำ","ว่ายน้ำ"]],["swarm robotics",["swarm robotics","robot swarm","nanoparticle swarm","microrobot swarm","microswarm","collective manipulation","collective motion","ฝูงหุ่นยนต์","หุ่นยนต์ฝูง","ฝูงอนุภาค"]],["wearable sensing",["wearable","wearable sensor","electronic skin","e skin","smart textile","wearable electronics","เซนเซอร์สวมใส่","อุปกรณ์สวมใส่","ผิวหนังอิเล็กทรอนิกส์","เสื้อผ้าอัจฉริยะ"]],["edge AI",["edge ai","edge computing","tinyml","on device","embedded ai","edge intelligence","ai บนอุปกรณ์","ประมวลผลบนอุปกรณ์"]],["tactile sensing",["tactile sensing","tactile sensor","touch sensor","haptic sensing","สัมผัส","เซนเซอร์สัมผัส"]],["flexible sensing",["flexible sensor","stretchable sensor","strain sensor","pressure sensor","piezoresistive","flexible electronics","เซนเซอร์ยืดหยุ่น","เซนเซอร์ความเครียด","เซนเซอร์แรงกด"]],["MXene",["mxene","ti3c2tx","ti3c2","ti 3 c 2","เอ็มซีน"]],["magnetic composite",["magnetic composite","magnetoactive composite","magnetic particles","magnetic particle","magnetic filler","ndfeb","neodymium iron boron","fe3o4","magnetite","carbonyl iron","วัสดุผสมแม่เหล็ก","อนุภาคแม่เหล็ก"]],["elastomer matrix",["elastomer","pdms","silicone","ecoflex","rubber","hydrogel","soft polymer","ซิลิโคน","พอลิเมอร์อ่อน","ยาง","ไฮโดรเจล"]],["thrombolysis",["thrombolysis","blood clot","clot dissolution","fibrinolysis","ลิ่มเลือด","สลายลิ่มเลือด"]],["hyperthermia",["hyperthermia","magnetic heating","alternating magnetic field","amf","thermal therapy","ความร้อนแม่เหล็ก","ทำลายด้วยความร้อน","ความร้อนบำบัด"]],["ultrasound",["ultrasound","ultrasonic","acoustic actuation","acoustically driven","อัลตราซาวด์","อัลตราโซนิก"]],["rehabilitation",["rehabilitation","assistive device","exoskeleton","prosthesis","orthosis","ฟื้นฟู","อุปกรณ์ช่วยเหลือ","โครงกระดูกภายนอก"]],["medical imaging",["endoscope","endoscopic","ultrasound imaging","medical imaging","imaging feedback","fluoroscopy","mri","การถ่ายภาพทางการแพทย์","กล้องส่องตรวจ","ส่องกล้อง"]],["vision assistance",["visual impairment","visually impaired","blindness","blind people","assistive vision","ผู้พิการทางสายตา","คนตาบอด","ช่วยการมองเห็น"]],["obstacle perception",["obstacle detection","object detection","environment perception","depth camera","lidar","ตรวจจับสิ่งกีดขวาง","ตรวจจับวัตถุ","รับรู้สภาพแวดล้อม"]],["optimization",["optimization","optimisation","optimal control","trajectory optimization","inverse design","การหาค่าเหมาะสม","การออกแบบย้อนกลับ"]]];
+  const searchNormalize = value => String(value??'').normalize('NFKC').toLocaleLowerCase().replace(/[\u2010-\u2015\u2212-]/g,' ').replace(/[^\p{L}\p{M}\p{N}./+]+/gu,' ').replace(/\s+/g,' ').trim();
+  const aliasPatterns=new Map();
+  const searchAlias = (text,alias) => {
+    if (/[\u0E00-\u0E7F]/.test(alias)) return text.includes(alias);
+    if(aliasPatterns.has(alias))return aliasPatterns.get(alias).test(text);
+    const escaped=alias.replace(/[.*+?^${}()|[\]\\]/g,'\\  function prepareArchive(archive) {');
+    const pattern=new RegExp('(?:^|[^a-z0-9])'+escaped+'(?:s|es|ed|ing)?(?=$|[^a-z0-9])','i');
+    if(aliasPatterns.size<2048)aliasPatterns.set(alias,pattern);
+    return pattern.test(text);
+  };
+  const CONCEPT_INDEX = SEARCH_CONCEPTS.map(([label,aliases]) => ({label,aliases:[...new Set([label,...aliases].map(searchNormalize))]}));
+  const EN_SEARCH_STOP = new Set('a an the and or for to of on in with by from as is are be can could using use that which how what where find papers articles paper research study about related show me robot robots robotic robotics system systems methods method based approach development design novel new applications application'.split(' '));
+  function compileRelatedQuery(value) {
+    const text=searchNormalize(value);
+    const concepts=CONCEPT_INDEX.filter(x=>x.aliases.some(a=>searchAlias(text,a)));
+    // Cover known conceptual phrases, while preserving unmatched user terms for ranking.
+    let residual=text;
+    for(const c of concepts) for(const alias of [...c.aliases].sort((a,b)=>b.length-a.length)) {
+      if (searchAlias(residual,alias)) residual=residual.replaceAll(alias,' ');
+    }
+    const words=[...new Set(residual.match(/[a-z0-9][a-z0-9./+]{1,}/g)||[])].filter(w=>!EN_SEARCH_STOP.has(w));
+    if(!concepts.length && /[\u0E00-\u0E7F]/.test(residual)) {
+      const thai=residual.match(/[\u0E00-\u0E7F]+/g)||[];
+      const filler=new Set(['ที่','และ','หรือ','ของ','เกี่ยวกับ','สำหรับ','งานวิจัย','บทความ','ช่วย','สามารถ','ใช้','ต้องการ','หา','ค้นหา','หุ่นยนต์']);
+      try { const seg=new Intl.Segmenter('th',{granularity:'word'}); for(const part of thai) for(const item of seg.segment(part)) if(item.isWordLike&&item.segment.length>2&&!filler.has(item.segment))words.push(item.segment); }
+      catch { for(const part of thai) if(part.length>2&&!filler.has(part))words.push(part); }
+    }
+    return {text,concepts,words:[...new Set(words)]};
+  }
+  function relatedScore(paper,q) {
+    if(!q.text)return 0;
+    const text=paper.relatedText, title=paper.relatedTitle;
+    if(!text)return -1;
+    const exact=paper.needle.includes(q.text)?12:0;
+    const found=q.concepts.filter(c=>paper.relatedConcepts.has(c.label));
+    const literal=q.words.filter(w=>searchAlias(text,w));
+    const titleHits=found.filter(c=>c.aliases.some(a=>searchAlias(title,a))).length;
+    const titleWords=literal.filter(w=>searchAlias(title,w)).length;
+    if(q.concepts.length) {
+      const minimum=q.concepts.length<=2?q.concepts.length:Math.ceil(q.concepts.length*0.67-0.01);
+      if(found.length<minimum&&!exact)return -1;
+      // Core concept coverage outranks partial matches; literal terms and title hits break ties.
+      return exact+found.length*20+titleHits*5+literal.length*4+titleWords*2;
+    }
+    if(!q.words.length)return exact?exact:-1;
+    if(literal.length<Math.ceil(q.words.length*0.6)&&!exact)return -1;
+    return exact+literal.length*9+titleWords*5;
+  }
+  function advancedKeywordMatches(needle,value) {
+    // Traditional keyword AND, optional OR alternatives, NOT / -word exclusions and quotes.
+    const tokens=value.match(/-?"[^"]*"|[^\s"]+/g)||[];
+    let groups=[[]],exclude=false,invalid=false;
+    for(let token of tokens) {
+      if(token==='OR'){if(!groups[groups.length-1].length)invalid=true; groups.push([]);exclude=false;continue;}
+      if(token==='AND')continue;
+      if(token==='NOT'){exclude=true;continue;}
+      if(token.startsWith('-')&&token.length>1){exclude=true;token=token.slice(1);}
+      const term=token.replace(/^"|"$/g,'').toLocaleLowerCase();if(term)groups[groups.length-1].push({term,exclude});exclude=false;
+    }
+    if(invalid||exclude||groups.some(g=>!g.length)&&tokens.length)return false;
+    return groups.some(g=>g.every(x=>x.exclude?!needle.includes(x.term):needle.includes(x.term)));
+  }
+
   function prepareArchive(archive) {
     const all = new Map();
     const categories = new Map();
@@ -425,6 +491,9 @@
       const categoryLabels = paper.categoryIds.flatMap(id=>[categories.get(id)?.label?.en,categories.get(id)?.label?.th]);
       const techniqueLabels = CONTROL_TECHNIQUES.filter(rule=>paper.techniqueIds.includes(rule.id)).flatMap(rule=>[rule.label.en,rule.label.th]);
       paper.needle = [paper.title,paper.journal,paper.publisher,paper.doi,paper.year,paper.summary?.en,paper.summary?.th,...paper.topics,...(hasAbstractReview(paper.abstract5w1h) ? ABSTRACT_KEYS.flatMap(key => [paper.abstract5w1h.fields[key].en,paper.abstract5w1h.fields[key].th]) : []),...strings(paper.correspondingAuthors),...categoryLabels,...techniqueLabels,...materialLabels].join(' ').toLocaleLowerCase();
+      paper.relatedText=searchNormalize(paper.needle);
+      paper.relatedTitle=searchNormalize(paper.title);
+      paper.relatedConcepts=new Set(CONCEPT_INDEX.filter(c=>c.aliases.some(a=>searchAlias(paper.relatedText,a))).map(c=>c.label));
       for(const id of paper.categoryIds) categories.get(id)?.papers.push(paper);
     }
     return {all,prepared:[...categories.values()]};
@@ -519,7 +588,24 @@
     const search = create('input','');
     search.type = 'search';
     search.placeholder = t('Title, journal, DOI, corresponding author or topic','ชื่อเรื่อง วารสาร DOI ชื่อ Corresponding Author หรือหัวข้อ');
+    searchWrap.classList.add('papers-search-field');
     searchWrap.append(search);
+    const modeWrap=create('label','papers-field');
+    modeWrap.append(create('span','',t('Search mode','รูปแบบการค้นหา')));
+    const searchMode=create('select','');
+    for(const [value,label] of [['keyword',t('Keyword / Boolean','คำค้นและ Boolean')],['related',t('Semantic · related concepts','เชิงความหมาย · คำศัพท์ที่เกี่ยวข้อง')]]) {
+      const option=create('option','',label);option.value=value;searchMode.append(option);
+    }
+    modeWrap.append(searchMode);
+    const searchHint=create('p','papers-search-hint');
+    searchHint.id='papers-search-hint';
+    search.setAttribute('aria-describedby',searchHint.id);
+    function updateSearchHint(){
+      const related=searchMode.value==='related';
+      search.placeholder=related?t('Example: magnetic robot for targeted drug release','เช่น หุ่นยนต์แม่เหล็กนำส่งยาและปล่อยยา'):t('Title, journal, DOI, corresponding author or topic','ชื่อเรื่อง วารสาร DOI ชื่อ Corresponding Author หรือหัวข้อ');
+      searchHint.textContent=related?t('Related concepts: matches Thai/English robotics terminology and ranks by relevance. Local dictionary-based search, not an AI model. Some results may match only part of the query.','ค้นหาคำศัพท์หุ่นยนต์ที่มีความหมายใกล้เคียงทั้งไทยและอังกฤษ เรียงตามความเกี่ยวข้อง ใช้พจนานุกรมในเบราว์เซอร์ ไม่ใช่โมเดล AI บางผลลัพธ์อาจตรงเพียงบางส่วนของโจทย์'):t('All words must match. Use "exact phrase", uppercase OR, AND, NOT, or -word.','ทุกคำต้องตรงกัน ใช้ "วลีตรงกัน", OR, AND, NOT (ตัวพิมพ์ใหญ่) หรือ -คำที่ไม่ต้องการ');
+    }
+    updateSearchHint();
     const yearWrap = create('label','papers-field');
     yearWrap.append(create('span','',t('Publication year','ปีตีพิมพ์')));
     const years = create('select','');
@@ -563,7 +649,7 @@
     updateJournals();
     const clear = create('button','papers-clear',t('Clear filters','ล้างตัวกรอง'));
     clear.type='button';
-    controls.append(searchWrap,yearWrap,rankWrap,publisherWrap,journalWrap,clear);
+    controls.append(searchWrap,modeWrap,searchHint,yearWrap,rankWrap,publisherWrap,journalWrap,clear);
     const resultHeading = create('div','papers-result-heading');
     const selectedTitle = create('h3','');
     const count = create('p','papers-count');
@@ -587,14 +673,19 @@
     let selected = groups[0], page=1, pageCount=1;
     const pageSize = 25;
     function render() {
-      const query = search.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+      const query=search.value.trim();
+      const related=searchMode.value==='related' && Boolean(query);
+      const compiled=related?compileRelatedQuery(query):null;
+      const scores=new Map();
+      if(related)for(const p of all.values())scores.set(canonicalDoi(p.doi),relatedScore(p,compiled));
       const selectedYear = years.value;
       const rankMatch = (p) => {
         const scopus = p.rankings?.scopus?.quartile === 'Q1', jcr = p.rankings?.jcr?.quartile === 'Q1';
         return rankSelect.value==='both' ? scopus && jcr : rankSelect.value==='scopus' ? scopus : rankSelect.value==='jcr' ? jcr : scopus || jcr;
       };
-      const matches = p=>rankMatch(p) && (!techniqueSelect.value || p.techniqueIds.includes(techniqueSelect.value)) && (!materialSelect.value||p.materialIds.includes(materialSelect.value)) && (!selectedYear || String(p.year)===selectedYear) && (!publisherSelect.value || p.publisher===publisherSelect.value) && (!journalSelect.value || p.journal===journalSelect.value) && query.every(word=>p.needle.includes(word));
+      const matches = p=>rankMatch(p) && (!techniqueSelect.value || p.techniqueIds.includes(techniqueSelect.value)) && (!materialSelect.value||p.materialIds.includes(materialSelect.value)) && (!selectedYear || String(p.year)===selectedYear) && (!publisherSelect.value || p.publisher===publisherSelect.value) && (!journalSelect.value || p.journal===journalSelect.value) && (related?scores.get(canonicalDoi(p.doi))>=0:advancedKeywordMatches(p.needle,query));
       const results = selected.papers.filter(matches);
+      if(related)results.sort((a,b)=>scores.get(canonicalDoi(b.doi))-scores.get(canonicalDoi(a.doi))||b.year-a.year||a.title.localeCompare(b.title));
       for(const group of groups) buttons.get(group.id)?.querySelector('.papers-category-count')?.replaceChildren(String(group.papers.filter(matches).length));
       for(const b of quickButtons){
         const active=b.dataset.filterKey==='publisher' ? publisherSelect.value===b.dataset.filterValue&&!journalSelect.value : journalSelect.value===b.dataset.filterValue;
@@ -603,12 +694,12 @@
       pageCount = Math.max(1,Math.ceil(results.length/pageSize));
       page = Math.min(pageCount,Math.max(page,1));
       selectedTitle.textContent = local(selected.label);
-      count.textContent = t(results.length.toLocaleString()+' matching papers · Newest first', 'พบ '+results.length.toLocaleString()+' บทความ · เรียงปีใหม่ไปเก่า');
+      count.textContent = t(results.length.toLocaleString()+' matching papers · '+(related?'Relevance first':'Newest first'), 'พบ '+results.length.toLocaleString()+' บทความ · '+(related?'เรียงตามความเกี่ยวข้อง':'เรียงปีใหม่ไปเก่า'));
       const fragment = document.createDocumentFragment();
       if (!results.length) fragment.append(create('p','papers-empty',t('No papers match these filters. Adjust your selection or clear the filters.','ไม่พบบทความที่ตรงกับตัวกรอง ลองเปลี่ยนเงื่อนไขหรือล้างตัวกรอง')));
       let lastYear = null;
       for (const paper of results.slice((page-1)*pageSize,page*pageSize)) {
-        if (paper.year!==lastYear) {
+        if (!related && paper.year!==lastYear) {
           fragment.append(create('h4','papers-year',String(paper.year)));
           lastYear=paper.year;
         }
@@ -617,6 +708,7 @@
         const titleLink=external(paper.url,paper.title,'');
         if (titleLink) title.append(titleLink); else title.textContent=paper.title;
         const meta = create('div','papers-meta');
+        if(related)meta.append(create('span','',String(paper.year)));
         meta.append(create('span','',paper.journal));
         meta.append(create('span','papers-publisher',paper.publisher));
         for(const [system,key] of [['Scopus','scopus'],['JCR','jcr']]){
@@ -704,7 +796,7 @@
     }
     nav.append(techniqueWrap,materialWrap,create('p','papers-category-hint',t('Papers can appear in multiple categories. Totals count each DOI once. Control and material tags are inferred from indexed titles, topics and summaries; verify details in the full paper.','บทความอยู่ได้หลายหมวด ยอดรวมไม่นับ DOI ซ้ำ เทคนิคควบคุมและชนิดวัสดุจำแนกจากชื่อเรื่อง หัวข้อ และสรุปในดัชนี ควรตรวจสอบบทความฉบับเต็ม')));
     function resetFilters(){
-      techniqueSelect.value=''; materialSelect.value=''; search.value=''; years.value=''; rankSelect.value=''; publisherSelect.value=''; updateJournals(); journalSelect.value='';
+      techniqueSelect.value=''; materialSelect.value=''; search.value=''; searchMode.value='keyword';updateSearchHint(); years.value=''; rankSelect.value=''; publisherSelect.value=''; updateJournals(); journalSelect.value='';
     }
     function showAll(){
       selected=groups[0];page=1;
@@ -720,6 +812,7 @@
     publisherSelect.addEventListener('change',()=>{page=1;updateJournals();render();});
     journalSelect.addEventListener('change',()=>{page=1;render();});
     search.addEventListener('input',()=>{page=1;render();});
+    searchMode.addEventListener('change',()=>{page=1;updateSearchHint();render();});
     years.addEventListener('change',()=>{page=1;render();});
     rankSelect.addEventListener('change',()=>{page=1;render();});
     techniqueSelect.addEventListener('change',()=>{page=1;render();});
