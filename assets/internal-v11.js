@@ -373,7 +373,7 @@
     return types;
   }
 
-  const ABSTRACT_KEYS = ['who','what','when','where','why','how'];
+  const ABSTRACT_KEYS = ['what','where','why','how'];
   const hasAbstractReview = review => {
     if (!review || typeof review.sourceUrl !== 'string' || typeof review.sourceLabel !== 'string' || !review.sourceLabel.trim() ||
         typeof review.reviewedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(review.reviewedAt)) return false;
@@ -542,8 +542,8 @@
     archiveSection.append(note);
     const reviewedCount = [...all.values()].filter(p => hasAbstractReview(p.abstract5w1h)).length;
     archiveSection.append(create('p','papers-review-progress',t(
-      'Abstract 5W1H: '+reviewedCount.toLocaleString()+' of '+all.size.toLocaleString()+' unique papers reviewed. Abstract-only summaries; not full-text reviews.',
-      'สรุปบทคัดย่อ 5W1H: '+reviewedCount.toLocaleString()+' / '+all.size.toLocaleString()+' บทความไม่ซ้ำ · สรุปจากบทคัดย่อ ไม่ใช่การอ่านฉบับเต็ม'
+      'Abstract 3W1H: '+reviewedCount.toLocaleString()+' of '+all.size.toLocaleString()+' unique papers reviewed. Abstract-only summaries; not full-text reviews.',
+      'สรุปบทคัดย่อ 3W1H: '+reviewedCount.toLocaleString()+' / '+all.size.toLocaleString()+' บทความไม่ซ้ำ · สรุปจากบทคัดย่อ ไม่ใช่การอ่านฉบับเต็ม'
     )));
     if (archive.method) archiveSection.append(create('p', 'papers-note', local(archive.method)));
     if (archive.correspondingAuthorMethod) {
@@ -736,12 +736,10 @@
         const review = paper.abstract5w1h;
         if (hasAbstractReview(review)) {
           const details = create('details','papers-abstract-review');
-          details.append(create('summary','',t('Abstract in plain language · 5W1H','สรุปบทคัดย่อแบบเข้าใจง่าย · 5W1H')));
+          details.append(create('summary','',t('Abstract in plain language · 3W1H','สรุปบทคัดย่อแบบเข้าใจง่าย · 3W1H')));
           const fields = create('dl','papers-abstract-fields');
           const labels = [
-            ['who','Who · Researchers / subjects','Who · ผู้วิจัย / กลุ่มหรือสิ่งที่ศึกษา'],
             ['what','What · Study and key findings','What · ศึกษาอะไร / ผลสำคัญ'],
-            ['when','When · Publication / study period','When · ปีเผยแพร่ / ช่วงเวลาศึกษา'],
             ['where','Where · Study context','Where · บริบท / สถานที่ทดลอง'],
             ['why','Why · Problem and purpose','Why · ปัญหาและวัตถุประสงค์'],
             ['how','How · Method and evidence','How · วิธีการและหลักฐานผล']
@@ -757,7 +755,7 @@
           details.append(fields,source);
           article.append(details);
         } else {
-          article.append(create('p','papers-abstract-pending',t('Abstract 5W1H · Not yet reviewed','สรุปบทคัดย่อ 5W1H · ยังไม่ได้ตรวจทาน')));
+          article.append(create('p','papers-abstract-pending',t('Abstract 3W1H · Not yet reviewed','สรุปบทคัดย่อ 3W1H · ยังไม่ได้ตรวจทาน')));
         }
         const actions=create('div','papers-links');
         appendLink(actions,paper.url,t('DOI / Publisher','DOI / สำนักพิมพ์'),'');

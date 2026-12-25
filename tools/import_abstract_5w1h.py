@@ -1,8 +1,9 @@
-"""Import original, bilingual abstract-only 5W1H reviews into existing encrypted papers.
+"""Import original, bilingual abstract-only 3W1H reviews into existing encrypted papers.
 
 Run: python tools/import_abstract_5w1h.py /private/reviewed-abstracts.csv
-CSV columns: doi,source_url,source_label,reviewed_at,who_en,who_th,what_en,what_th,
-when_en,when_th,where_en,where_th,why_en,why_th,how_en,how_th.
+CSV columns: doi,source_url,source_label,reviewed_at,what_en,what_th,
+where_en,where_th,why_en,why_th,how_en,how_th.
+Legacy Who/When columns are ignored; all stored reviews omit those two fields.
 One row per existing DOI. Every field is required; if an aspect is absent, explicitly
 say "Not stated in the abstract" / "ไม่ระบุในบทคัดย่อ". Supply real abstract evidence.
 This tool validates structure, not scientific accuracy. It never stores the full
@@ -25,7 +26,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 ROOT = Path(__file__).resolve().parents[1]
 VAULT = ROOT / "assets" / "internal-content.v1.json"
-FIELDS = ("who", "what", "when", "where", "why", "how")
+FIELDS = ("what", "where", "why", "how")
 REQUIRED = {"doi", "source_url", "source_label", "reviewed_at"} | {
     f"{key}_{lang}" for key in FIELDS for lang in ("en", "th")
 }
@@ -58,7 +59,7 @@ def read_reviews(path, known):
                 if reviewed.isoformat() != row["reviewed_at"] or reviewed > date.today():
                     raise ValueError("reviewed_at must be YYYY-MM-DD, not in the future")
                 if any(len(row[f"{key}_{lang}"]) > 1000 for key in FIELDS for lang in ("en", "th")):
-                    raise ValueError("each 5W1H field must be a concise summary, at most 1000 characters")
+                    raise ValueError("each 3W1H field must be a concise summary, at most 1000 characters")
                 reviews[doi] = {
                     "sourceUrl": row["source_url"],
                     "sourceLabel": row["source_label"],
@@ -70,6 +71,21 @@ def read_reviews(path, known):
     if not reviews:
         raise ValueError("No reviews to import.")
     return reviews
+
+def strip_legacy_subject_time(index):
+    changed = 0
+    for papers in index.values():
+        touched = False
+        for paper in papers:
+            review = paper.get("abstract5w1h")
+            fields = review.get("fields") if isinstance(review, dict) else None
+            if isinstance(fields, dict):
+                for key in ("who", "when"):
+                    if key in fields:
+                        del fields[key]
+                        touched = True
+        changed += touched
+    return changed
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -118,7 +134,8 @@ def main():
             for paper in index[doi]:
                 paper["abstract5w1h"] = review
             changed += 1
-    if not changed:
+    legacy_removed = strip_legacy_subject_time(index)
+    if not changed and not legacy_removed:
         print("No new or changed reviews. The encrypted vault is unchanged.")
         return
     archive["updated"] = date.today().isoformat()
@@ -131,8 +148,14 @@ def main():
     temp = VAULT.with_suffix(".tmp")
     temp.write_text(json.dumps(result, separators=(",", ":")) + "\n", encoding="utf-8")
     temp.replace(VAULT)
-    reviewed_count = sum(any(p.get("abstract5w1h") for p in papers) for papers in index.values())
-    print(f"Imported {changed} unique DOI reviews. {reviewed_count}/{len(index)} DOIs have a review. Commit only the encrypted vault.")
+    def has_review(paper):
+        review = paper.get("abstract5w1h")
+        fields = review.get("fields") if isinstance(review, dict) else None
+        if not isinstance(fields, dict):
+            return False
+        return all(isinstance(fields.get(k), dict) and isinstance(fields[k].get(lang), str) and fields[k][lang].strip() for k in FIELDS for lang in ("en","th"))
+    reviewed_count = sum(any(has_review(p) for p in papers) for papers in index.values())
+    print(f"Imported {changed} unique DOI reviews; removed legacy headings from {legacy_removed} unique DOIs. {reviewed_count}/{len(index)} DOIs have a review. Commit only the encrypted vault.")
 
 if __name__ == "__main__":
     main()
