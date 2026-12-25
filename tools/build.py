@@ -13,6 +13,7 @@ AREAS = read('areas')
 RECORDS = read('contributions')
 FACILITIES = read('facilities')
 COURSES = read('courses')
+GRADE_ANNOUNCEMENT = read('grade-announcement')
 FUNDING = read('funding')
 MAP_URL = 'https://maps.app.goo.gl/FVNMxugChLLVTq3D8'
 BY_ID = {r['id']: r for r in RECORDS}
@@ -298,6 +299,7 @@ class Page:
         projects=self.term_projects(item.get('term_projects',[]))
         return f'''<article class="wrap inner-page course-detail"><div class="breadcrumb">{link(self.url('courses.html'),t('All courses','รายวิชาทั้งหมด'),'back-link')}</div>
         <header class="course-detail-heading"><h1 lang="en">{e(item['title'])}</h1></header>
+        {GRADE_ANNOUNCEMENT[self.lang]}
         <div class="course-detail-grid"><section class="course-description" aria-labelledby="course-description-title"><h2 id="course-description-title">{t('Course Description','คำอธิบายรายวิชา')}</h2><p>{e(item['description'][self.i])}</p></section>
         <section class="course-topics" aria-labelledby="course-topics-title"><h2 id="course-topics-title">{t('Key Topics','หัวข้อสำคัญ')}</h2><ul>{topics}</ul></section></div>{projects}</article>'''
 
@@ -312,6 +314,7 @@ class Page:
         content=f'<div class="term-project-grid">{"".join(cards)}</div>' if cards else f'<p class="project-video-empty">{t("Project topics and videos will be added here.","จะเพิ่มหัวข้อโครงงานและวิดีโอในส่วนนี้")}</p>'
         return f'''<article class="wrap inner-page course-detail"><div class="breadcrumb">{link(self.url('courses.html'),t('All courses','รายวิชาทั้งหมด'),'back-link')}</div>
         <header class="course-detail-heading"><h1 lang="en">{e(item['title'])}</h1></header>
+        {GRADE_ANNOUNCEMENT[self.lang]}
         <section class="term-projects" aria-labelledby="project-topics-title"><h2 id="project-topics-title">{t('Project Topics','หัวข้อโครงงาน')}</h2>{content}</section></article>'''
 
     def project_videos(self,entries):
@@ -373,11 +376,12 @@ class Page:
         body_class = 'home-page' if home else 'academic-page'
         internal = self.route == 'internal.html'
         internal_head = f'<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{self.asset("internal-research.css")+"?v=4"}"><script src="{self.asset("internal-v6.js")}" defer></script>' if internal else ''
+        grade_head = f'<link rel="stylesheet" href="{self.asset("course-grades.css")}?v=1"><script type="module" src="{self.asset("course-grades.mjs")}?v=1"></script>' if self.route.startswith('courses/') else ''
         alt_links=''.join(f'<link rel="alternate" hreflang="{code}" href="{self.url(self.route,code)}">' for code in ['en','th'])
         return f'''<!doctype html>
 <html lang="{self.lang}" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="{theme_color}">{alt_links}
-<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261223-funding-thanks' if self.route=='funding.html' else '?v=20261223-funding')}"><script src="{self.asset('site.js')+('?v=20261223-home-research-gallery' if home else '')}" defer></script>{internal_head}</head>
+<link rel="icon" href="{self.asset('mrl-icon.png')}" type="image/png"><link rel="stylesheet" href="{self.asset('site.css')+('?v=20261223-funding-thanks' if self.route=='funding.html' else '?v=20261223-funding')}"><script src="{self.asset('site.js')+('?v=20261223-home-research-gallery' if home else '')}" defer></script>{internal_head}{grade_head}</head>
 <body class="{body_class}">{self.header()}<main id="main" tabindex="-1">{content}</main>{self.footer()}</body></html>'''
 
 def build():
