@@ -73,9 +73,11 @@
 .papers-abstract-review>summary:focus-visible{outline:2px solid #3167bd;outline-offset:3px}
 .papers-abstract-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px;margin:12px 0 8px}
 .papers-abstract-field{min-width:0;border-top:1px solid #dce6ee;padding-top:7px}
-.papers-abstract-field dt{font-size:12px;font-weight:750;color:#244d69;margin:0 0 3px;line-height:1.45}
+.papers-abstract-field dt{font-size:14px;font-weight:750;color:#244d69;margin:0 0 3px;line-height:1.45}
 .papers-abstract-field dd{font-size:14px;line-height:1.6;color:#334e64;margin:0;overflow-wrap:anywhere}
-.papers-abstract-source,.papers-abstract-pending{font-size:12px;line-height:1.5;color:#526476;margin:10px 0}
+.papers-abstract-source,.papers-abstract-pending{line-height:1.5;color:#526476;margin:10px 0}
+.papers-abstract-source{font-size:12px}
+.papers-abstract-pending{font-size:14px}
 .papers-abstract-source a{color:#173981;font-weight:700}
 @media(max-width:600px){.papers-abstract-fields{grid-template-columns:1fr}}
 
