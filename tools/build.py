@@ -353,7 +353,9 @@ class Page:
             gallery_class=' project-video-gallery' if videos else ''
             topic=f'<h4 lang="en">{e(project["topic"])}</h4>' if project.get('topic') else ''
             cards.append(f'<article class="term-project-year{gallery_class}" id="term-project-{year}"><h3>{year}</h3>{topic}<div class="term-project-videos">{media}</div></article>')
-        return f'<section class="term-projects" id="term-project" aria-labelledby="term-project-title"><h2 id="term-project-title">{t("Term Project","Term Project (โครงงานประจำรายวิชา)")}</h2><div class="term-project-grid">{"".join(cards)}</div></section>'
+        # Cobot Lab has one video gallery; override the single-year card's narrow width only here.
+        grid_style=' style="grid-template-columns:minmax(0,1fr)"' if self.route=='courses/cobot-lab.html' and len(projects)==1 and projects[0].get('videos') else ''
+        return f'<section class="term-projects" id="term-project" aria-labelledby="term-project-title"><h2 id="term-project-title">{t("Term Project","Term Project (โครงงานประจำรายวิชา)")}</h2><div class="term-project-grid"{grid_style}>{"".join(cards)}</div></section>'
 
     def internal(self):
         t=self.t
