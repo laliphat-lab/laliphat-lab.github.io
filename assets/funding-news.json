@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-25",
+  "asOf": "2026-12-26",
   "fiscalYear": 2570,
   "records": [
     {
@@ -21,7 +21,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6809",
         "https://nriis.go.th/home/news/12362"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-2",
@@ -42,7 +43,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6803",
         "https://nriis.go.th/home/news/12358"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-3",
@@ -63,7 +65,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6804",
         "https://nriis.go.th/home/news/12359"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-4",
@@ -84,7 +87,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6808",
         "https://nriis.go.th/home/news/12366"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-5",
@@ -105,7 +109,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6810",
         "https://nriis.go.th/home/news/12370"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-6",
@@ -126,7 +131,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6811",
         "https://nriis.go.th/home/news/12367"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-7",
@@ -147,7 +153,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6811",
         "https://nriis.go.th/home/news/12368"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-8",
@@ -168,7 +175,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6811",
         "https://nriis.go.th/home/news/12369"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-9",
@@ -189,7 +197,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6807",
         "https://nriis.go.th/home/news/12372"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-10",
@@ -210,7 +219,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6806",
         "https://nriis.go.th/home/news/12342"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-11",
@@ -231,7 +241,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6805",
         "https://nriis.go.th/home/news/12350"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-12",
@@ -252,7 +263,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6805",
         "https://nriis.go.th/home/news/12351"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-13",
@@ -273,7 +285,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6805",
         "https://nriis.go.th/home/news/12374"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-14",
@@ -294,7 +307,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6805",
         "https://nriis.go.th/home/news/12352"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-15",
@@ -315,7 +329,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6805",
         "https://nriis.go.th/home/news/12353"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-16",
@@ -336,7 +351,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6805",
         "https://nriis.go.th/home/news/12354"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-17",
@@ -357,7 +373,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6805",
         "https://nriis.go.th/home/news/12355"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-18",
@@ -378,7 +395,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6805",
         "https://nriis.go.th/home/news/12356"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-19",
@@ -399,7 +417,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/7249",
         "https://nriis.go.th/home/news/12373"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-20",
@@ -419,7 +438,8 @@
       "notes": "ไม่ใช่ทุนวิจัยใหม่; สูงสุด 2 ล้านบาท",
       "sources": [
         "https://www.nrct.go.th/news/detail/7727"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-21",
@@ -439,7 +459,8 @@
       "notes": "Concept ที่ผ่านคัดกรองส่ง 30 ธ.ค. 2569",
       "sources": [
         "https://research.nurse.cmu.ac.th/view-fund-34/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-22",
@@ -459,7 +480,8 @@
       "notes": "",
       "sources": [
         "https://pmu-hr.or.th/portfolio/frontier_bcg-2570/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-23",
@@ -479,7 +501,8 @@
       "notes": "",
       "sources": [
         "https://pmu-hr.or.th/portfolio/quantum-technology-2570/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-24",
@@ -499,7 +522,8 @@
       "notes": "",
       "sources": [
         "https://pmu-hr.or.th/portfolio/frontier_sha-2570/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-25",
@@ -519,7 +543,8 @@
       "notes": "",
       "sources": [
         "https://pmu-hr.or.th/portfolio/technology_for_future_industries-2570/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-26",
@@ -539,7 +564,8 @@
       "notes": "",
       "sources": [
         "https://pmu-hr.or.th/portfolio/earth-spacetechnolgy-2570/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-27",
@@ -559,7 +585,8 @@
       "notes": "",
       "sources": [
         "https://pmu-hr.or.th/portfolio/frontier_research_infrastructure-2570/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-28",
@@ -579,7 +606,8 @@
       "notes": "",
       "sources": [
         "https://pmu-hr.or.th/portfolio/postdoctoral-postgraduate-2570/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-29",
@@ -600,7 +628,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6974",
         "https://pmuc.or.th/category/fund/proposal-result/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-30",
@@ -620,7 +649,8 @@
       "notes": "",
       "sources": [
         "https://pmua.or.th/33415/"
-      ]
+      ],
+      "reviewedAt": "2026-12-26"
     },
     {
       "id": "research-31",
@@ -641,7 +671,8 @@
       "sources": [
         "https://nriis.go.th/home/news/12276/",
         "https://www.arda.or.th/detail/8186"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-32",
@@ -662,7 +693,8 @@
       "sources": [
         "https://nriis.go.th/home/news/12347/",
         "https://www.arda.or.th/detail/8165"
-      ]
+      ],
+      "reviewedAt": "2026-12-26"
     },
     {
       "id": "research-33",
@@ -683,7 +715,8 @@
       "sources": [
         "https://www.nrct.go.th/news/detail/6409",
         "https://www.hsri.or.th/proposal70/passed-initial-screening/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-34",
@@ -704,7 +737,8 @@
       "sources": [
         "https://nvi.go.th/2026/04/28/2569-04-funding-announce-2570/",
         "https://nvi.go.th/funding-announce/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-35",
@@ -725,7 +759,8 @@
       "sources": [
         "https://nriis.go.th/home/news/12302/",
         "https://nriis.go.th/FileUpload/AttatchFile/News/256810201406515612771.pdf#page=11"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-36",
@@ -745,7 +780,8 @@
       "notes": "",
       "sources": [
         "https://www.research.nu.ac.th/?p=14303"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-37",
@@ -766,7 +802,8 @@
       "sources": [
         "https://pmu-hr.or.th/portfolio/pmub-csiro-callproposal-2570/",
         "https://nriis.go.th/FileUpload/AttatchFile/News/256911302349107173867.pdf"
-      ]
+      ],
+      "reviewedAt": "2026-12-26"
     },
     {
       "id": "research-38",
@@ -786,7 +823,8 @@
       "notes": "",
       "sources": [
         "https://pmu-hr.or.th/portfolio/franco-thai-2027/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-39",
@@ -806,7 +844,8 @@
       "notes": "",
       "sources": [
         "https://pmu-hr.or.th/portfolio/jst-2570/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-40",
@@ -826,7 +865,8 @@
       "notes": "",
       "sources": [
         "https://pmu-hr.or.th/portfolio/e-asia-alternative-energy-2570/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-41",
@@ -847,7 +887,8 @@
       "sources": [
         "https://nriis.go.th/home/news/12316/",
         "https://nriis.go.th/home/news/12332/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-42",
@@ -867,7 +908,8 @@
       "notes": "",
       "sources": [
         "https://nriis.go.th/home/news/12315/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-43",
@@ -888,7 +930,8 @@
       "sources": [
         "https://nriis.go.th/home/news/12213/",
         "https://pmu-hr.or.th/portfolio/jfs-10th-2570/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "research-44",
@@ -908,7 +951,8 @@
       "notes": "",
       "sources": [
         "https://nriis.go.th/home/news/12247/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "related-1",
@@ -928,7 +972,9 @@
       "notes": "",
       "sources": [
         "https://fininno.nia.or.th/manage_news_event/open70r1/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25",
+      "fundingType": "innovation"
     },
     {
       "id": "related-2",
@@ -948,7 +994,9 @@
       "notes": "",
       "sources": [
         "https://fininno.nia.or.th/manage_news_event/social70r1/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25",
+      "fundingType": "innovation"
     },
     {
       "id": "related-3",
@@ -968,7 +1016,9 @@
       "notes": "",
       "sources": [
         "https://fininno.nia.or.th/manage_news_event/mandatory70r1/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25",
+      "fundingType": "innovation"
     },
     {
       "id": "related-4",
@@ -980,15 +1030,17 @@
       "closes": "25 ธ.ค. 2569 12:00",
       "endorsement": "—",
       "expected": "มี.ค. 2570",
-      "status": "open",
-      "statusDetail": "เปิดรับ ณ เช้าวันตรวจ",
+      "status": "pending",
+      "statusDetail": "ปิดรับตามกำหนด 25 ธ.ค. 2569 เวลา 12:00; กำหนดประกาศผล มี.ค. 2570 ยังไม่ยืนยันผล",
       "eligibility": "S2 บุคคลตั้งบริษัทหรือบริษัท ≤3 ปี; S3 บริษัท ≤5 ปี ตามเกณฑ์",
       "privateSector": "บริษัท/การจัดตั้งธุรกิจ",
       "partners": "ไม่ใช่ทุนวิจัยมหาวิทยาลัยโดยตรง",
       "notes": "",
       "sources": [
         "https://depa.or.th/en/article-view/70-00186"
-      ]
+      ],
+      "reviewedAt": "2026-12-26",
+      "fundingType": "innovation"
     },
     {
       "id": "related-5",
@@ -1008,7 +1060,9 @@
       "notes": "",
       "sources": [
         "https://depa.or.th/en/article-view/70-00186"
-      ]
+      ],
+      "reviewedAt": "2026-12-25",
+      "fundingType": "innovation"
     },
     {
       "id": "related-6",
@@ -1028,7 +1082,9 @@
       "notes": "",
       "sources": [
         "https://depa.or.th/en/article-view/70-00186"
-      ]
+      ],
+      "reviewedAt": "2026-12-25",
+      "fundingType": "innovation"
     },
     {
       "id": "related-7",
@@ -1048,7 +1104,9 @@
       "notes": "",
       "sources": [
         "https://depa.or.th/en/article-view/70-00186"
-      ]
+      ],
+      "reviewedAt": "2026-12-25",
+      "fundingType": "innovation"
     },
     {
       "id": "related-8",
@@ -1068,7 +1126,8 @@
       "notes": "",
       "sources": [
         "https://www.thaihealth.or.th/content-detail/07271674-2a77-4b4c-808a-0c836d130a8d"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "related-9",
@@ -1089,7 +1148,8 @@
       "sources": [
         "https://www.thaimediafund.or.th/2026/11/16/tmf-grant2570/",
         "https://www.thaimediafund.or.th/2026/09/14/tmfnews-140969/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "related-10",
@@ -1109,7 +1169,9 @@
       "notes": "ไม่ใช่การจัดสรร FY2570 โดยตรง",
       "sources": [
         "https://www.ttsf.or.th/file/Science_and_Technology_Research_Grant_2026_TH.pdf"
-      ]
+      ],
+      "reviewedAt": "2026-12-25",
+      "fiscalYear": null
     },
     {
       "id": "related-11",
@@ -1129,7 +1191,8 @@
       "notes": "",
       "sources": [
         "https://pmu-hr.or.th/portfolio/research-institutions-empowerment-program-2570/"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "related-12",
@@ -1149,7 +1212,260 @@
       "notes": "",
       "sources": [
         "https://nriis.go.th/FileUpload/AttatchFile/News/256911141555436640231.pdf"
-      ]
+      ],
+      "reviewedAt": "2026-12-25",
+      "fiscalYear": 2569
+    },
+    {
+      "scope": "research",
+      "fiscalYear": 2571,
+      "opens": "ประกาศ NRIIS 22 ธ.ค. 2569",
+      "closes": "31 มี.ค. 2570: e-ASIA 15:00 ICT; NRIIS 17:00 ICT",
+      "endorsement": "ยังไม่ยืนยัน",
+      "expected": "ประมาณ ธ.ค. 2570 (แจ้ง Lead PI)",
+      "budget": "สูงสุด 3,000,000 บาท/โครงการ ตลอด 3 ปี; วช. อาจอนุมัติได้สูงสุด 2 ข้อเสนอ",
+      "status": "open",
+      "privateSector": "ไม่พบข้อบังคับให้เอกชนเป็นผู้สมัคร; ต้องตรวจเกณฑ์เฉพาะ",
+      "partners": "ทีมจากอย่างน้อย 3 ประเทศที่ร่วม Topic 3 รวมไทย; ระบุผู้มีส่วนได้ส่วนเสียไทย",
+      "notes": "ต้องส่งทั้งสองระบบ; กำหนด NRIIS ช้ากว่ากำหนดส่วนกลาง 2 ชั่วโมง ไม่ใช่กำหนดเดียวกัน",
+      "reviewedAt": "2026-12-26",
+      "round": "ครั้งที่ 16 (2026–2027)",
+      "fundingType": "research",
+      "category": "นานาชาติ",
+      "statusDetail": "เปิดรับตามคู่มือฉบับ 11 ธ.ค. 2569 และประกาศ NRIIS",
+      "id": "research-easia16-nrct-environment-2571",
+      "agency": "วช. / NRCT",
+      "title": "e-ASIA JRP ครั้งที่ 16 – สิ่งแวดล้อม: เศรษฐกิจหมุนเวียน การนำทรัพยากรกลับมาใช้ประโยชน์ และเทคโนโลยีสีเขียว",
+      "eligibility": "นักวิจัยหรืออาจารย์สัญชาติไทย สังกัดมหาวิทยาลัย/สถาบันวิจัยไทยที่จดทะเบียนถูกต้อง มีศักยภาพทำงานร่วมกันระหว่างประเทศ",
+      "sources": [
+        "https://nriis.go.th/home/news/12365/",
+        "https://www.the-easia.org/jrp/pdf/cfp16/official_e-asia_16th-call-guidelines_environment.pdf"
+      ],
+      "en": {
+        "opens": "NRIIS announcement: 22 December 2026",
+        "closes": "31 March 2027: e-ASIA 15:00 ICT; NRIIS 17:00 ICT",
+        "endorsement": "Not verified",
+        "expected": "Approximately December 2027 (notification to Lead PI)",
+        "budget": "Up to THB 3,000,000 per project over 3 years; up to two proposals may be funded by NRCT.",
+        "privateSector": "No general requirement for a private-sector applicant found; check country-specific rules.",
+        "partners": "Consortium of at least three Topic 3 countries including Thailand; identify Thai stakeholders.",
+        "round": "16th call (2026–2027)",
+        "category": "International collaboration",
+        "statusDetail": "Open according to call guidelines and NRIIS announcement",
+        "agency": "NRCT",
+        "title": "e-ASIA JRP 16th Call – Environment: Circular Economy, Resource Recovery and Green Technologies",
+        "eligibility": "Thai researchers or faculty at legally registered Thai universities/research institutions with international collaboration capacity.",
+        "notes": "Both submission channels are mandatory; the central deadline is two hours earlier than NRIIS."
+      }
+    },
+    {
+      "scope": "research",
+      "fiscalYear": 2571,
+      "opens": "ประกาศ NRIIS 15 ธ.ค. 2569",
+      "closes": "31 มี.ค. 2570: e-ASIA 15:00 ICT; NRIIS 17:00 ICT",
+      "endorsement": "แต่ละสถาบันไทยต้องมี Letter of Support; กำหนดรับรอง NRIIS ยังไม่ยืนยัน",
+      "expected": "ประมาณ ธ.ค. 2570 (แจ้ง Lead PI)",
+      "budget": "สูงสุด 5,000,000 บาท/โครงการ สำหรับทีมไทย ตลอด 3 ปี",
+      "status": "open",
+      "privateSector": "ไม่พบข้อบังคับให้เอกชนเป็นผู้สมัคร; ต้องตรวจเกณฑ์เฉพาะ",
+      "partners": "สถาบันวิจัยไทยที่เป็นนิติบุคคลต่างกันอย่างน้อย 2 แห่ง; PI จากอย่างน้อย 2 ประเทศในจีน อินโดนีเซีย ฟิลิปปินส์ ญี่ปุ่น",
+      "notes": "บพค. สนับสนุน Topic 1 และ 2; ต้องยื่นทั้ง e-ASIA และ NRIIS",
+      "reviewedAt": "2026-12-26",
+      "round": "ครั้งที่ 16 (2026–2027)",
+      "fundingType": "research",
+      "category": "นานาชาติ",
+      "statusDetail": "เปิดรับตามคู่มือฉบับ 11 ธ.ค. 2569 และประกาศ NRIIS",
+      "agency": "บพค. / PMU-B",
+      "eligibility": "หัวหน้าโครงการสังกัดหน่วยวิจัยรัฐหรือสถาบันอุดมศึกษาไทย; มีผลงานวารสารนานาชาติชื่อแรกหรือ corresponding ≥5 เรื่องใน 5 ปี หรือตามเกณฑ์ บพค.",
+      "id": "research-easia16-pmub-environment-2571",
+      "title": "e-ASIA JRP ครั้งที่ 16 – สิ่งแวดล้อม (บพค.): การปรับตัวต่อภูมิอากาศ และการจัดการมลพิษน้ำ/อากาศ",
+      "sources": [
+        "https://www.nriis.go.th/www/NewsEventAll.aspx",
+        "https://www.the-easia.org/jrp/pdf/cfp16/official_e-asia_16th-call-guidelines_environment.pdf"
+      ],
+      "en": {
+        "opens": "NRIIS announcement: 15 December 2026",
+        "closes": "31 March 2027: e-ASIA 15:00 ICT; NRIIS 17:00 ICT",
+        "endorsement": "Letter of Support from each participating Thai institution; NRIIS endorsement deadline not verified.",
+        "expected": "Approximately December 2027 (notification to Lead PI)",
+        "budget": "Up to THB 5,000,000 per Thai team over 3 years",
+        "privateSector": "No general requirement for a private-sector applicant found; check country-specific rules.",
+        "partners": "At least two distinct Thai research institutions, and PIs from at least two of China, Indonesia, Philippines and Japan.",
+        "round": "16th call (2026–2027)",
+        "category": "International collaboration",
+        "statusDetail": "Open according to call guidelines and NRIIS announcement",
+        "agency": "PMU-B",
+        "eligibility": "Thai PI affiliated with a government research unit or higher education institution; at least 5 first- or corresponding-author international journal publications in the past 5 years, or PMU-B criteria.",
+        "title": "e-ASIA JRP 16th Call – Environment (PMU-B): Climate adaptation and water/air pollution management",
+        "notes": "PMU-B funds Topics 1 and 2; both central and NRIIS submissions required."
+      }
+    },
+    {
+      "scope": "research",
+      "fiscalYear": 2571,
+      "opens": "ประกาศ NRIIS 15 ธ.ค. 2569",
+      "closes": "31 มี.ค. 2570: e-ASIA 15:00 ICT; NRIIS 17:00 ICT",
+      "endorsement": "แต่ละสถาบันไทยต้องมี Letter of Support; กำหนดรับรอง NRIIS ยังไม่ยืนยัน",
+      "expected": "ประมาณ ธ.ค. 2570 (แจ้ง Lead PI)",
+      "budget": "สูงสุด 5,000,000 บาท/โครงการ สำหรับทีมไทย ตลอด 3 ปี",
+      "status": "open",
+      "privateSector": "ไม่พบข้อบังคับให้เอกชนเป็นผู้สมัคร; ต้องตรวจเกณฑ์เฉพาะ",
+      "partners": "สถาบันวิจัยไทยที่เป็นนิติบุคคลต่างกันอย่างน้อย 2 แห่ง และ PI จากอย่างน้อย 2 ประเทศสมาชิกที่ร่วม call",
+      "notes": "ขอบเขต Infectious Diseases and Immunology; ต้องยื่นทั้ง e-ASIA และ NRIIS",
+      "reviewedAt": "2026-12-26",
+      "round": "ครั้งที่ 16 (2026–2027)",
+      "fundingType": "research",
+      "category": "นานาชาติ",
+      "statusDetail": "เปิดรับตามคู่มือฉบับ 11 ธ.ค. 2569 และประกาศ NRIIS",
+      "agency": "บพค. / PMU-B",
+      "eligibility": "หัวหน้าโครงการสังกัดหน่วยวิจัยรัฐหรือสถาบันอุดมศึกษาไทย; มีผลงานวารสารนานาชาติชื่อแรกหรือ corresponding ≥5 เรื่องใน 5 ปี หรือตามเกณฑ์ บพค.",
+      "id": "research-easia16-pmub-health-2571",
+      "title": "e-ASIA JRP ครั้งที่ 16 – วิจัยสุขภาพ (บพค.): โรคติดเชื้อและภูมิคุ้มกันวิทยา",
+      "sources": [
+        "https://www.nriis.go.th/www/NewsEventAll.aspx",
+        "https://www.the-easia.org/jrp/pdf/cfp16/official_e-asia_16th-call-guidelines_health-research.pdf"
+      ],
+      "en": {
+        "opens": "NRIIS announcement: 15 December 2026",
+        "closes": "31 March 2027: e-ASIA 15:00 ICT; NRIIS 17:00 ICT",
+        "endorsement": "Letter of Support from each participating Thai institution; NRIIS endorsement deadline not verified.",
+        "expected": "Approximately December 2027 (notification to Lead PI)",
+        "budget": "Up to THB 5,000,000 per Thai team over 3 years",
+        "privateSector": "No general requirement for a private-sector applicant found; check country-specific rules.",
+        "partners": "At least two distinct Thai institutions and PIs from at least two participating member countries.",
+        "round": "16th call (2026–2027)",
+        "category": "International collaboration",
+        "statusDetail": "Open according to call guidelines and NRIIS announcement",
+        "agency": "PMU-B",
+        "eligibility": "Thai PI affiliated with a government research unit or higher education institution; at least 5 first- or corresponding-author international journal publications in the past 5 years, or PMU-B criteria.",
+        "title": "e-ASIA JRP 16th Call – Health Research (PMU-B): Infectious Diseases and Immunology",
+        "notes": "Both central and NRIIS submissions required."
+      }
+    },
+    {
+      "scope": "related",
+      "fiscalYear": null,
+      "opens": "ข่าวเปิดสมัคร 17 ธ.ค. 2569",
+      "closes": "ยังไม่ยืนยัน",
+      "endorsement": "ยังไม่ยืนยัน",
+      "expected": "ยังไม่ยืนยัน",
+      "budget": "ยังไม่ยืนยัน",
+      "status": "open",
+      "privateSector": "กลุ่มเป้าหมายสตาร์ตอัป",
+      "partners": "ยังไม่ยืนยัน",
+      "notes": "เป็นโครงการขยายตลาด ไม่ยืนยันเงินทุนหรือปีงบประมาณ; วันที่ 15 ม.ค. ในโปสเตอร์ยังไม่ยืนยันจากแบบสมัคร",
+      "reviewedAt": "2026-12-26",
+      "round": "รุ่นปี 2027 (ปีโครงการ)",
+      "id": "related-nia-gateway-asean-2027",
+      "fundingType": "innovation",
+      "category": "ธุรกิจนวัตกรรม",
+      "agency": "NIA",
+      "title": "Scale Up to Global 2027: GATEWAY to ASEAN",
+      "statusDetail": "หน้ากิจกรรม NIA ยืนยันการเปิดสมัคร; ยังตรวจสอบวันปิดจากแบบสมัครไม่ได้",
+      "eligibility": "สตาร์ตอัปไทยด้าน AI และ Deep Tech ที่พร้อมขยายธุรกิจไปอาเซียน",
+      "sources": [
+        "https://www.nia.or.th/event/upcoming_events",
+        "https://nid.nia.or.th/forms/form-20-10-26-140832/detail"
+      ],
+      "en": {
+        "opens": "Application announcement: 17 December 2026",
+        "closes": "Not verified",
+        "endorsement": "Not verified",
+        "expected": "Not verified",
+        "budget": "Not verified",
+        "privateSector": "Startup-focused",
+        "partners": "Not verified",
+        "round": "2027 program edition",
+        "category": "Innovation business",
+        "agency": "NIA",
+        "title": "Scale Up to Global 2027: GATEWAY to ASEAN",
+        "statusDetail": "NIA confirms open applications; official form deadline could not be verified.",
+        "eligibility": "Thai AI and deep-tech startups ready to expand into ASEAN.",
+        "notes": "Market expansion program; cash support and fiscal year not verified. Poster deadline not confirmed from the official form."
+      }
+    },
+    {
+      "scope": "related",
+      "fiscalYear": null,
+      "opens": "ประกาศประชาสัมพันธ์ 21 ธ.ค. 2569 (กรมโรงงานอุตสาหกรรม)",
+      "closes": "ยังไม่ยืนยัน",
+      "endorsement": "ยังไม่ยืนยัน",
+      "expected": "ยังไม่ยืนยัน",
+      "budget": "รางวัล ไม่ใช่ทุนวิจัย; มูลค่ารางวัลยังไม่ยืนยัน",
+      "status": "open",
+      "privateSector": "ยังไม่ยืนยัน",
+      "partners": "ยังไม่ยืนยัน",
+      "notes": "กำหนด 12 ก.พ. 2570 จากโปสเตอร์ยังไม่ยืนยันจากประกาศฉบับแนบ",
+      "reviewedAt": "2026-12-26",
+      "round": "รางวัลประจำปี 2026",
+      "id": "related-depa-pm-digital-awards-2026",
+      "fundingType": "award-special",
+      "category": "รางวัลดิจิทัล",
+      "agency": "depa",
+      "title": "Prime Minister’s Digital Awards 2026",
+      "statusDetail": "พบประกาศและแบบสมัคร 8 ประเภทบนเว็บไซต์ depa; เอกสารประกาศฉบับแนบยังเข้าถึงไม่ได้",
+      "eligibility": "ผู้มีผลงานดิจิทัลตาม 8 ประเภท: Youth, Community, Organization, Startup, Entrepreneur, Content, Software, Hardware",
+      "sources": [
+        "https://www.depa.or.th/th/pm-award",
+        "https://www.diw.go.th/webdiw/ประกาศรับสมัครผู้มีผลง/"
+      ],
+      "en": {
+        "opens": "Public announcement: 21 December 2026 (DIW)",
+        "closes": "Not verified",
+        "endorsement": "Not verified",
+        "expected": "Not verified",
+        "budget": "Award, not a research grant; award value not verified.",
+        "privateSector": "Not verified",
+        "partners": "Not verified",
+        "round": "2026 award edition",
+        "category": "Digital awards",
+        "agency": "depa",
+        "title": "Prime Minister’s Digital Awards 2026",
+        "statusDetail": "depa lists the official call and eight application categories; the attached notice could not be accessed.",
+        "eligibility": "Digital achievements in eight award categories: Youth, Community, Organization, Startup, Entrepreneur, Content, Software and Hardware.",
+        "notes": "Poster deadline of 12 February 2027 not confirmed from the attached official notice."
+      }
+    },
+    {
+      "scope": "related",
+      "fiscalYear": 2570,
+      "opens": "9 พ.ย. 2569 (ประกาศ)",
+      "closes": "30 ก.ค. 2570 16:30",
+      "endorsement": "ไม่พบวันรับรองต้นสังกัด",
+      "expected": "แจ้งผ่านเว็บไซต์และอีเมล; ไม่ระบุวัน",
+      "budget": "เสนอรายละเอียดค่าใช้จ่ายและจำนวนเงินที่ขอ; ไม่พบเพดานวงเงินในประกาศ",
+      "status": "open",
+      "privateSector": "ไม่บังคับ; บุคคลและนิติบุคคลตามเกณฑ์สมัครได้",
+      "partners": "ตามลักษณะโครงการ",
+      "notes": "ประกาศไม่รองรับวิทยานิพนธ์และงานวิจัย จัดเป็นเงินสนับสนุนเฉพาะสาขา",
+      "reviewedAt": "2026-12-26",
+      "round": "ตลอดปีงบประมาณ 2570",
+      "id": "related-ocac-contemporary-art-2570",
+      "fundingType": "award-special",
+      "category": "ศิลปวัฒนธรรม",
+      "agency": "สศร. / OCAC",
+      "title": "เงินอุดหนุนการพัฒนาและส่งเสริมศิลปะร่วมสมัย เพื่อสร้างคุณค่าทางสังคม",
+      "statusDetail": "เปิดรับตามประกาศต้นฉบับ 9 พ.ย. 2569",
+      "eligibility": "บุคคลสัญชาติไทย อายุ ≥20 ปี ตามคุณสมบัติในประกาศ หรือมูลนิธิ สมาคม บริษัท และองค์กรไทยประเภทที่กำหนด; ไม่รวมองค์กรรัฐที่ได้รับงบภาครัฐ",
+      "sources": [
+        "https://www.ocac.go.th/news/ประกาศสำนักงานศิลปวัฒ-471/"
+      ],
+      "en": {
+        "opens": "9 November 2026 (announcement)",
+        "closes": "30 July 2027, 16:30 ICT",
+        "endorsement": "No institutional endorsement date stated.",
+        "expected": "Website/email notification; date not specified.",
+        "budget": "Itemized proposed expenses and requested amount; no maximum stated in notice.",
+        "privateSector": "Not mandatory; eligible individuals and legal entities may apply.",
+        "partners": "Depends on project.",
+        "round": "Throughout FY2570",
+        "category": "Arts and culture",
+        "agency": "OCAC",
+        "title": "Contemporary arts development and promotion subsidy for social value",
+        "statusDetail": "Open according to original notice dated 9 November 2026.",
+        "eligibility": "Eligible Thai individuals aged 20+ or specified Thai legal entities, excluding publicly funded government organizations; see notice.",
+        "notes": "The notice excludes theses and research; classified as sector-specific support."
+      }
     }
   ],
   "internalRecords": [
@@ -1173,7 +1489,8 @@
         "https://research.tu.ac.th/new-researcher",
         "https://engr.tu.ac.th/research/article/news-res20261116-01",
         "https://research.tu.ac.th/nexresearch"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-2",
@@ -1195,7 +1512,8 @@
         "https://research.tu.ac.th/fast-track",
         "https://engr.tu.ac.th/research/article/news-res20261116-02",
         "https://research.tu.ac.th/nexresearch"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-3",
@@ -1217,7 +1535,8 @@
         "https://research.tu.ac.th/social-knowledge",
         "https://engr.tu.ac.th/research/article/news-res20261116-03",
         "https://research.tu.ac.th/nexresearch"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-4",
@@ -1238,7 +1557,8 @@
       "sources": [
         "https://research.tu.ac.th/conference-grants",
         "https://engr.tu.ac.th/research/article/news-res20261116-04"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-5",
@@ -1260,7 +1580,8 @@
         "https://research.tu.ac.th/matching-fund",
         "https://engr.tu.ac.th/research/article/news-res20261116-05",
         "https://research.tu.ac.th/uploads/research_admin/grants-award/research-grants/matchingfund/MatchingFundAnnouncement_2569-TH.pdf"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-6",
@@ -1282,7 +1603,8 @@
         "https://research.tu.ac.th/collaboration-grants",
         "https://engr.tu.ac.th/research/article/news-res20261116-06",
         "https://research.tu.ac.th/uploads/research_admin/grants-award/research-grants/collaborationgrant/ResearchCooperationGrants-70-1.pdf"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-7",
@@ -1303,7 +1625,8 @@
       "sources": [
         "https://research.tu.ac.th/postdoctoral",
         "https://engr.tu.ac.th/research/article/news-res20261116-07"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-8",
@@ -1325,7 +1648,8 @@
         "https://research.tu.ac.th/innovetion-bbl",
         "https://engr.tu.ac.th/research/article/news-res20261116-08",
         "https://research.tu.ac.th/uploads/research_admin/grants-award/innovetion-bbl/InnovetionBBL_Announcement_2570-TH.pdf"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-9",
@@ -1348,7 +1672,8 @@
         "https://research.tu.ac.th/uploads/research_admin/grants-award/fundamental-fund/ff70/OpenFF70.pdf",
         "https://research.tu.ac.th/uploads/research_admin/grants-award/fundamental-fund/ff70/FFGuideline70-Update.pdf",
         "https://research.tu.ac.th/uploads/research_admin/grants-award/fundamental-fund/ff70/FF_Regulation-70-Update.pdf"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-10",
@@ -1370,7 +1695,8 @@
         "https://research.tu.ac.th/fundamental-fund",
         "https://research.tu.ac.th/uploads/research_admin/grants-award/fundamental-fund/ff71/OpenFF71.pdf",
         "https://research.tu.ac.th/uploads/research_admin/grants-award/fundamental-fund/ff71/FFGuideline71.pdf"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-11",
@@ -1392,7 +1718,8 @@
         "https://research.tu.ac.th/fundamental-fund",
         "https://research.tu.ac.th/uploads/research_admin/grants-award/st/ST_ApplicantQualifications_2571.pdf",
         "https://research.tu.ac.th/uploads/research_admin/grants-award/st/ST_Plan_2571.pdf"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-12",
@@ -1413,7 +1740,8 @@
       "sources": [
         "https://research.tu.ac.th/foreign-publish",
         "https://research.tu.ac.th/uploads/research_admin/grants-award/publication-grants/foreign-publish/ForeignPublishAnnouncement_2570.pdf"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-13",
@@ -1433,7 +1761,8 @@
       "notes": "รางวัลหลังตีพิมพ์ ไม่ใช่ทุนวิจัย/APC; ตรวจอัตราและกำหนดในประกาศปัจจุบัน",
       "sources": [
         "https://research.tu.ac.th/research-publication"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-14",
@@ -1454,7 +1783,8 @@
       "sources": [
         "https://research.tu.ac.th/patent-publication",
         "https://engr.tu.ac.th/research/article/news-res20261009-05"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-15",
@@ -1474,7 +1804,8 @@
       "notes": "การจัดสรรเงินสู่ส่วนงาน ไม่ใช่การรับสมัครนักวิจัยทั่วไปโดยตรง",
       "sources": [
         "https://research.tu.ac.th/section-grants"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-16",
@@ -1495,7 +1826,8 @@
       "sources": [
         "https://engr.tu.ac.th/research/rfengr",
         "https://engr.tu.ac.th/research/rfform"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-17",
@@ -1516,7 +1848,8 @@
       "sources": [
         "https://engr.tu.ac.th/research/rfform",
         "https://engr.tu.ac.th/research/rfengr"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-18",
@@ -1537,7 +1870,8 @@
       "sources": [
         "https://engr.tu.ac.th/research/rfform",
         "https://engr.tu.ac.th/research/rfengr"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-19",
@@ -1558,7 +1892,8 @@
       "sources": [
         "https://engr.tu.ac.th/research/rfform",
         "https://engr.tu.ac.th/research/rfengr"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-20",
@@ -1579,7 +1914,8 @@
       "sources": [
         "https://engr.tu.ac.th/research/rfform",
         "https://engr.tu.ac.th/research/rfengr"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-21",
@@ -1600,7 +1936,8 @@
       "sources": [
         "https://engr.tu.ac.th/research/rfform",
         "https://engr.tu.ac.th/research/rfengr"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-22",
@@ -1620,7 +1957,8 @@
       "notes": "เป็นทุนการศึกษา ไม่ใช่ทุนวิจัย PI ทั่วไป",
       "sources": [
         "https://research.tu.ac.th/phd-scholarship"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-23",
@@ -1640,7 +1978,8 @@
       "notes": "รางวัลหลังตีพิมพ์ ไม่ใช่ทุนวิจัยโดยตรง",
       "sources": [
         "https://research.tu.ac.th/thesis-publication"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "internal-24",
@@ -1660,7 +1999,8 @@
       "notes": "รายการรางวัลเกี่ยวเนื่อง ไม่ใช่ทุนวิจัยโดยตรง; ตรวจเอกสารประกาศต้นฉบับอีกครั้ง",
       "sources": [
         "https://research.tu.ac.th/creative-publication"
-      ]
+      ],
+      "reviewedAt": "2026-12-25"
     }
   ],
   "internalAsOf": "2026-12-25",
@@ -1669,5 +2009,32 @@
     "faculty": "https://engr.tu.ac.th/research/rfengr",
     "requested": "https://engr.tu.ac.th/research/article/news-res20260206",
     "unavailable": true
+  },
+  "externalReview": {
+    "date": "2026-12-26",
+    "scope": "Targeted poster check and e-ASIA calls; older records retain prior review dates.",
+    "poster": {
+      "duplicates": [
+        1,
+        2,
+        4
+      ],
+      "newVerified": [
+        5,
+        8,
+        9,
+        12
+      ],
+      "pendingOriginal": [
+        3,
+        6,
+        7,
+        10,
+        11
+      ],
+      "notes": "NIA and depa official listings confirm calls; original deadline details remain unverified. ARDA training page and ORSEA official site returned no readable program detail. Culture calls #3/#10 not verified for exact scope and year."
+    },
+    "newCount": 6,
+    "statusChanged": 1
   }
 }

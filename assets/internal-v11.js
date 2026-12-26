@@ -202,6 +202,12 @@
       const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;
     };
     const records=data.records.filter(r=>r && typeof r.title==='string' && typeof r.category==='string');
+    const value=(r,key)=>!th&&r.en&&typeof r.en[key]==='string'?r.en[key]:r[key];
+    const types={research:tx('Direct research','ทุนวิจัยโดยตรง'),researcher:tx('Researcher development / presentation','พัฒนานักวิจัย / นำเสนอผลงาน'),innovation:tx('Innovation business','ธุรกิจนวัตกรรม'), 'award-special':tx('Awards / sector-specific support','รางวัล / ทุนเฉพาะสาขา'),related:tx('Other related schemes','ทุนเกี่ยวเนื่องอื่น')};
+    const kind=r=>r.fundingType||r.scope||'related';
+    const yearOf=r=>Object.prototype.hasOwnProperty.call(r,'fiscalYear')?(r.fiscalYear==null?'unknown':String(r.fiscalYear)):String(data.fiscalYear||'unknown');
+    const yearName=y=>y==='unknown'?tx('Fiscal year not verified','ยังไม่ยืนยันปีงบประมาณ'):tx('FY '+y+' ('+(Number(y)-543)+')','ปีงบประมาณ '+y);
+    const years=[...new Set(records.map(yearOf))].sort((a,b)=>a==='unknown'?1:b==='unknown'?-1:Number(b)-Number(a));
     const statusLabels={open:tx('Open at last check','เปิดรับ ณ วันตรวจ'),results:tx('Results published','พบประกาศผล'),pending:tx('Closed / unverified','ปิดรับ / ยังไม่ยืนยัน'),upcoming:tx('Upcoming','ยังไม่เปิด')};
     const summary=el('div','funding-summary');
     const addStat=(label,n)=>{const card=el('div','funding-stat');card.append(el('strong','',String(n)),el('span','',label));summary.append(card);};
@@ -211,8 +217,8 @@
     addStat(tx('Results published','พบประกาศผล'),research.filter(r=>r.status==='results').length);
     addStat(tx('Related funding','ทุนเกี่ยวเนื่อง'),records.length-research.length);
     const heading=el('h3','funding-group-heading',internal?tx('Internal Funding','ทุนภายใน มธ. และคณะวิศวกรรมศาสตร์'):tx('External Funding','ทุนภายนอก'));
-    const sub=el('p','funding-subtitle',internal?tx('Thammasat University and Faculty of Engineering · FY2570 and separately marked related schemes · Checked '+(data.internalAsOf||data.asOf),'ทุน มธ. และคณะวิศวกรรมศาสตร์ · ปีงบประมาณ 2570 และรายการเกี่ยวเนื่องที่ระบุปีแยก · ตรวจล่าสุด '+(data.internalAsOf||data.asOf)):tx('Thailand external research funding · FY '+data.fiscalYear+' (2027) · Last checked '+data.asOf,'ทุนวิจัยภายนอกประเทศไทย · ปีงบประมาณ '+data.fiscalYear+' · ตรวจล่าสุด '+data.asOf));
-    const note=el('p','papers-note',tx('Public-source snapshot; statuses apply to the date checked, not today. Original Thai eligibility and requirements are retained. Unverified results are not evidence of no announcement. No internal university or FF grants; related schemes are separate. Always check the official call.','ข้อมูลจากประกาศสาธารณะ ณ วันตรวจ ไม่ใช่สถานะสด หากไม่พบผลไม่หมายความว่ายังไม่ได้ประกาศ ไม่รวม FF หรือทุนภายในมหาวิทยาลัย ทุนเกี่ยวเนื่องแยกต่างหาก โปรดตรวจประกาศฉบับเต็ม'));
+    const sub=el('p','funding-subtitle',internal?tx('Thammasat University and Faculty of Engineering · FY2570 and separately marked related schemes · Checked '+(data.internalAsOf||data.asOf),'ทุน มธ. และคณะวิศวกรรมศาสตร์ · ปีงบประมาณ 2570 และรายการเกี่ยวเนื่องที่ระบุปีแยก · ตรวจล่าสุด '+(data.internalAsOf||data.asOf)):tx('Thailand external funding · '+years.map(yearName).join(' / ')+' · Last update '+data.asOf,'ทุนภายนอกประเทศไทย · '+years.map(yearName).join(' / ')+' · อัปเดตล่าสุด '+data.asOf));
+    const note=el('p','papers-note',tx('Public-source snapshot; statuses apply to the date checked, not today. Original Thai text remains available where English translation is not yet provided. Individual review dates are shown. Unverified results do not establish that no announcement exists. External funding excludes internal university or FF grants. Check the official call.','ข้อมูลจากประกาศสาธารณะ ณ วันตรวจรายรายการ ไม่ใช่สถานะสด หากไม่พบผลไม่หมายความว่ายังไม่ได้ประกาศ ไม่รวม FF หรือทุนภายในมหาวิทยาลัย ทุนเกี่ยวเนื่องแยกประเภท โปรดตรวจประกาศฉบับเต็ม'));
     if(internal){
       note.textContent=tx('Public announcements from the research administration and faculty. Dates reflect the applicable program and academic/fiscal year; check official notices and institutional deadlines. An unverified result does not mean no result was announced.','สรุปประกาศสาธารณะของ มธ. และคณะ วันส่งคณะอาจเร็วกว่าวันส่งมหาวิทยาลัย รายการที่ยังไม่ยืนยันไม่ถือว่าเปิดรับหรือยังไม่มีผล โปรดตรวจประกาศต้นฉบับ');
       const sourceLinks=el('div','funding-links');
@@ -225,28 +231,29 @@
     const controls=el('div','funding-controls');
     function field(label,control){const wrap=el('label','papers-field');wrap.append(el('span','',label),control);controls.append(wrap);return control;}
     const search=field(tx('Search','ค้นหา'),el('input'));search.type='search';search.placeholder=tx('Title, agency, partner…','ชื่อทุน หน่วยงาน พันธมิตร…');
-    const scope=field(tx('Funding type','ประเภททุน'),el('select'));const cat=field(tx('Category','หมวด'),el('select'));const status=field(tx('Status','สถานะ'),el('select'));
+    const year=internal?null:field(tx('Fiscal year','ปีงบประมาณ'),el('select'));const scope=field(tx('Funding type','ประเภททุน'),el('select'));const cat=field(tx('Category','หมวด'),el('select'));const status=field(tx('Status','สถานะ'),el('select'));
     const opt=(select,value,label)=>{const option=el('option','',label);option.value=value;select.append(option);};
-    opt(scope,'all',tx('All','ทั้งหมด'));opt(scope,'research',tx('Research only','ทุนวิจัยหลัก'));opt(scope,'related',tx('Related schemes','ทุนเกี่ยวเนื่อง'));
+    if(year){opt(year,'all',tx('All years','ทุกปี'));years.forEach(y=>opt(year,y,yearName(y)));}
+    opt(scope,'all',tx('All','ทั้งหมด'));opt(scope,'research',types.research);opt(scope,'all-related',tx('All related schemes','ทุนเกี่ยวเนื่องทั้งหมด'));for(const k of ['researcher','innovation','award-special','related'])opt(scope,k,types[k]);
     opt(cat,'all',tx('All categories','ทุกหมวด'));
-    [...new Set(records.map(r=>r.category))].sort((a,b)=>a.localeCompare(b,'th')).forEach(c=>opt(cat,c,c));
+    [...new Set(records.map(r=>r.category))].sort((a,b)=>a.localeCompare(b,'th')).forEach(c=>opt(cat,c,value(records.find(r=>r.category===c),'category')||c));
     opt(status,'all',tx('All statuses','ทุกสถานะ'));Object.entries(statusLabels).forEach(([v,l])=>opt(status,v,l));
     const count=el('p','funding-count');count.setAttribute('aria-live','polite');
     const list=el('div','funding-list');
-    const fieldPairs=[['opens',tx('Opens','เปิดรับ')],['closes',tx('Deadline (Thailand)','ปิดรับ (เวลาไทย)')],['endorsement',tx('Institution endorsement','รับรองต้นสังกัด')],['expected',tx('Expected result','กำหนดประกาศผล')],['statusDetail',tx('Verified result/status','ผล / สถานะที่ตรวจพบ')],['eligibility',tx('Eligibility','คุณสมบัติผู้สมัคร')],['privateSector',tx('Private sector required?','จำเป็นต้องมีเอกชนหรือไม่')],['partners',tx('Partners / co-funding','พันธมิตร / ร่วมทุน')]];
+    const fieldPairs=[['budget',tx('Funding amount','วงเงินทุน')],['round',tx('Call / round','รอบสมัคร')],['opens',tx('Opens','เปิดรับ')],['closes',tx('Deadline (Thailand)','ปิดรับ (เวลาไทย)')],['endorsement',tx('Institution endorsement','รับรองต้นสังกัด')],['expected',tx('Expected result','กำหนดประกาศผล')],['statusDetail',tx('Verified result/status','ผล / สถานะที่ตรวจพบ')],['eligibility',tx('Eligibility','คุณสมบัติผู้สมัคร')],['privateSector',tx('Private sector required?','จำเป็นต้องมีเอกชนหรือไม่')],['partners',tx('Partners / co-funding','พันธมิตร / ร่วมทุน')],['reviewedAt',tx('Last reviewed','วันที่ตรวจสอบ')]];
     function card(r) {
       const article=el('article','funding-card');
       const top=el('div','funding-card-top');
       const badge=el('span','funding-badge',''+(statusLabels[r.status]||statusLabels.pending));badge.dataset.status=r.status;
-      top.append(el('p','funding-meta',r.agency+' · '+r.category),badge);
-      article.append(top,el('h3','',r.title));
+      top.append(el('p','funding-meta',[value(r,'agency'),value(r,'category'),types[kind(r)]||types.related,...(!internal?[yearName(yearOf(r))]:[])].filter(Boolean).join(' · ')),badge);
+      article.append(top,el('h3','',value(r,'title')));
       const details=el('dl','funding-details');
       for(const [key,label] of fieldPairs){
         const item=el('div','funding-field');
-        item.append(el('dt','',label),el('dd','',String(r[key]||tx('Not verified','ไม่ยืนยัน'))));details.append(item);
+        item.append(el('dt','',label),el('dd','',String(value(r,key)||tx('Not verified','ไม่ยืนยัน'))));details.append(item);
       }
       article.append(details);
-      if(r.notes)article.append(el('p','funding-extra',r.notes));
+      if(value(r,'notes'))article.append(el('p','funding-extra',value(r,'notes')));
       const links=el('div','funding-links');
       if(Array.isArray(r.sources))r.sources.forEach((source,i)=>{
         try { const url=new URL(source);if(url.protocol!=='https:')return;
@@ -259,12 +266,12 @@
     function draw(){
       const query=search.value.trim().toLocaleLowerCase();
       const order={open:0,upcoming:1,results:2,pending:3};
-      const filtered=records.filter(r=>(scope.value==='all'||r.scope===scope.value)&&(cat.value==='all'||r.category===cat.value)&&(status.value==='all'||r.status===status.value)&&(!query||Object.values(r).join(' ').toLocaleLowerCase().includes(query))).sort((a,b)=>(order[a.status]??4)-(order[b.status]??4));
+      const filtered=records.filter(r=>(!year||year.value==='all'||yearOf(r)===year.value)&&(scope.value==='all'||(scope.value==='all-related'?r.scope!=='research':kind(r)===scope.value))&&(cat.value==='all'||r.category===cat.value)&&(status.value==='all'||r.status===status.value)&&(!query||JSON.stringify(r).toLocaleLowerCase().includes(query))).sort((a,b)=>(order[a.status]??4)-(order[b.status]??4));
       count.textContent=filtered.length+' / '+records.length+' '+tx('entries','รายการ');
       list.replaceChildren(...filtered.map(card));
       if(!filtered.length)list.append(el('p','papers-empty',tx('No matching funding news.','ไม่พบทุนตามตัวกรอง')));
     }
-    search.addEventListener('input',draw);[scope,cat,status].forEach(n=>n.addEventListener('change',draw));
+    search.addEventListener('input',draw);[year,scope,cat,status].filter(Boolean).forEach(n=>n.addEventListener('change',draw));
     panel.replaceChildren(heading,sub,summary,note,controls,count,list);
     draw();
   }
