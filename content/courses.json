@@ -423,6 +423,64 @@
         "มือจับ อุปกรณ์ปลายแขน และการบูรณาการกับหุ่นยนต์",
         "แมชชีนวิชันและการหยิบวางอัตโนมัติ"
       ]
+    ],
+    "term_projects": [
+      {
+        "year": 2026,
+        "topic": "",
+        "videos": [
+          {
+            "title": "Video 01",
+            "url": "assets/videos/cobot-2026/video-01.mp4",
+            "poster": "assets/videos/cobot-2026/video-01.jpg"
+          },
+          {
+            "title": "Video 02",
+            "url": "assets/videos/cobot-2026/video-02.mp4",
+            "poster": "assets/videos/cobot-2026/video-02.jpg"
+          },
+          {
+            "title": "Video 03",
+            "url": "assets/videos/cobot-2026/video-03.mp4",
+            "poster": "assets/videos/cobot-2026/video-03.jpg"
+          },
+          {
+            "title": "Video 04",
+            "url": "assets/videos/cobot-2026/video-04.mp4",
+            "poster": "assets/videos/cobot-2026/video-04.jpg"
+          },
+          {
+            "title": "Video 05",
+            "url": "assets/videos/cobot-2026/video-05.mp4",
+            "poster": "assets/videos/cobot-2026/video-05.jpg"
+          },
+          {
+            "title": "Video 06",
+            "url": "assets/videos/cobot-2026/video-06.mp4",
+            "poster": "assets/videos/cobot-2026/video-06.jpg"
+          },
+          {
+            "title": "Video 07",
+            "url": "assets/videos/cobot-2026/video-07.mp4",
+            "poster": "assets/videos/cobot-2026/video-07.jpg"
+          },
+          {
+            "title": "Video 08",
+            "url": "assets/videos/cobot-2026/video-08.mp4",
+            "poster": "assets/videos/cobot-2026/video-08.jpg"
+          },
+          {
+            "title": "Video 09",
+            "url": "assets/videos/cobot-2026/video-09.mp4",
+            "poster": "assets/videos/cobot-2026/video-09.jpg"
+          },
+          {
+            "title": "Video 10",
+            "url": "assets/videos/cobot-2026/video-10.mp4",
+            "poster": "assets/videos/cobot-2026/video-10.jpg"
+          }
+        ]
+      }
     ]
   },
   {

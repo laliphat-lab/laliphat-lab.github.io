@@ -332,7 +332,11 @@ class Page:
                 drive_id=e(video['drive_id'])
                 videos.append(f'<figure class="project-video project-video-embed"><iframe src="https://drive.google.com/file/d/{drive_id}/preview" title="{title}" loading="lazy" allow="fullscreen" allowfullscreen></iframe><figcaption><span>{title}</span><a href="{url}" target="_blank" rel="noopener noreferrer">{t("Open in Drive","เปิดใน Drive")}{arrow("out")}</a></figcaption></figure>')
             elif source.split('?')[0].lower().endswith(('.mp4','.webm','.ogg')):
-                videos.append(f'<figure class="project-video"><video controls muted playsinline preload="metadata" src="{url}" aria-label="{title}"></video><figcaption>{title}</figcaption></figure>')
+                if video.get('poster'):
+                    poster=e(self.relative(video['poster']))
+                    videos.append(f'<figure class="project-video project-video-embed"><video controls muted playsinline preload="none" poster="{poster}" src="{url}" aria-label="{title}"></video><figcaption><span>{title}</span></figcaption></figure>')
+                else:
+                    videos.append(f'<figure class="project-video"><video controls muted playsinline preload="metadata" src="{url}" aria-label="{title}"></video><figcaption>{title}</figcaption></figure>')
             else:
                 videos.append(f'<a class="project-video-link" href="{url}" target="_blank" rel="noopener noreferrer">{title}{arrow("out")}</a>')
         return videos
@@ -347,7 +351,8 @@ class Page:
             videos=self.project_videos(project.get('videos',[]))
             media=''.join(videos) if videos else f'<p class="project-video-empty">{t("Student project videos will be added here.","จะเพิ่มวิดีโอผลงานนักศึกษาในส่วนนี้")}</p>'
             gallery_class=' project-video-gallery' if videos else ''
-            cards.append(f'<article class="term-project-year{gallery_class}" id="term-project-{year}"><h3>{year}</h3><h4 lang="en">{e(project["topic"])}</h4><div class="term-project-videos">{media}</div></article>')
+            topic=f'<h4 lang="en">{e(project["topic"])}</h4>' if project.get('topic') else ''
+            cards.append(f'<article class="term-project-year{gallery_class}" id="term-project-{year}"><h3>{year}</h3>{topic}<div class="term-project-videos">{media}</div></article>')
         return f'<section class="term-projects" id="term-project" aria-labelledby="term-project-title"><h2 id="term-project-title">{t("Term Project","Term Project (โครงงานประจำรายวิชา)")}</h2><div class="term-project-grid">{"".join(cards)}</div></section>'
 
     def internal(self):
