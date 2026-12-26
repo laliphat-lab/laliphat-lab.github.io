@@ -120,7 +120,7 @@ function setupOnlineGrade(panel) {
   note.textContent = th ? 'กรอกรหัสนักศึกษา 10 หลักเพื่อตรวจสอบเกรดออนไลน์ ไม่ต้องอัปโหลด PDF' : 'Enter your 10-digit student ID to check your grade online. No PDF upload is required.';
   const frame = document.createElement('iframe');
   frame.title = th ? 'ระบบตรวจเกรดออนไลน์' : 'Online grade lookup';
-  frame.style.cssText = 'display:block;width:100%;height:345px;border:1px solid #dbe5ef;border-radius:8px;background:white';
+  frame.style.cssText = 'display:block;width:100%;height:660px;border:1px solid #dbe5ef;border-radius:8px;background:white';
   frame.loading = 'lazy';
   frame.referrerPolicy = 'no-referrer';
   const direct = document.createElement('a');
