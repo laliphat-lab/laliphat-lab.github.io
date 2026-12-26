@@ -111,35 +111,79 @@ function setupOnlineGrade(panel) {
   const inner = panel.querySelector('.grade-panel-inner');
   if (!inner || !match || !onlineGradeCourses.has(match[1])) return;
   const th = document.documentElement.lang === 'th';
-  const url = new URL(onlineGradeEndpoint);
-  url.searchParams.set('course', match[1]);
-  url.searchParams.set('lang', th ? 'th' : 'en');
+  const tr = th ? {
+    note:'กรอกรหัสนักศึกษา 10 หลักเพื่อตรวจสอบเกรดออนไลน์ ไม่ต้องล็อกอิน',
+    id:'รหัสนักศึกษา', check:'ตรวจเกรด', title:'ผลการเรียน', grade:'เกรด',
+    name:'ชื่อ–นามสกุล', close:'ปิด', expires:'หน้าต่างจะปิดอัตโนมัติใน 20 วินาที',
+    invalid:'กรุณากรอกรหัสนักศึกษาให้ครบ 10 หลัก', wait:'กำลังค้นเกรด…',
+    unpublished:'ยังไม่ได้ประกาศเกรดรายวิชานี้', notfound:'ไม่พบรหัสนักศึกษา',
+    review:'ข้อมูลยังไม่พร้อม กรุณาติดต่ออาจารย์', busy:'ระบบกำลังทำงาน กรุณาลองอีกครั้ง',
+    error:'ไม่สามารถค้นข้อมูลได้ กรุณาลองอีกครั้ง', fallback:'เปิดหน้าตรวจเกรดแยก หากการเชื่อมต่อมีปัญหา',
+    local:'ตัวเลือกสำหรับผู้สอน: ตรวจจาก PDF บนเครื่อง'
+  } : {
+    note:'Enter your 10-digit student ID to check your grade online. No sign-in required.',
+    id:'Student ID', check:'Check grade', title:'Your grade', grade:'Grade',
+    name:'Student name', close:'Close', expires:'This window closes automatically after 20 seconds.',
+    invalid:'Enter a valid 10-digit student ID.', wait:'Checking grade…',
+    unpublished:'Grades have not been announced for this course.', notfound:'Student ID not found.',
+    review:'Grades are not ready. Please contact the instructor.', busy:'Please try again shortly.',
+    error:'Lookup unavailable. Please try again.', fallback:'Open grade lookup in a new tab if the connection fails',
+    local:'Instructor option: supervised local PDF check'
+  };
   const section = document.createElement('section');
-  const note = document.createElement('p');
-  note.className = 'grade-private-note';
-  note.textContent = th ? 'กรอกรหัสนักศึกษา 10 หลักเพื่อตรวจสอบเกรดออนไลน์ ไม่ต้องอัปโหลด PDF' : 'Enter your 10-digit student ID to check your grade online. No PDF upload is required.';
-  const frame = document.createElement('iframe');
-  frame.title = th ? 'ระบบตรวจเกรดออนไลน์' : 'Online grade lookup';
-  frame.style.cssText = 'display:block;width:100%;height:660px;border:1px solid #dbe5ef;border-radius:8px;background:white';
-  frame.loading = 'lazy';
-  frame.referrerPolicy = 'no-referrer';
-  const direct = document.createElement('a');
-  direct.href = url.href;
-  direct.target = '_blank';
-  direct.rel = 'noopener noreferrer';
-  direct.style.cssText = 'display:inline-block;margin:10px 0 16px;text-decoration:underline;font-size:14px';
-  direct.textContent = th ? 'เปิดหน้าตรวจเกรดแยก หากแบบฟอร์มไม่แสดง' : 'Open grade lookup in a new tab if the form does not load';
-  const local = document.createElement('details');
-  const label = document.createElement('summary');
-  label.style.cssText = 'cursor:pointer;font-weight:650;font-size:14px;color:#526679;margin:8px 0';
-  label.textContent = th ? 'ตัวเลือกสำหรับผู้สอน: ตรวจจาก PDF บนเครื่อง' : 'Instructor option: supervised local PDF check';
-  local.append(label);
-  while(inner.firstChild) local.append(inner.firstChild);
-  section.append(note,frame,direct);
-  inner.append(section,local);
-  const load = () => { if(panel.open && !frame.hasAttribute('src')) frame.src=url.href; };
-  panel.addEventListener('toggle',load);
-  load();
+  section.className = 'online-grade-section';
+  const note = document.createElement('p'); note.className='grade-private-note'; note.textContent=tr.note;
+  const form = document.createElement('form'); form.className='grade-student-form'; form.autocomplete='off'; form.noValidate=true;
+  const label = document.createElement('label'); label.textContent=tr.id;
+  const input = document.createElement('input'); input.type='text'; input.inputMode='numeric'; input.maxLength=10;
+  input.autocomplete='off'; input.spellcheck=false; input.required=true; input.placeholder=tr.id; label.append(input);
+  const submit = document.createElement('button'); submit.type='submit'; submit.textContent=tr.check;
+  form.append(label,submit);
+  const status = document.createElement('p'); status.className='grade-error'; status.setAttribute('role','status'); status.setAttribute('aria-live','polite');
+  const dialog = document.createElement('dialog'); dialog.className='grade-result online-grade-result'; dialog.setAttribute('aria-label',tr.title);
+  const title = document.createElement('h3'); title.textContent=tr.title;
+  const grade = document.createElement('div'); grade.className='grade-result-value'; grade.setAttribute('aria-label',tr.grade);
+  const fields = document.createElement('dl');
+  function field(text){const wrap=document.createElement('div'), dt=document.createElement('dt'), dd=document.createElement('dd');dt.textContent=text; wrap.append(dt,dd); fields.append(wrap);return dd;}
+  const name = field(tr.name), studentId=field(tr.id);
+  const ttl = document.createElement('p'); ttl.className='grade-popup-note'; ttl.textContent=tr.expires;
+  const close = document.createElement('button'); close.type='button'; close.textContent=tr.close;
+  dialog.append(title,grade,fields,ttl,close);
+  let timer=0, active=null, generation=0;
+  const clear=()=>{clearTimeout(timer);grade.textContent='';name.textContent='';studentId.textContent='';};
+  const hide=()=>{if(dialog.open){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');}clear();};
+  close.addEventListener('click',()=>{hide();input.focus();});
+  dialog.addEventListener('close',clear);
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const id=normalizeID(input.value);
+    if(!/^\d{10}$/.test(id)){status.textContent=tr.invalid;input.focus();return;}
+    hide(); const request=++generation; input.value=''; submit.disabled=true; status.textContent=tr.wait;
+    const controller=new AbortController();active=controller;
+    const deadline=setTimeout(()=>controller.abort(),45000);
+    try {
+      const response=await fetch(onlineGradeEndpoint,{method:'POST',body:new URLSearchParams({course:match[1],studentID:id}),credentials:'omit',mode:'cors',redirect:'follow',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
+      if(!response.ok)throw new Error('lookup');
+      const data=await response.json();
+      if(request!==generation)return;
+      if(data.status!=='ok'){status.textContent=tr[data.status]||tr.error;return;}
+      if(data.id!==id||typeof data.name!=='string'||typeof data.grade!=='string'||!gradePattern.test(data.grade))throw new Error('invalid result');
+      status.textContent='';grade.textContent=data.grade;name.textContent=data.name;studentId.textContent=data.id;
+      if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
+      timer=setTimeout(hide,20000);
+    }catch{if(request===generation)status.textContent=tr.error;}
+    finally{clearTimeout(deadline);if(request===generation){submit.disabled=false;active=null;if(!dialog.open)input.focus();}}
+  });
+  const resetOnline=()=>{generation++;if(active)active.abort();active=null;hide();input.value='';submit.disabled=false;status.textContent='';};
+  window.addEventListener('pagehide',resetOnline);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)resetOnline();});
+  const url=new URL(onlineGradeEndpoint);url.searchParams.set('course',match[1]);url.searchParams.set('lang',th?'th':'en');
+  const direct=document.createElement('a');direct.href=url.href;direct.target='_blank';direct.rel='noopener noreferrer';
+  direct.style.cssText='display:inline-block;margin:10px 0 16px;text-decoration:underline;font-size:14px';direct.textContent=tr.fallback;
+  const local=document.createElement('details'); const localLabel=document.createElement('summary');
+  localLabel.style.cssText='cursor:pointer;font-weight:650;font-size:14px;color:#526679;margin:8px 0';localLabel.textContent=tr.local;
+  local.append(localLabel);while(inner.firstChild)local.append(inner.firstChild);
+  section.append(note,form,status,direct,dialog);inner.append(section,local);
 }
 
 function setup(panel) {

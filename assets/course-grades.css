@@ -2,3 +2,5 @@
 
 /* Enlarged grade result for the optional local (instructor) fallback. */
 .grade-result{width:600px;height:600px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);text-align:center;overflow:auto}.grade-result[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.grade-result dl{display:flex;flex-direction:column;width:100%;max-width:465px;margin:0 auto 10px}.grade-result dl div:nth-child(3){order:-1;border-bottom:0}.grade-result dl div:nth-child(3) dt{display:none}.grade-result .grade-result-value{font-size:clamp(76px,20vw,150px);line-height:1.02}.grade-result dl div{padding:7px 0;gap:4px}.grade-result dd{font-size:clamp(18px,4vw,24px)}.grade-result button{width:auto;min-width:140px}
+
+.online-grade-result .grade-result-value{font-size:clamp(76px,20vw,150px);font-weight:850;line-height:1.02;color:#173981;margin:0 0 8px}.online-grade-result[open]{gap:10px}.online-grade-result .grade-popup-note{margin:0 0 4px}.online-grade-result dl{flex:none}.online-grade-result h3{margin:0;color:#52677b;font-size:clamp(20px,4vw,30px)}.grade-student-form input{width:100%}
