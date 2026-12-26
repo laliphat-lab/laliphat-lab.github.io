@@ -92,8 +92,9 @@ html[lang="th"] #lab-recruitment .recruit-title{letter-spacing:0;line-height:1.2
 (() => {
   const dialog = document.getElementById('lab-recruitment');
   if (!dialog || typeof dialog.showModal !== 'function') return;
-  const key = 'mrlRecruitmentSeen-v3';
-  const stores = ['localStorage','sessionStorage'];
+  const key = 'mrlRecruitmentSeen-v4';
+  const stores = ['sessionStorage'];
+  const forcePreview = new URLSearchParams(window.location.search).get('recruit') === '1';
   function seen() {
     return stores.some(name => { try { return window[name].getItem(key) === '1'; } catch { return false; } });
   }
@@ -104,7 +105,7 @@ html[lang="th"] #lab-recruitment .recruit-title{letter-spacing:0;line-height:1.2
   dialog.addEventListener('click', event => { if(event.target === dialog){ const r = dialog.getBoundingClientRect(); if(event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); }});
   const previousOverflow = document.body.style.overflow;
   dialog.addEventListener('close', () => { document.body.style.overflow = previousOverflow; });
-  if (!seen()) {
+  if (forcePreview || !seen()) {
     dialog.showModal();
     document.body.style.overflow = 'hidden';
     remember();
