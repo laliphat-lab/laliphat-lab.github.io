@@ -10,12 +10,12 @@
 html[lang="th"] #lab-recruitment .recruit-title{letter-spacing:0;line-height:1.27}
 #lab-recruitment .recruit-intro{margin:0 0 18px;font-size:clamp(15px,2.2vw,17px);color:#dbe6fc;line-height:1.6}
 #lab-recruitment .recruit-label{margin:0 0 9px;font-size:15px;font-weight:700;color:#c3d4f8}
-#lab-recruitment .recruit-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0}
-#lab-recruitment .recruit-list li{display:flex;align-items:center;min-height:44px;padding:9px 11px;border:1px solid #677da8;border-radius:8px;background:#203655;color:#fff;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+#lab-recruitment .recruit-list{list-style:disc;display:block;margin:0;padding-inline-start:1.3em;color:#fff}
+#lab-recruitment .recruit-list li{display:list-item;margin:3px 0;padding:0;border:0;background:none;color:#fff;font-size:18px;font-weight:400;line-height:1.55;overflow-wrap:anywhere}#lab-recruitment .recruit-list li::marker{color:#c6dcff}
 #lab-recruitment .recruit-contact{margin:20px 0 0;font-size:15px;line-height:1.5;color:#dbe6fc;overflow-wrap:anywhere}
 #lab-recruitment .recruit-contact a{color:#fff;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 #lab-recruitment :focus-visible{outline:3px solid #b8d9ff;outline-offset:3px}
-@media(max-width:470px){#lab-recruitment{width:calc(100% - 20px);max-height:calc(100% - 20px);max-height:calc(100dvh - 20px);border-radius:16px}#lab-recruitment .recruit-inner{padding:23px 17px}#lab-recruitment .recruit-list{gap:6px;grid-template-columns:1fr}#lab-recruitment .recruit-list li{font-size:14px;padding:9px;min-height:39px}#lab-recruitment .recruit-contact{margin-top:16px}}
+@media(max-width:470px){#lab-recruitment{width:calc(100% - 20px);max-height:calc(100% - 20px);max-height:calc(100dvh - 20px);border-radius:16px}#lab-recruitment .recruit-inner{padding:23px 17px}#lab-recruitment .recruit-list li{font-size:16px;line-height:1.5}#lab-recruitment .recruit-contact{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){#lab-recruitment::backdrop{backdrop-filter:none}}
 </style>
 </head>
@@ -92,7 +92,7 @@ html[lang="th"] #lab-recruitment .recruit-title{letter-spacing:0;line-height:1.2
 (() => {
   const dialog = document.getElementById('lab-recruitment');
   if (!dialog || typeof dialog.showModal !== 'function') return;
-  const key = 'mrlRecruitmentSeen-v2';
+  const key = 'mrlRecruitmentSeen-v3';
   const stores = ['localStorage','sessionStorage'];
   function seen() {
     return stores.some(name => { try { return window[name].getItem(key) === '1'; } catch { return false; } });
