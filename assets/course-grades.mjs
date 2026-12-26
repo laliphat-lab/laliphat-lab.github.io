@@ -1,5 +1,5 @@
-// A supervised, single-device grade check. Real student information never leaves
-// the current page: there is no upload endpoint, storage, analytics or grade API.
+// Online grade checking reads one result from the existing Apps Script service.
+// The optional supervised PDF fallback continues to keep its records on-device.
 const gradePattern = /^(?:[ABCD][+-]?|F|[SIWUPRXTN]|NP|IP|AU|NG|NA|[0-3](?:\.\d{1,2})?|4(?:\.0{1,2})?)$/i;
 const idPattern = /(?<!\d)\d{6,15}(?!\d)/g;
 const clean = value => String(value ?? '').normalize('NFC')
@@ -103,6 +103,45 @@ const strings = {
     result:'ผลการเรียน', source:'ข้อมูลผลการเรียนอยู่บนเครื่องนี้เท่านั้น', reviewWarn:'บรรทัดที่อ่านไม่สำเร็จ' }
 };
 
+
+const onlineGradeEndpoint = 'https://script.google.com/macros/s/AKfycbyPBGLocZXSKOe3XANXOgX9Gwe90hxFyKdZJN4hESm-dkUdK4ltnjro0KIziHZ-Xg6E/exec';
+const onlineGradeCourses = new Set(['advanced-dynamics','applied-mathematics-for-mechanical-engineering','cobot-lab','engineering-mechanics-dynamics','gyroscope-lab','intelligent-system-and-road-to-robotics','introduction-to-robotics','machine-learning-for-mechanical-engineering','mechatronics','medical-engineering-seminar','miniature-robotics','robot-dynamics-and-controls','senior-project']);
+function setupOnlineGrade(panel) {
+  const match = location.pathname.match(/(?:^|\/)courses\/([a-z0-9-]+)\.html$/);
+  const inner = panel.querySelector('.grade-panel-inner');
+  if (!inner || !match || !onlineGradeCourses.has(match[1])) return;
+  const th = document.documentElement.lang === 'th';
+  const url = new URL(onlineGradeEndpoint);
+  url.searchParams.set('course', match[1]);
+  url.searchParams.set('lang', th ? 'th' : 'en');
+  const section = document.createElement('section');
+  const note = document.createElement('p');
+  note.className = 'grade-private-note';
+  note.textContent = th ? 'กรอกรหัสนักศึกษา 10 หลักเพื่อตรวจสอบเกรดออนไลน์ ไม่ต้องอัปโหลด PDF' : 'Enter your 10-digit student ID to check your grade online. No PDF upload is required.';
+  const frame = document.createElement('iframe');
+  frame.title = th ? 'ระบบตรวจเกรดออนไลน์' : 'Online grade lookup';
+  frame.style.cssText = 'display:block;width:100%;height:345px;border:1px solid #dbe5ef;border-radius:8px;background:white';
+  frame.loading = 'lazy';
+  frame.referrerPolicy = 'no-referrer';
+  const direct = document.createElement('a');
+  direct.href = url.href;
+  direct.target = '_blank';
+  direct.rel = 'noopener noreferrer';
+  direct.style.cssText = 'display:inline-block;margin:10px 0 16px;text-decoration:underline;font-size:14px';
+  direct.textContent = th ? 'เปิดหน้าตรวจเกรดแยก หากแบบฟอร์มไม่แสดง' : 'Open grade lookup in a new tab if the form does not load';
+  const local = document.createElement('details');
+  const label = document.createElement('summary');
+  label.style.cssText = 'cursor:pointer;font-weight:650;font-size:14px;color:#526679;margin:8px 0';
+  label.textContent = th ? 'ตัวเลือกสำหรับผู้สอน: ตรวจจาก PDF บนเครื่อง' : 'Instructor option: supervised local PDF check';
+  local.append(label);
+  while(inner.firstChild) local.append(inner.firstChild);
+  section.append(note,frame,direct);
+  inner.append(section,local);
+  const load = () => { if(panel.open && !frame.hasAttribute('src')) frame.src=url.href; };
+  panel.addEventListener('toggle',load);
+  load();
+}
+
 function setup(panel) {
   const tr = strings[document.documentElement.lang === 'th' ? 'th' : 'en'];
   const $ = role => panel.querySelector(`[data-grade="${role}"]`);
@@ -186,6 +225,7 @@ function setup(panel) {
   window.addEventListener('pagehide',reset);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)hideResult();});
   reset();
+  setupOnlineGrade(panel);
 }
 
 if (typeof document !== 'undefined') document.querySelectorAll('[data-grade-panel]').forEach(setup);
