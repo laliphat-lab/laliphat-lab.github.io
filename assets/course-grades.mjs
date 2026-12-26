@@ -1,5 +1,5 @@
 // Online grade checking reads one result from the existing Apps Script service.
-// The optional supervised PDF fallback continues to keep its records on-device.
+// The website exposes only the online student-ID lookup.
 const gradePattern = /^(?:[ABCD][+-]?|F|[SIWUPRXTN]|NP|IP|AU|NG|NA|[0-3](?:\.\d{1,2})?|4(?:\.0{1,2})?)$/i;
 const idPattern = /(?<!\d)\d{6,15}(?!\d)/g;
 const clean = value => String(value ?? '').normalize('NFC')
@@ -82,28 +82,6 @@ export async function readGradePDF(file) {
   }
 }
 
-const strings = {
-  en: { preparing:'Reading the PDF on this device…', empty:'No valid grade rows could be extracted. Use a text-based PDF or enter the rows manually.',
-    file:'Could not read this PDF. Choose a text-based PDF up to 15 MB (100 pages), or enter rows manually.',
-    rows:n=>`${n} grade record${n===1?'':'s'} ready for review.`, warnings:n=>`${n} line${n===1?'':'s'} could not be interpreted. Check them and correct or add any missing rows before opening the session.`,
-    confirm:'Confirm that the preview matches the PDF and all missing rows have been checked.',
-    invalid:'Each row requires a unique 6–15 digit student ID, a name and a valid grade.',
-    live:n=>`Grade checking is open · ${n} records loaded`, closed:'No grade session is open.',
-    notFound:'No matching student ID in this session. Please check the number.',
-    id:'Student ID', name:'Student name', grade:'Grade', remove:'Remove', close:'Close',
-    result:'Your grade', source:'Only this device holds the loaded results.', reviewWarn:'Uninterpreted lines' },
-  th: { preparing:'กำลังอ่าน PDF บนเครื่องนี้…', empty:'ไม่พบรายการที่อ่านได้ กรุณาใช้ PDF ที่เลือกข้อความได้ หรือกรอกข้อมูลเอง',
-    file:'อ่าน PDF ไม่สำเร็จ กรุณาใช้ PDF ที่เลือกข้อความได้ ไม่เกิน 15 MB (100 หน้า) หรือกรอกข้อมูลเอง',
-    rows:n=>`พบ ${n} รายการ กรุณาตรวจสอบก่อนเริ่ม`, warnings:n=>`อ่านไม่สำเร็จ ${n} บรรทัด กรุณาตรวจสอบและแก้ไขหรือเพิ่มรายการที่ขาดก่อนเปิดรอบ`,
-    confirm:'กรุณายืนยันว่าตรวจสอบรายการกับ PDF และตรวจรายการที่ขาดแล้ว',
-    invalid:'แต่ละรายการต้องมีรหัสนักศึกษาตัวเลข 6–15 หลักไม่ซ้ำ ชื่อ และเกรดที่ถูกต้อง',
-    live:n=>`เปิดรอบตรวจเกรดแล้ว · ${n} รายการ`, closed:'ยังไม่ได้เปิดรอบตรวจเกรด',
-    notFound:'ไม่พบรหัสนักศึกษาในรอบนี้ กรุณาตรวจสอบรหัสอีกครั้ง',
-    id:'รหัสนักศึกษา', name:'ชื่อ–นามสกุล', grade:'เกรด', remove:'ลบ', close:'ปิด',
-    result:'ผลการเรียน', source:'ข้อมูลผลการเรียนอยู่บนเครื่องนี้เท่านั้น', reviewWarn:'บรรทัดที่อ่านไม่สำเร็จ' }
-};
-
-
 const onlineGradeEndpoint = 'https://script.google.com/macros/s/AKfycbyPBGLocZXSKOe3XANXOgX9Gwe90hxFyKdZJN4hESm-dkUdK4ltnjro0KIziHZ-Xg6E/exec';
 const onlineGradeCourses = new Set(['advanced-dynamics','applied-mathematics-for-mechanical-engineering','cobot-lab','engineering-mechanics-dynamics','gyroscope-lab','intelligent-system-and-road-to-robotics','introduction-to-robotics','machine-learning-for-mechanical-engineering','mechatronics','medical-engineering-seminar','miniature-robotics','robot-dynamics-and-controls','senior-project']);
 function setupOnlineGrade(panel) {
@@ -118,8 +96,7 @@ function setupOnlineGrade(panel) {
     invalid:'กรุณากรอกรหัสนักศึกษาให้ครบ 10 หลัก', wait:'กำลังค้นเกรด…',
     unpublished:'ยังไม่ได้ประกาศเกรดรายวิชานี้', notfound:'ไม่พบรหัสนักศึกษา',
     review:'ข้อมูลยังไม่พร้อม กรุณาติดต่ออาจารย์', busy:'ระบบกำลังทำงาน กรุณาลองอีกครั้ง',
-    error:'ไม่สามารถค้นข้อมูลได้ กรุณาลองอีกครั้ง', fallback:'เปิดหน้าตรวจเกรดแยก หากการเชื่อมต่อมีปัญหา',
-    local:'ตัวเลือกสำหรับผู้สอน: ตรวจจาก PDF บนเครื่อง'
+    error:'ไม่สามารถค้นข้อมูลได้ กรุณาลองอีกครั้ง'
   } : {
     note:'Enter your 10-digit student ID to check your grade online. No sign-in required.',
     id:'Student ID', check:'Check grade', title:'Your grade', grade:'Grade',
@@ -127,8 +104,7 @@ function setupOnlineGrade(panel) {
     invalid:'Enter a valid 10-digit student ID.', wait:'Checking grade…',
     unpublished:'Grades have not been announced for this course.', notfound:'Student ID not found.',
     review:'Grades are not ready. Please contact the instructor.', busy:'Please try again shortly.',
-    error:'Lookup unavailable. Please try again.', fallback:'Open grade lookup in a new tab if the connection fails',
-    local:'Instructor option: supervised local PDF check'
+    error:'Lookup unavailable. Please try again.'
   };
   const section = document.createElement('section');
   section.className = 'online-grade-section';
@@ -177,99 +153,7 @@ function setupOnlineGrade(panel) {
   const resetOnline=()=>{generation++;if(active)active.abort();active=null;hide();input.value='';submit.disabled=false;status.textContent='';};
   window.addEventListener('pagehide',resetOnline);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)resetOnline();});
-  const url=new URL(onlineGradeEndpoint);url.searchParams.set('course',match[1]);url.searchParams.set('lang',th?'th':'en');
-  const direct=document.createElement('a');direct.href=url.href;direct.target='_blank';direct.rel='noopener noreferrer';
-  direct.style.cssText='display:inline-block;margin:10px 0 16px;text-decoration:underline;font-size:14px';direct.textContent=tr.fallback;
-  const local=document.createElement('details'); const localLabel=document.createElement('summary');
-  localLabel.style.cssText='cursor:pointer;font-weight:650;font-size:14px;color:#526679;margin:8px 0';localLabel.textContent=tr.local;
-  local.append(localLabel);while(inner.firstChild)local.append(inner.firstChild);
-  section.append(note,form,status,direct,dialog);inner.append(section,local);
+  section.append(note,form,status,dialog); inner.replaceChildren(section);
 }
 
-function setup(panel) {
-  const tr = strings[document.documentElement.lang === 'th' ? 'th' : 'en'];
-  const $ = role => panel.querySelector(`[data-grade="${role}"]`);
-  const file=$('pdf'), preview=$('preview'), tbody=$('rows'), status=$('status'), error=$('error'),
-    teacher=$('teacher'), student=$('student'), id=$('id'), dialog=$('dialog'), confirm=$('confirm'),
-    add=$('add'), start=$('start'), end=$('end'), warning=$('warning'), warningList=$('warning-list');
-  let records = new Map(), closeTimer = 0, generation = 0;
-  const say = message => { status.textContent=message; };
-  function hideResult() {
-    clearTimeout(closeTimer);
-    if (dialog.open) { if (typeof dialog.close === 'function') dialog.close(); else dialog.removeAttribute('open'); }
-    $('result-name').textContent=''; $('result-id').textContent=''; $('result-grade').textContent='';
-    id.value=''; error.textContent='';
-  }
-  function reset() {
-    generation++; hideResult(); records.clear(); tbody.replaceChildren(); warningList.replaceChildren();
-    warning.hidden=true; preview.hidden=true; teacher.hidden=false; student.hidden=true; end.hidden=true;
-    file.value=''; confirm.checked=false; start.disabled=true; say(tr.closed);
-  }
-  function makeRow(record={id:'',name:'',grade:''}) {
-    const row=document.createElement('tr');
-    for (const key of ['id','name','grade']) {
-      const cell=document.createElement('td'), input=document.createElement('input');
-      input.type='text'; input.value=record[key]; input.autocomplete='off'; input.spellcheck=false;
-      input.setAttribute('aria-label',tr[key]); input.dataset.column=key;
-      if(key==='id') {input.inputMode='numeric';input.maxLength=15;}
-      else if(key==='grade') {input.maxLength=8;}
-      else input.maxLength=180;
-      input.addEventListener('input',()=>{confirm.checked=false;start.disabled=true;});
-      cell.append(input); row.append(cell);
-    }
-    const cell=document.createElement('td'), button=document.createElement('button');
-    button.type='button'; button.className='grade-remove'; button.textContent=tr.remove;
-    button.addEventListener('click',()=>{row.remove();confirm.checked=false;start.disabled=true;});
-    cell.append(button);row.append(cell);tbody.append(row);
-  }
-  function renderPreview(data) {
-    tbody.replaceChildren(); warningList.replaceChildren(); confirm.checked=false;start.disabled=true;
-    for(const record of data.records) makeRow(record);
-    for(const line of data.warnings) {const li=document.createElement('li');li.textContent=line;warningList.append(li);}
-    warning.hidden=!data.warnings.length;
-    $('warning-title').textContent=tr.warnings(data.warnings.length);
-    preview.hidden=false; say(data.records.length ? tr.rows(data.records.length) : tr.empty);
-  }
-  file.addEventListener('change', async()=>{
-    const request=++generation, selected=file.files?.[0];
-    if (!selected) return;
-    say(tr.preparing); preview.hidden=true; tbody.replaceChildren(); start.disabled=true;
-    file.disabled=true;
-    try { const data=await readGradePDF(selected); if(request===generation) renderPreview(data); }
-    catch { if(request===generation){renderPreview({records:[],warnings:[]});say(tr.file);} }
-    finally {file.disabled=false;file.value='';}
-  });
-  add.addEventListener('click',()=>{preview.hidden=false;makeRow();confirm.checked=false;start.disabled=true;});
-  confirm.addEventListener('change',()=>{start.disabled=!confirm.checked;});
-  start.addEventListener('click',()=>{
-    if (!confirm.checked) {say(tr.confirm);return;}
-    const next=new Map();
-    for(const row of tbody.rows){
-      const fields=Object.fromEntries([...row.querySelectorAll('[data-column]')].map(el=>[el.dataset.column,clean(el.value)]));
-      const studentID=normalizeID(fields.id), grade=String(fields.grade).toUpperCase(),name=fields.name;
-      if(!/^\d{6,15}$/.test(studentID)||!name||!gradePattern.test(grade)||next.has(studentID)){say(tr.invalid);return;}
-      next.set(studentID,{id:studentID,name,grade});
-    }
-    if(!next.size){say(tr.empty);return;}
-    records=next; tbody.replaceChildren();warningList.replaceChildren(); warning.hidden=true;
-    teacher.hidden=true; preview.hidden=true; student.hidden=false; end.hidden=false; file.value='';
-    say(tr.live(records.size)); id.focus();
-  });
-  $('form').addEventListener('submit',event=>{
-    event.preventDefault(); error.textContent='';
-    const key=normalizeID(id.value), record=records.get(key); id.value='';
-    if(!record){error.textContent=tr.notFound;id.focus();return;}
-    $('result-name').textContent=record.name;$('result-id').textContent=record.id;$('result-grade').textContent=record.grade;
-    if(typeof dialog.showModal==='function') dialog.showModal(); else dialog.setAttribute('open','');
-    closeTimer=setTimeout(hideResult,20000);
-  });
-  $('close').addEventListener('click',()=>{hideResult();id.focus();});
-  dialog.addEventListener('close',()=>{clearTimeout(closeTimer);$('result-name').textContent='';$('result-id').textContent='';$('result-grade').textContent='';id.value='';if(!student.hidden)id.focus();});
-  end.addEventListener('click',reset);
-  window.addEventListener('pagehide',reset);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)hideResult();});
-  reset();
-  setupOnlineGrade(panel);
-}
-
-if (typeof document !== 'undefined') document.querySelectorAll('[data-grade-panel]').forEach(setup);
+if (typeof document !== 'undefined') document.querySelectorAll('[data-grade-panel]').forEach(setupOnlineGrade);
