@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-27",
   "fiscalYear": 2570,
   "records": [
     {
@@ -648,9 +648,10 @@
       "partners": "ต้องมี Local Enterprises/OTOP/SME/ชุมชน และหนังสือความร่วมมือ",
       "notes": "",
       "sources": [
-        "https://pmua.or.th/33415/"
+        "https://pmua.or.th/33415/",
+        "https://nriis.go.th/FileUpload/AttatchFile/News/256912111730035245353.pdf"
       ],
-      "reviewedAt": "2026-12-26"
+      "reviewedAt": "2026-12-27"
     },
     {
       "id": "research-31",
@@ -679,7 +680,7 @@
       "scope": "research",
       "category": "เกษตร/สุขภาพ",
       "agency": "สวก.",
-      "title": "คืนป่า ทำยาจากพืช",
+      "title": "การจัดการความรู้และบูรณาการยุทธศาสตร์ ววน. ภายใต้ความร่วมมือภาคีเครือข่าย: กรณีศึกษาโครงการคืนป่า ทำยาจากพืช",
       "opens": "15 ธ.ค. 2569",
       "closes": "15 ม.ค. 2570 23:59",
       "endorsement": "ตามประกาศ",
@@ -692,9 +693,13 @@
       "notes": "",
       "sources": [
         "https://nriis.go.th/home/news/12347/",
-        "https://www.arda.or.th/detail/8165"
+        "https://nriis.go.th/FileUpload/AttatchFile/News/256912171008243215236.pdf"
       ],
-      "reviewedAt": "2026-12-26"
+      "reviewedAt": "2026-12-27",
+      "en": {
+        "title": "Research strategy integration through partnerships: Forest restoration and plant-based medicines",
+        "statusDetail": "Open per the official ARDA notice. Submit through NRIIS."
+      }
     },
     {
       "id": "research-33",
@@ -790,7 +795,7 @@
       "agency": "บพค.",
       "title": "Thai–Australia CSIRO (ARIAM)",
       "opens": "1 ธ.ค. 2569 09:00",
-      "closes": "8 ม.ค. 2570 14:00",
+      "closes": "8 ม.ค. 2570 14:00 ICT / 18:00 AEDT",
       "endorsement": "8 ม.ค. 2570 14:00",
       "expected": "เม.ย. 2570",
       "status": "open",
@@ -801,9 +806,10 @@
       "notes": "",
       "sources": [
         "https://pmu-hr.or.th/portfolio/pmub-csiro-callproposal-2570/",
+        "https://nriis.go.th/home/news/12334/",
         "https://nriis.go.th/FileUpload/AttatchFile/News/256911302349107173867.pdf"
       ],
-      "reviewedAt": "2026-12-26"
+      "reviewedAt": "2026-12-27"
     },
     {
       "id": "research-38",
@@ -1466,6 +1472,429 @@
         "eligibility": "Eligible Thai individuals aged 20+ or specified Thai legal entities, excluding publicly funded government organizations; see notice.",
         "notes": "The notice excludes theses and research; classified as sector-specific support."
       }
+    },
+    {
+      "id": "related-depa-digital-content-2570-r1",
+      "scope": "related",
+      "fiscalYear": 2570,
+      "fundingType": "innovation",
+      "category": "ธุรกิจนวัตกรรม",
+      "agency": "depa",
+      "title": "ทุนกิจกรรมส่งเสริมและจับคู่ธุรกิจดิจิทัลคอนเทนต์ รอบ 1",
+      "round": "รอบ 1",
+      "opens": "15 ธ.ค. 2569",
+      "closes": "31 ธ.ค. 2569",
+      "endorsement": "ไม่พบวันรับรองต้นสังกัดแยก",
+      "expected": "ภายใน ก.พ. 2570",
+      "budget": "สูงสุด 1,000,000 บาทต่อโครงการ",
+      "status": "open",
+      "statusDetail": "เปิดรับตามประกาศ",
+      "eligibility": "นิติบุคคลตามประกาศ เช่น องค์การเอกชน SME และสถาบันการศึกษาของรัฐหรือเอกชน",
+      "privateSector": "สมัครได้ทั้งภาคการศึกษาและเอกชนตามเกณฑ์",
+      "partners": "ตามประเภทกิจกรรมในประกาศ",
+      "notes": "สนับสนุนกิจกรรมและการจับคู่ธุรกิจในอุตสาหกรรมดิจิทัลคอนเทนต์",
+      "sources": [
+        "https://depa.or.th/th/article-view/70-00391",
+        "https://depa.or.th/storage/app/media/file/AN-70-00391.pdf"
+      ],
+      "reviewedAt": "2026-12-27",
+      "en": {
+        "category": "Innovation business",
+        "agency": "depa",
+        "title": "Digital content promotion and business matchmaking — Round 1",
+        "round": "Round 1",
+        "opens": "15 December 2026",
+        "closes": "31 December 2026",
+        "endorsement": "No separate institutional endorsement deadline found.",
+        "expected": "By February 2027",
+        "budget": "Up to THB 1,000,000 per project.",
+        "statusDetail": "Open per the call.",
+        "eligibility": "Eligible entities include private organizations, SMEs and public or private educational institutions.",
+        "privateSector": "Educational institutions and private entities may qualify.",
+        "partners": "Per activity and call terms.",
+        "notes": "Supports events and business matching in the digital content industry."
+      }
+    },
+    {
+      "id": "related-depa-digital-content-2570-r2",
+      "scope": "related",
+      "fiscalYear": 2570,
+      "fundingType": "innovation",
+      "category": "ธุรกิจนวัตกรรม",
+      "agency": "depa",
+      "title": "ทุนกิจกรรมส่งเสริมและจับคู่ธุรกิจดิจิทัลคอนเทนต์ รอบ 2",
+      "round": "รอบ 2",
+      "opens": "1 ม.ค. 2570",
+      "closes": "31 ม.ค. 2570",
+      "endorsement": "ไม่พบวันรับรองต้นสังกัดแยก",
+      "expected": "ภายใน มี.ค. 2570",
+      "budget": "สูงสุด 1,000,000 บาทต่อโครงการ",
+      "status": "upcoming",
+      "statusDetail": "รอบถัดไปตามประกาศ",
+      "eligibility": "นิติบุคคลตามประกาศ เช่น องค์การเอกชน SME และสถาบันการศึกษาของรัฐหรือเอกชน",
+      "privateSector": "สมัครได้ทั้งภาคการศึกษาและเอกชนตามเกณฑ์",
+      "partners": "ตามประเภทกิจกรรมในประกาศ",
+      "notes": "สนับสนุนกิจกรรมและการจับคู่ธุรกิจในอุตสาหกรรมดิจิทัลคอนเทนต์",
+      "sources": [
+        "https://depa.or.th/th/article-view/70-00391",
+        "https://depa.or.th/storage/app/media/file/AN-70-00391.pdf"
+      ],
+      "reviewedAt": "2026-12-27",
+      "en": {
+        "category": "Innovation business",
+        "agency": "depa",
+        "title": "Digital content promotion and business matchmaking — Round 2",
+        "round": "Round 2",
+        "opens": "1 January 2027",
+        "closes": "31 January 2027",
+        "endorsement": "No separate institutional endorsement deadline found.",
+        "expected": "By March 2027",
+        "budget": "Up to THB 1,000,000 per project.",
+        "statusDetail": "Upcoming round per the call.",
+        "eligibility": "Eligible entities include private organizations, SMEs and public or private educational institutions.",
+        "privateSector": "Educational institutions and private entities may qualify.",
+        "partners": "Per activity and call terms.",
+        "notes": "Supports events and business matching in the digital content industry."
+      }
+    },
+    {
+      "id": "related-depa-digital-content-2570-r3",
+      "scope": "related",
+      "fiscalYear": 2570,
+      "fundingType": "innovation",
+      "category": "ธุรกิจนวัตกรรม",
+      "agency": "depa",
+      "title": "ทุนกิจกรรมส่งเสริมและจับคู่ธุรกิจดิจิทัลคอนเทนต์ รอบ 3",
+      "round": "รอบ 3",
+      "opens": "1 ก.พ. 2570",
+      "closes": "28 ก.พ. 2570",
+      "endorsement": "ไม่พบวันรับรองต้นสังกัดแยก",
+      "expected": "ภายใน เม.ย. 2570",
+      "budget": "สูงสุด 1,000,000 บาทต่อโครงการ",
+      "status": "upcoming",
+      "statusDetail": "รอบถัดไปตามประกาศ",
+      "eligibility": "นิติบุคคลตามประกาศ เช่น องค์การเอกชน SME และสถาบันการศึกษาของรัฐหรือเอกชน",
+      "privateSector": "สมัครได้ทั้งภาคการศึกษาและเอกชนตามเกณฑ์",
+      "partners": "ตามประเภทกิจกรรมในประกาศ",
+      "notes": "สนับสนุนกิจกรรมและการจับคู่ธุรกิจในอุตสาหกรรมดิจิทัลคอนเทนต์",
+      "sources": [
+        "https://depa.or.th/th/article-view/70-00391",
+        "https://depa.or.th/storage/app/media/file/AN-70-00391.pdf"
+      ],
+      "reviewedAt": "2026-12-27",
+      "en": {
+        "category": "Innovation business",
+        "agency": "depa",
+        "title": "Digital content promotion and business matchmaking — Round 3",
+        "round": "Round 3",
+        "opens": "1 February 2027",
+        "closes": "28 February 2027",
+        "endorsement": "No separate institutional endorsement deadline found.",
+        "expected": "By April 2027",
+        "budget": "Up to THB 1,000,000 per project.",
+        "statusDetail": "Upcoming round per the call.",
+        "eligibility": "Eligible entities include private organizations, SMEs and public or private educational institutions.",
+        "privateSector": "Educational institutions and private entities may qualify.",
+        "partners": "Per activity and call terms.",
+        "notes": "Supports events and business matching in the digital content industry."
+      }
+    },
+    {
+      "id": "related-depa-digital-content-2570-r4",
+      "scope": "related",
+      "fiscalYear": 2570,
+      "fundingType": "innovation",
+      "category": "ธุรกิจนวัตกรรม",
+      "agency": "depa",
+      "title": "ทุนกิจกรรมส่งเสริมและจับคู่ธุรกิจดิจิทัลคอนเทนต์ รอบ 4",
+      "round": "รอบ 4",
+      "opens": "1 มี.ค. 2570",
+      "closes": "31 มี.ค. 2570",
+      "endorsement": "ไม่พบวันรับรองต้นสังกัดแยก",
+      "expected": "ภายใน พ.ค. 2570",
+      "budget": "สูงสุด 1,000,000 บาทต่อโครงการ",
+      "status": "upcoming",
+      "statusDetail": "รอบถัดไปตามประกาศ",
+      "eligibility": "นิติบุคคลตามประกาศ เช่น องค์การเอกชน SME และสถาบันการศึกษาของรัฐหรือเอกชน",
+      "privateSector": "สมัครได้ทั้งภาคการศึกษาและเอกชนตามเกณฑ์",
+      "partners": "ตามประเภทกิจกรรมในประกาศ",
+      "notes": "สนับสนุนกิจกรรมและการจับคู่ธุรกิจในอุตสาหกรรมดิจิทัลคอนเทนต์",
+      "sources": [
+        "https://depa.or.th/th/article-view/70-00391",
+        "https://depa.or.th/storage/app/media/file/AN-70-00391.pdf"
+      ],
+      "reviewedAt": "2026-12-27",
+      "en": {
+        "category": "Innovation business",
+        "agency": "depa",
+        "title": "Digital content promotion and business matchmaking — Round 4",
+        "round": "Round 4",
+        "opens": "1 March 2027",
+        "closes": "31 March 2027",
+        "endorsement": "No separate institutional endorsement deadline found.",
+        "expected": "By May 2027",
+        "budget": "Up to THB 1,000,000 per project.",
+        "statusDetail": "Upcoming round per the call.",
+        "eligibility": "Eligible entities include private organizations, SMEs and public or private educational institutions.",
+        "privateSector": "Educational institutions and private entities may qualify.",
+        "partners": "Per activity and call terms.",
+        "notes": "Supports events and business matching in the digital content industry."
+      }
+    },
+    {
+      "id": "related-depa-digital-content-2570-r5",
+      "scope": "related",
+      "fiscalYear": 2570,
+      "fundingType": "innovation",
+      "category": "ธุรกิจนวัตกรรม",
+      "agency": "depa",
+      "title": "ทุนกิจกรรมส่งเสริมและจับคู่ธุรกิจดิจิทัลคอนเทนต์ รอบ 5",
+      "round": "รอบ 5",
+      "opens": "1 เม.ย. 2570",
+      "closes": "30 เม.ย. 2570",
+      "endorsement": "ไม่พบวันรับรองต้นสังกัดแยก",
+      "expected": "ภายใน มิ.ย. 2570",
+      "budget": "สูงสุด 1,000,000 บาทต่อโครงการ",
+      "status": "upcoming",
+      "statusDetail": "รอบถัดไปตามประกาศ",
+      "eligibility": "นิติบุคคลตามประกาศ เช่น องค์การเอกชน SME และสถาบันการศึกษาของรัฐหรือเอกชน",
+      "privateSector": "สมัครได้ทั้งภาคการศึกษาและเอกชนตามเกณฑ์",
+      "partners": "ตามประเภทกิจกรรมในประกาศ",
+      "notes": "สนับสนุนกิจกรรมและการจับคู่ธุรกิจในอุตสาหกรรมดิจิทัลคอนเทนต์",
+      "sources": [
+        "https://depa.or.th/th/article-view/70-00391",
+        "https://depa.or.th/storage/app/media/file/AN-70-00391.pdf"
+      ],
+      "reviewedAt": "2026-12-27",
+      "en": {
+        "category": "Innovation business",
+        "agency": "depa",
+        "title": "Digital content promotion and business matchmaking — Round 5",
+        "round": "Round 5",
+        "opens": "1 April 2027",
+        "closes": "30 April 2027",
+        "endorsement": "No separate institutional endorsement deadline found.",
+        "expected": "By June 2027",
+        "budget": "Up to THB 1,000,000 per project.",
+        "statusDetail": "Upcoming round per the call.",
+        "eligibility": "Eligible entities include private organizations, SMEs and public or private educational institutions.",
+        "privateSector": "Educational institutions and private entities may qualify.",
+        "partners": "Per activity and call terms.",
+        "notes": "Supports events and business matching in the digital content industry."
+      }
+    },
+    {
+      "id": "related-depa-digital-content-2570-r6",
+      "scope": "related",
+      "fiscalYear": 2570,
+      "fundingType": "innovation",
+      "category": "ธุรกิจนวัตกรรม",
+      "agency": "depa",
+      "title": "ทุนกิจกรรมส่งเสริมและจับคู่ธุรกิจดิจิทัลคอนเทนต์ รอบ 6",
+      "round": "รอบ 6",
+      "opens": "1 พ.ค. 2570",
+      "closes": "31 พ.ค. 2570",
+      "endorsement": "ไม่พบวันรับรองต้นสังกัดแยก",
+      "expected": "ภายใน ก.ค. 2570",
+      "budget": "สูงสุด 1,000,000 บาทต่อโครงการ",
+      "status": "upcoming",
+      "statusDetail": "รอบถัดไปตามประกาศ",
+      "eligibility": "นิติบุคคลตามประกาศ เช่น องค์การเอกชน SME และสถาบันการศึกษาของรัฐหรือเอกชน",
+      "privateSector": "สมัครได้ทั้งภาคการศึกษาและเอกชนตามเกณฑ์",
+      "partners": "ตามประเภทกิจกรรมในประกาศ",
+      "notes": "สนับสนุนกิจกรรมและการจับคู่ธุรกิจในอุตสาหกรรมดิจิทัลคอนเทนต์",
+      "sources": [
+        "https://depa.or.th/th/article-view/70-00391",
+        "https://depa.or.th/storage/app/media/file/AN-70-00391.pdf"
+      ],
+      "reviewedAt": "2026-12-27",
+      "en": {
+        "category": "Innovation business",
+        "agency": "depa",
+        "title": "Digital content promotion and business matchmaking — Round 6",
+        "round": "Round 6",
+        "opens": "1 May 2027",
+        "closes": "31 May 2027",
+        "endorsement": "No separate institutional endorsement deadline found.",
+        "expected": "By July 2027",
+        "budget": "Up to THB 1,000,000 per project.",
+        "statusDetail": "Upcoming round per the call.",
+        "eligibility": "Eligible entities include private organizations, SMEs and public or private educational institutions.",
+        "privateSector": "Educational institutions and private entities may qualify.",
+        "partners": "Per activity and call terms.",
+        "notes": "Supports events and business matching in the digital content industry."
+      }
+    },
+    {
+      "id": "related-depa-digital-content-2570-r7",
+      "scope": "related",
+      "fiscalYear": 2570,
+      "fundingType": "innovation",
+      "category": "ธุรกิจนวัตกรรม",
+      "agency": "depa",
+      "title": "ทุนกิจกรรมส่งเสริมและจับคู่ธุรกิจดิจิทัลคอนเทนต์ รอบ 7",
+      "round": "รอบ 7",
+      "opens": "1 มิ.ย. 2570",
+      "closes": "30 มิ.ย. 2570",
+      "endorsement": "ไม่พบวันรับรองต้นสังกัดแยก",
+      "expected": "ภายใน ส.ค. 2570",
+      "budget": "สูงสุด 1,000,000 บาทต่อโครงการ",
+      "status": "upcoming",
+      "statusDetail": "รอบถัดไปตามประกาศ",
+      "eligibility": "นิติบุคคลตามประกาศ เช่น องค์การเอกชน SME และสถาบันการศึกษาของรัฐหรือเอกชน",
+      "privateSector": "สมัครได้ทั้งภาคการศึกษาและเอกชนตามเกณฑ์",
+      "partners": "ตามประเภทกิจกรรมในประกาศ",
+      "notes": "สนับสนุนกิจกรรมและการจับคู่ธุรกิจในอุตสาหกรรมดิจิทัลคอนเทนต์",
+      "sources": [
+        "https://depa.or.th/th/article-view/70-00391",
+        "https://depa.or.th/storage/app/media/file/AN-70-00391.pdf"
+      ],
+      "reviewedAt": "2026-12-27",
+      "en": {
+        "category": "Innovation business",
+        "agency": "depa",
+        "title": "Digital content promotion and business matchmaking — Round 7",
+        "round": "Round 7",
+        "opens": "1 June 2027",
+        "closes": "30 June 2027",
+        "endorsement": "No separate institutional endorsement deadline found.",
+        "expected": "By August 2027",
+        "budget": "Up to THB 1,000,000 per project.",
+        "statusDetail": "Upcoming round per the call.",
+        "eligibility": "Eligible entities include private organizations, SMEs and public or private educational institutions.",
+        "privateSector": "Educational institutions and private entities may qualify.",
+        "partners": "Per activity and call terms.",
+        "notes": "Supports events and business matching in the digital content industry."
+      }
+    },
+    {
+      "id": "related-depa-ai-professional-2570-r1",
+      "scope": "related",
+      "fiscalYear": 2570,
+      "fundingType": "researcher",
+      "category": "พัฒนาบุคลากร",
+      "agency": "depa",
+      "title": "AI Professional — ทุนพัฒนาทักษะ AI และหุ่นยนต์ รอบ 1",
+      "round": "รอบ 1",
+      "opens": "1 ธ.ค. 2569",
+      "closes": "30 ธ.ค. 2569",
+      "endorsement": "ไม่พบวันรับรองต้นสังกัดแยก",
+      "expected": "ภายใน ก.พ. 2570",
+      "budget": "ไม่เกิน 22,000 บาทต่อผู้เข้าอบรม และไม่เกิน 70% ของค่าใช้จ่ายต่อราย รวมสูงสุด 6,490,000 บาท",
+      "status": "open",
+      "statusDetail": "เปิดรับตามประกาศ",
+      "eligibility": "หน่วยงานรัฐ สถาบันการศึกษา องค์การเอกชน SME และสตาร์ตอัปตามเกณฑ์ จัดหลักสูตร Digital Skill Roadmap สำหรับ ปวส. หรือปริญญาตรีปี 3–4",
+      "privateSector": "นิติบุคคลรัฐและเอกชนสมัครได้ตามประกาศ",
+      "partners": "ตรวจตามประเภทหลักสูตร",
+      "notes": "ระยะเวลาดำเนินโครงการสูงสุด 12 เดือน",
+      "sources": [
+        "https://depa.or.th/th/article-view/70-00311",
+        "https://depa.or.th/storage/app/media/file/AN_70-00311.pdf",
+        "https://lin.ee/c71YR14"
+      ],
+      "reviewedAt": "2026-12-27",
+      "en": {
+        "category": "Skills development",
+        "agency": "depa",
+        "title": "AI Professional — AI and robotics skills grant, Round 1",
+        "round": "Round 1",
+        "opens": "1 December 2026",
+        "closes": "30 December 2026",
+        "endorsement": "No separate institutional endorsement deadline found.",
+        "expected": "By February 2027",
+        "budget": "Up to THB 22,000 and 70% of costs per trainee, total ceiling THB 6,490,000.",
+        "statusDetail": "Open per the call.",
+        "eligibility": "Eligible public and private entities delivering registered Digital Skill Roadmap courses for higher vocational or third- and fourth-year undergraduate students.",
+        "privateSector": "Public and private entities may qualify.",
+        "partners": "See course requirements.",
+        "notes": "Maximum term is 12 months."
+      }
+    },
+    {
+      "id": "related-depa-ai-professional-2570-r2",
+      "scope": "related",
+      "fiscalYear": 2570,
+      "fundingType": "researcher",
+      "category": "พัฒนาบุคลากร",
+      "agency": "depa",
+      "title": "AI Professional — ทุนพัฒนาทักษะ AI และหุ่นยนต์ รอบ 2",
+      "round": "รอบ 2",
+      "opens": "4 ม.ค. 2570 (มีเงื่อนไข)",
+      "closes": "19 ก.พ. 2570",
+      "endorsement": "ไม่พบวันรับรองต้นสังกัดแยก",
+      "expected": "ภายใน มี.ค. 2570",
+      "budget": "ไม่เกิน 22,000 บาทต่อผู้เข้าอบรม และไม่เกิน 70% ของค่าใช้จ่ายต่อราย รวมสูงสุด 6,490,000 บาท",
+      "status": "upcoming",
+      "statusDetail": "รอบถัดไปตามประกาศ",
+      "eligibility": "หน่วยงานรัฐ สถาบันการศึกษา องค์การเอกชน SME และสตาร์ตอัปตามเกณฑ์ จัดหลักสูตร Digital Skill Roadmap สำหรับ ปวส. หรือปริญญาตรีปี 3–4",
+      "privateSector": "นิติบุคคลรัฐและเอกชนสมัครได้ตามประกาศ",
+      "partners": "ตรวจตามประเภทหลักสูตร",
+      "notes": "depa สงวนสิทธิ์งดรอบถัดไปหากมีผู้ผ่านรอบแรก",
+      "sources": [
+        "https://depa.or.th/th/article-view/70-00311",
+        "https://depa.or.th/storage/app/media/file/AN_70-00311.pdf",
+        "https://lin.ee/c71YR14"
+      ],
+      "reviewedAt": "2026-12-27",
+      "en": {
+        "category": "Skills development",
+        "agency": "depa",
+        "title": "AI Professional — AI and robotics skills grant, Round 2",
+        "round": "Round 2",
+        "opens": "4 January 2027 (conditional)",
+        "closes": "19 February 2027",
+        "endorsement": "No separate institutional endorsement deadline found.",
+        "expected": "By March 2027",
+        "budget": "Up to THB 22,000 and 70% of costs per trainee, total ceiling THB 6,490,000.",
+        "statusDetail": "Upcoming round per the call.",
+        "eligibility": "Eligible public and private entities delivering registered Digital Skill Roadmap courses for higher vocational or third- and fourth-year undergraduate students.",
+        "privateSector": "Public and private entities may qualify.",
+        "partners": "See course requirements.",
+        "notes": "depa may cancel later rounds if an applicant qualifies in Round 1."
+      }
+    },
+    {
+      "id": "related-le-studium-visiting-researcher-2027",
+      "scope": "related",
+      "fiscalYear": null,
+      "fundingType": "researcher",
+      "category": "พัฒนานักวิจัยนานาชาติ",
+      "agency": "LE STUDIUM",
+      "title": "Smart Loire Valley 2027 — Visiting Researcher Award",
+      "round": "รุ่นปี 2027",
+      "opens": "3 พ.ย. 2569",
+      "closes": "2 ก.พ. 2570 17:00 CET (23:00 ICT)",
+      "endorsement": "ไม่พบวันรับรองต้นสังกัดแยก",
+      "expected": "ภายใน 5 สัปดาห์หลังประชุมคณะกรรมการ พ.ค. 2570",
+      "budget": "ค่าเดินทางและที่พักตามเกณฑ์ ต้องมีเงินเดือนเดิมหรือทรัพยากรส่วนบุคคล",
+      "status": "open",
+      "statusDetail": "เปิดรับตามประกาศ",
+      "eligibility": "นักวิจัยมีประสบการณ์ทุกสาขาที่มีคุณสมบัติตามเกณฑ์เคลื่อนย้ายระหว่างประเทศ ไปทำงานวิจัย 3–12 เดือน",
+      "privateSector": "ไม่พบข้อบังคับเอกชน",
+      "partners": "ต้องได้รับการตอบรับเบื้องต้นจากหน่วยงานเจ้าภาพใน Centre-Val de Loire",
+      "notes": "นักวิจัยในไทยสมัครได้ภายใต้เกณฑ์เคลื่อนย้าย",
+      "sources": [
+        "https://www.lestudium-ias.com/programmes/smart-loire-valley-programme/studium-visiting-researcher",
+        "https://www.lestudium-ias.com/sites/default/files/media/document/2026-11/Guidelines_SmartLoireValleyProgramme_Campaign_2027.pdf",
+        "https://www.lestudium-ias.com/apply"
+      ],
+      "reviewedAt": "2026-12-27",
+      "en": {
+        "category": "International researcher development",
+        "agency": "LE STUDIUM",
+        "title": "Smart Loire Valley 2027 — Visiting Researcher Award",
+        "round": "2027 edition",
+        "opens": "3 November 2026",
+        "closes": "2 February 2027, 17:00 CET (23:00 ICT)",
+        "endorsement": "No separate institutional endorsement deadline found.",
+        "expected": "Within five weeks after the May 2027 committee meeting.",
+        "budget": "Travel support and housing. Home salary or personal resources required.",
+        "statusDetail": "Open per the call.",
+        "eligibility": "Experienced researchers in all disciplines who meet mobility rules, for a 3–12 month research stay.",
+        "privateSector": "No private-sector requirement identified.",
+        "partners": "Preliminary acceptance from a Centre-Val de Loire host.",
+        "notes": "Researchers based in Thailand may qualify under the mobility rules."
+      }
     }
   ],
   "internalRecords": [
@@ -2011,20 +2440,21 @@
     "unavailable": true
   },
   "externalReview": {
-    "date": "2026-12-26",
-    "scope": "Targeted poster check and e-ASIA calls; older records retain prior review dates.",
+    "date": "2026-12-27",
+    "scope": "Screened existing entries for dates and status; selected source checks across open calls, results and poster entries. Older records retain their individual reviewedAt dates.",
     "poster": {
       "duplicates": [
         1,
         2,
-        4
+        4,
+        9
       ],
-      "newVerified": [
+      "existingRelated": [
         5,
         8,
-        9,
         12
       ],
+      "newVerified": [],
       "pendingOriginal": [
         3,
         6,
@@ -2032,9 +2462,9 @@
         10,
         11
       ],
-      "notes": "NIA and depa official listings confirm calls; original deadline details remain unverified. ARDA training page and ORSEA official site returned no readable program detail. Culture calls #3/#10 not verified for exact scope and year."
+      "notes": "Poster #8 is an award. TGO relays a 12 February deadline; depa original unavailable. #11 secondary listings conflict on 4 vs 9 awards; original terms pending."
     },
-    "newCount": 6,
-    "statusChanged": 1
+    "newCount": 10,
+    "statusChanged": 0
   }
 }
