@@ -93,7 +93,7 @@ function setupOnlineGrade(panel) {
     note:'กรอกรหัสนักศึกษา 10 หลักเพื่อตรวจสอบเกรดออนไลน์ ไม่ต้องล็อกอิน',
     id:'รหัสนักศึกษา', check:'ตรวจเกรด', title:'ผลการเรียน', grade:'เกรด',
     name:'ชื่อ–นามสกุล', close:'ปิด', expires:'หน้าต่างจะปิดอัตโนมัติใน 20 วินาที',
-    invalid:'กรุณากรอกรหัสนักศึกษาให้ครบ 10 หลัก', wait:'กำลังค้นเกรด…',
+    invalid:'กรุณากรอกรหัสนักศึกษาให้ครบ 10 หลัก', wrong:'กรอกผิดแล้ว', retry:'กรุณาตรวจสอบรหัสนักศึกษาแล้วกรอกใหม่', wait:'กำลังค้นเกรด…',
     unpublished:'ยังไม่ได้ประกาศเกรดรายวิชานี้', notfound:'ไม่พบรหัสนักศึกษา',
     review:'ข้อมูลยังไม่พร้อม กรุณาติดต่ออาจารย์', busy:'ระบบกำลังทำงาน กรุณาลองอีกครั้ง',
     error:'ไม่สามารถค้นข้อมูลได้ กรุณาลองอีกครั้ง'
@@ -101,7 +101,7 @@ function setupOnlineGrade(panel) {
     note:'Enter your 10-digit student ID to check your grade online. No sign-in required.',
     id:'Student ID', check:'Check grade', title:'Your grade', grade:'Grade',
     name:'Student name', close:'Close', expires:'This window closes automatically after 20 seconds.',
-    invalid:'Enter a valid 10-digit student ID.', wait:'Checking grade…',
+    invalid:'Enter a valid 10-digit student ID.', wrong:'Incorrect student ID', retry:'Please check your student ID and try again.', wait:'Checking grade…',
     unpublished:'Grades have not been announced for this course.', notfound:'Student ID not found.',
     review:'Grades are not ready. Please contact the instructor.', busy:'Please try again shortly.',
     error:'Lookup unavailable. Please try again.'
@@ -125,6 +125,21 @@ function setupOnlineGrade(panel) {
   const ttl = document.createElement('p'); ttl.className='grade-popup-note'; ttl.textContent=tr.expires;
   const close = document.createElement('button'); close.type='button'; close.textContent=tr.close;
   dialog.append(title,grade,fields,ttl,close);
+  const wrongDialog=document.createElement('dialog');
+  wrongDialog.className='grade-result grade-incorrect-result';
+  wrongDialog.setAttribute('aria-label',tr.wrong);
+  wrongDialog.style.cssText='width:400px;height:auto;min-height:210px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:24px;gap:12px';
+  const wrongTitle=document.createElement('h3');wrongTitle.textContent=tr.wrong;
+  wrongTitle.style.cssText='font-size:clamp(24px,6vw,36px);color:#a61b29;margin:0';
+  const wrongMessage=document.createElement('p');wrongMessage.textContent=tr.retry;
+  wrongMessage.style.cssText='font-size:16px;margin:0 0 8px;color:#52677b';
+  const wrongClose=document.createElement('button');wrongClose.type='button';wrongClose.textContent=tr.close;
+  wrongDialog.append(wrongTitle,wrongMessage,wrongClose);
+  const hideWrong=()=>{if(wrongDialog.open){if(typeof wrongDialog.close==='function')wrongDialog.close();else wrongDialog.removeAttribute('open');}};
+  const focusID=()=>{if(!document.hidden){input.focus();input.select();}};
+  const showWrong=()=>{status.textContent='';if(!wrongDialog.open){if(typeof wrongDialog.showModal==='function')wrongDialog.showModal();else wrongDialog.setAttribute('open','');}};
+  wrongClose.addEventListener('click',()=>{hideWrong();focusID();});
+  wrongDialog.addEventListener('close',focusID);
   let timer=0, active=null, generation=0;
   const clear=()=>{clearTimeout(timer);grade.textContent='';name.textContent='';studentId.textContent='';};
   const hide=()=>{if(dialog.open){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');}clear();};
@@ -133,7 +148,7 @@ function setupOnlineGrade(panel) {
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     const id=normalizeID(input.value);
-    if(!/^\d{10}$/.test(id)){status.textContent=tr.invalid;input.focus();return;}
+    if(!/^\d{10}$/.test(id)){hide();showWrong();return;}
     hide(); const request=++generation; input.value=''; submit.disabled=true; status.textContent=tr.wait;
     const controller=new AbortController();active=controller;
     const deadline=setTimeout(()=>controller.abort(),45000);
@@ -142,18 +157,18 @@ function setupOnlineGrade(panel) {
       if(!response.ok)throw new Error('lookup');
       const data=await response.json();
       if(request!==generation)return;
-      if(data.status!=='ok'){status.textContent=tr[data.status]||tr.error;return;}
+      if(data.status!=='ok'){if(data.status==='notfound'||data.status==='invalid')showWrong();else status.textContent=tr[data.status]||tr.error;return;}
       if(data.id!==id||typeof data.name!=='string'||typeof data.grade!=='string'||!gradePattern.test(data.grade))throw new Error('invalid result');
       status.textContent='';grade.textContent=data.grade;name.textContent=data.name;studentId.textContent=data.id;
       if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
       timer=setTimeout(hide,20000);
     }catch{if(request===generation)status.textContent=tr.error;}
-    finally{clearTimeout(deadline);if(request===generation){submit.disabled=false;active=null;if(!dialog.open)input.focus();}}
+    finally{clearTimeout(deadline);if(request===generation){submit.disabled=false;active=null;if(!dialog.open&&!wrongDialog.open)input.focus();}}
   });
-  const resetOnline=()=>{generation++;if(active)active.abort();active=null;hide();input.value='';submit.disabled=false;status.textContent='';};
+  const resetOnline=()=>{generation++;if(active)active.abort();active=null;hide();hideWrong();input.value='';submit.disabled=false;status.textContent='';};
   window.addEventListener('pagehide',resetOnline);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)resetOnline();});
-  section.append(note,form,status,dialog); inner.replaceChildren(section);
+  section.append(note,form,status,dialog,wrongDialog); inner.replaceChildren(section);
 }
 
 if (typeof document !== 'undefined') document.querySelectorAll('[data-grade-panel]').forEach(setupOnlineGrade);
