@@ -70,7 +70,7 @@ class Page:
             target = self.url(self.route, code)
             current = ' aria-current="true"' if code == self.lang else ''
             langs.append(f'<a class="lang-link" data-lang-link href="{target}" lang="{code}" hreflang="{code}"{current}>{label}</a>')
-        navs = [('index.html#research',t('Research','งานวิจัย')),('contributions.html',t('Contributions','ผลงาน')),('people.html',t('People','ทีมวิจัย')),('facility.html',t('Lab Facility','เครื่องมือแล็บ')),('courses.html',t('Lecture Course','รายวิชา')),('funding.html',t('Funding','ทุนวิจัย')),('internal.html','Lab Internal'),('index.html#contact',t('Contact','ติดต่อ'))]
+        navs = [('index.html#research',t('Research','งานวิจัย')),('contributions.html',t('Contributions','ผลงาน')),('people.html',t('People','ทีมวิจัย')),('facility.html',t('Facilities','เครื่องมือแล็บ')),('courses.html',t('Courses','รายวิชา')),('funding.html',t('Funding','ทุนวิจัย')),('internal.html','Lab Internal'),('index.html#contact',t('Contact','ติดต่อ'))]
         items = []
         for path,label in navs:
             active = (self.route == path or (path.endswith('#research') and self.route.startswith('research/')) or (path=='courses.html' and self.route.startswith('courses/')))
@@ -281,7 +281,7 @@ class Page:
             listing=f'<nav class="facility-nav" aria-label="{t("Equipment categories","หมวดเครื่องมือ")}">{groups_nav}</nav>{sections}<p class="facility-note">{t("Product photographs are reference images unless identified as lab photographs. Specifications are manufacturer ratings; actual configurations and operating limits may differ.","ภาพผลิตภัณฑ์เป็นภาพอ้างอิง เว้นแต่ระบุว่าเป็นภาพจากแล็บ สเปกเป็นค่าพิกัดจากผู้ผลิต การจัดอุปกรณ์และข้อจำกัดใช้งานจริงอาจแตกต่างกัน")}</p>'
         else:
             listing=f'<div class="facility-empty"><h2>{t("Equipment directory","รายการเครื่องมือ")}</h2><p>{t("Equipment information will be added here as the directory is prepared.","จะทยอยเพิ่มข้อมูลและภาพเครื่องมือในหน้านี้")}</p></div>'
-        return f'''<div class="wrap inner-page facility-page"><div class="page-intro"><h1>{t('Lab Facility','เครื่องมือแล็บ')}</h1><p class="lede">{t('Research equipment and experimental facilities at the Multiscale Robotics Lab.','เครื่องมือวิจัยและระบบทดลองของแล็บ Multiscale Robotics')}</p></div>{listing}</div>'''
+        return f'''<div class="wrap inner-page facility-page"><div class="page-intro"><h1>{t('Facilities','เครื่องมือแล็บ')}</h1><p class="lede">{t('Research equipment and experimental facilities at the Multiscale Robotics Lab.','เครื่องมือวิจัยและระบบทดลองของแล็บ Multiscale Robotics')}</p></div>{listing}</div>'''
 
     def courses(self):
         t=self.t
@@ -289,7 +289,7 @@ class Page:
         for item in COURSES:
             href=self.url('courses/'+item['id']+'.html')
             entries.append(f'<li><a class="course-card-link" href="{e(href)}"><span lang="en">{e(item["title"])}</span>{arrow()}</a></li>')
-        return f'''<div class="wrap inner-page course-page"><div class="page-intro"><h1>{t('Lecture Course','รายวิชา')}</h1></div><ul class="course-list">{"".join(entries)}</ul></div>'''
+        return f'''<div class="wrap inner-page course-page"><div class="page-intro"><h1>{t('Courses','รายวิชา')}</h1></div><ul class="course-list">{"".join(entries)}</ul></div>'''
 
     def course(self,item):
         t=self.t
@@ -414,11 +414,11 @@ def build():
                 description=p.t('Meet the lab team at Thammasat University and explore graduate research.','รู้จักทีมวิจัยที่มหาวิทยาลัยธรรมศาสตร์ และแนวทางร่วมวิจัยระดับบัณฑิตศึกษา')
             elif route=='facility.html':
                 content=p.facility()
-                title=p.t('Lab Facility','เครื่องมือแล็บ')+' | '+SITE['name']
+                title=p.t('Facilities','เครื่องมือแล็บ')+' | '+SITE['name']
                 description=p.t('Research equipment and experimental facilities at the Multiscale Robotics Lab.','เครื่องมือวิจัยและระบบทดลองของแล็บ Multiscale Robotics')
             elif route=='courses.html':
                 content=p.courses()
-                title=p.t('Lecture Course','รายวิชา')+' | '+SITE['name']
+                title=p.t('Courses','รายวิชา')+' | '+SITE['name']
                 description=p.t('Courses in mechanics, dynamics, robotics, intelligent systems and machine learning.','รายวิชากลศาสตร์ พลศาสตร์ วิทยาการหุ่นยนต์ ระบบอัจฉริยะ และการเรียนรู้ของเครื่อง')
             elif route=='funding.html':
                 content=p.funding()
