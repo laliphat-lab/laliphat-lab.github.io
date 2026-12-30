@@ -55,7 +55,7 @@
     "link": [
       "Microswimmer experiments",
       "วิดีโอการทดลองหุ่นยนต์ว่ายน้ำ",
-      "https://sites.google.com/view/laliphatlab/upcoming-and-past-research"
+      ""
     ]
   },
   {
@@ -118,6 +118,6 @@
       ["Assistive feedback", "การสื่อสารกับผู้ใช้", "Indoor obstacle scenarios help us examine missed objects, false alerts and how easily a user can interpret each cue.", "สถานการณ์ที่มีสิ่งกีดขวางภายในอาคารช่วยให้เราตรวจสอบทั้งการพลาดวัตถุ การเตือนผิด และความเข้าใจของผู้ใช้ต่อสัญญาณแต่ละแบบ"]
     ],
     "records": ["wearable-assistive-vision"],
-    "link": ["Eye for Blinds in the lab archive", "โครงการ Eye for Blinds บนเว็บแล็บเดิม", "https://sites.google.com/view/laliphatlab/upcoming-and-past-research"]
+    "link": ["Eye for Blinds — lab contribution", "โครงการ Eye for Blinds ในคลังผลงานแล็บ", "contributions.html#wearable-assistive-vision"]
   }
 ]

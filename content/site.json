@@ -2,8 +2,8 @@
   "name": "Multiscale Robotics & Applied Edge AI Lab",
   "email": "mlalipha@engr.tu.ac.th",
   "faculty": "https://me.engr.tu.ac.th/en-staff/professor_rangsit",
-  "peopleArchive": "https://sites.google.com/view/laliphatlab/people",
-  "legacy": "https://sites.google.com/view/laliphatlab/contributions",
+  "peopleArchive": "people.html#team-roster-heading",
+  "legacy": "contributions.html",
   "graduate": "https://graduate.engr.tu.ac.th/",
   "hero": [
     "We build intelligent actuation systems that steer micro-/nanorobots for targeted therapy, teach robots to intelligently handle tasks and autonomously navigate, and bring AI to wearable devices to improve daily life.",

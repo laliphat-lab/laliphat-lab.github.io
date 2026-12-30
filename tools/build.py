@@ -20,7 +20,6 @@ BY_ID = {r['id']: r for r in RECORDS}
 TYPES = {'journal': ('Journal articles', 'บทความวารสาร'), 'conference': ('Conferences', 'งานประชุมวิชาการ'), 'prototype': ('Patents & prototypes', 'สิทธิบัตรและต้นแบบ')}
 SINGULAR = {'journal': ('Journal article', 'บทความวารสาร'), 'conference': ('Conference', 'งานประชุมวิชาการ'), 'prototype': ('Patents & prototypes', 'สิทธิบัตรและต้นแบบ')}
 MAIL = 'mailto:' + SITE['email']
-LEGACY_RESEARCH = 'https://sites.google.com/view/laliphatlab/upcoming-and-past-research'
 CC = 'https://creativecommons.org/licenses/by/4.0/'
 def e(value):
     return escape(str(value), quote=True)
@@ -88,12 +87,12 @@ class Page:
         <div class="visit"><h3>{t('Visit our lab','เยี่ยมชมแล็บของเรา')}</h3><p>{t('Room 613 · 6th floor','ห้องแล็บ 613 ชั้น 6')}<br>{t('Department of Mechanical Engineering','ภาควิชาวิศวกรรมเครื่องกล')}<br>{t('Thammasat University, Rangsit Campus','มหาวิทยาลัยธรรมศาสตร์ ศูนย์รังสิต')}<br>{t('Pathum Thani, Thailand','จังหวัดปทุมธานี ประเทศไทย')}</p>
         <a href="{e(MAP_URL)}" class="map-link" target="_blank" rel="noopener noreferrer" aria-label="{t('Open the lab location in Google Maps','เปิดที่ตั้งแล็บใน Google Maps')}"><span class="map-pin" aria-hidden="true"></span>Let me navigate{arrow('out')}</a>
         {link(SITE['graduate'],t('Graduate admissions','การรับสมัครระดับบัณฑิตศึกษา'),'light-link','out')}</div></div>
-        <div class="wrap footer-base"><span lang="en">{e(SITE['name'])}</span><div>{link(self.url('people.html#credits'),t('Image credits','ที่มาของภาพ'))}{link(SITE['legacy'],t('Original lab archive','คลังผลงานเดิม'),'','out')}</div></div></footer>'''
+        <div class="wrap footer-base"><span lang="en">{e(SITE['name'])}</span><div>{link(self.url('people.html#credits'),t('Image credits','ที่มาของภาพ'))}{link(self.url(SITE['legacy']),t('Contributions','ผลงานวิจัย'),'','right')}</div></div></footer>'''
 
     def gallery(self):
         t = self.t
         labels = SITE.get('graphicalAbstractTitles',{})
-        cards_data = [{'id':r['id'],'kind':'contribution','title':labels.get(r['id'],[r['title'],r['title']]),'alt':r['graphic']['caption'],'image':r['graphic']['image'],'href':r['link'],'full_title':r['title']} for r in RECORDS if r.get('graphic')]
+        cards_data = [{'id':r['id'],'kind':'contribution','title':labels.get(r['id'],[r['title'],r['title']]),'alt':r['graphic']['caption'],'image':r['graphic']['image'],'href':r['link'] or self.url('contributions.html#'+r['id']),'full_title':r['title']} for r in RECORDS if r.get('graphic')]
         for r in SITE.get('researchConceptGallery',[]):
             cards_data.append({**r,'kind':'concept','href':self.url('research/'+r['area']+'.html')})
         if SITE.get('includeLabGalleryPhotos'):
@@ -110,9 +109,10 @@ class Page:
                 label = (t('Research concept','แนวคิดงานวิจัย') if is_concept else t('Lab photo','ภาพจริงจากแล็บ')) if not is_record else ''
                 kind_label = f'<span class="gallery-kind">{e(label)}</span>' if label else ''
                 photo = self.img(r['image'],r['alt'][self.i],cls='gallery-abstract-image',lazy=(index != 0),dims='width="760" height="500"')
-                action = t('Open research area','เปิดสาขาวิจัย') if is_concept else t('Open research source','เปิดแหล่งอ้างอิงงานวิจัย') if is_record else t('Open source','เปิดแหล่งที่มา')
+                action = t('Open research area','เปิดสาขาวิจัย') if is_concept else (t('Open research source','เปิดแหล่งอ้างอิงงานวิจัย') if r['href'].startswith('https://') else t('Open contribution details','เปิดรายละเอียดผลงาน')) if is_record else t('Open source','เปิดแหล่งที่มา')
+                card_arrow = '→' if is_record and not r['href'].startswith('https://') else '↗'
                 cards.append(f"""<a class="gallery-abstract-card gallery-kind-{e(r['kind'])}" href="{e(r['href'])}" data-{e(r['kind'])}="{e(r['id'])}" title="{e(r.get('full_title',short))}" aria-label="{e(short + ' — ' + action)}">
-                <span class="gallery-abstract-visual">{photo}{kind_label}</span><span class="gallery-abstract-caption">{e(short)}<span class="arrow" aria-hidden="true">↗</span></span></a>""")
+                <span class="gallery-abstract-visual">{photo}{kind_label}</span><span class="gallery-abstract-caption">{e(short)}<span class="arrow" aria-hidden="true">{card_arrow}</span></span></a>""")
             slides.append(f"""<div class="gallery-slide" data-slide role="group" aria-label="{e(t('Research set','ชุดผลงาน') + f' {index+1} / {len(groups)}')}" {'hidden' if index else ''}>
             <div class="gallery-abstract-grid">{''.join(cards)}</div></div>""")
         return f"""<div class="gallery abstract-gallery" role="region" aria-label="{t('Graphical abstracts gallery','แกลเลอรีภาพสรุปงานวิจัย')}" data-gallery data-interval="3000">
@@ -140,7 +140,7 @@ class Page:
         for k,name in highlights:
             r=BY_ID[k]
             venue=r['venue'].split(' · ')[0]
-            features.append(f'''<a class="feature-row" href="{e(r['link'])}"><span class="feature-year">{r['year']}</span><div><span class="feature-venue" lang="en">{e(venue)}</span><h3>{e(name)}</h3></div>{arrow('out')}</a>''')
+            features.append(f'''<a class="feature-row" href="{e(r['link'] or self.url('contributions.html#'+r['id']))}"><span class="feature-year">{r['year']}</span><div><span class="feature-venue" lang="en">{e(venue)}</span><h3>{e(name)}</h3></div>{arrow('out')}</a>''')
         if self.i:
             hero_title='<span class="thai-hero-title">หุ่นยนต์</span><em class="thai-hero-title">หลากสเกล</em>'
         else:
@@ -161,6 +161,7 @@ class Page:
         metadata=' · '.join(e(v) for v in (tag,record['venue']) if v)
         authors=f'<p class="authors" lang="en">{e(record["authors"])}</p>' if record['authors'] else ''
         summary=f'<p class="authors">{e(record["summary"][self.i])}</p>' if record.get('summary') else ''
+        record_action=link(record['link'],label,'record-link','out') if record.get('link') else f'<span class="record-link">{e(label)}</span>'
         graphic=record.get('graphic')
         if graphic:
             graphic_path=self.asset(graphic['image'])
@@ -168,11 +169,11 @@ class Page:
             image=self.img(graphic['image'],caption,cls='graphical-abstract-image',dims='width="760" height="500"')
             return f'''<article class="record has-graphic" id="{e(record['id'])}" data-record data-type="{e(record['type'])}">
             <div class="record-body"><p class="record-meta"><span class="record-year">{e(year)}</span> · {metadata}</p><h2 lang="en">{e(title)}</h2>{authors}{summary}
-            {link(record['link'],label,'record-link','out')}</div>
+            {record_action}</div>
             <figure class="record-graphic"><a class="graphic-open" href="{e(graphic_path)}" target="_blank" rel="noopener noreferrer" aria-label="{e(t('View graphical abstract: ','ดูภาพสรุปงานวิจัย: ')+title)}">{image}<span class="graphic-enlarge" aria-hidden="true">↗</span></a><figcaption>{e(caption)}</figcaption></figure></article>'''
         return f'''<article class="record" id="{e(record['id'])}" data-record data-type="{e(record['type'])}">
         <span class="record-year">{e(year)}</span><div><p class="record-meta">{metadata}</p><h2 lang="en">{e(title)}</h2>{authors}{summary}</div>
-        {link(record['link'],label,'record-link','out')}</article>'''
+        {record_action}</article>'''
 
     def archive(self):
         t = self.t
@@ -200,10 +201,11 @@ class Page:
             if r["source"]=="proceedings":
                 venue+=" · "+t("IEEE proceedings","เอกสารรวมบทความ IEEE")
             summary=f'<p>{e(r["summary"][self.i])}</p>' if r.get("summary") else ""
-            more.append(f'<div class="related-row"><small>{r["year"]} · {venue}</small>{link(r["link"],r["title"],"related-title","out")}{summary}</div>')
+            more.append(f'<div class="related-row"><small>{r["year"]} · {venue}</small>{link(r["link"] or self.url("contributions.html#"+r["id"]),r["title"],"related-title","out" if r["link"] else "right")}{summary}</div>')
         if item.get('link'):
             en,th,url=item['link']
-            more.append(f'<div class="related-row">{link(url,t(en,th),"related-title","out")}</div>')
+            related_link = link(url if url.startswith('https://') else self.url(url),t(en,th),'related-title','out' if url.startswith('https://') else 'right') if url else f'<span class="related-title">{e(t(en,th))}</span>'
+            more.append(f'<div class="related-row">{related_link}</div>')
         if item.get('course_project'):
             reference=item['course_project']
             course=next(c for c in COURSES if c['id']==reference['course_id'])
@@ -244,12 +246,12 @@ class Page:
         <p>{t('Laliphat leads the Research Unit in Multiscale Robotics at Thammasat University. His work brings together electromagnetic actuation, robot control and applied AI. He earned his PhD in Robotics Engineering at the Shenzhen Institutes of Advanced Technology.','รศ. ดร. ลลิต์ภัทร เป็นหัวหน้าหน่วยวิจัยหุ่นยนต์หลากสเกล มหาวิทยาลัยธรรมศาสตร์ งานวิจัยเชื่อมโยงการขับเคลื่อนด้วยแม่เหล็กไฟฟ้า การควบคุมหุ่นยนต์ และ AI ประยุกต์ สำเร็จปริญญาเอกด้านวิศวกรรมหุ่นยนต์จาก Shenzhen Institutes of Advanced Technology')}</p>
         <div class="person-links">{link(SITE['faculty'],t('Faculty profile','ประวัติอาจารย์'),'text-link','out')}{link(MAIL,SITE['email'],'text-link','out')}</div></div></section>
         <div class="people-extra"><section><p class="eyebrow">{t('Research collaborator','นักวิจัยร่วม')}</p><h2 lang="en">Xiuzhen Tang</h2><p>{t('A physician and researcher working in ultrasound and magnetic micro/nanorobotics. Joint research with the lab includes soft magnetic swimmers and the use of magnetic fields to manipulate particle swarms.','แพทย์และนักวิจัยด้านอัลตราซาวนด์และหุ่นยนต์แม่เหล็กระดับไมโครและนาโน ผลงานร่วมกับแล็บครอบคลุมหุ่นยนต์ว่ายน้ำแบบอ่อนนุ่มและการควบคุมฝูงอนุภาคด้วยสนามแม่เหล็ก')}</p>
-        {link(SITE['peopleArchive'],t('Lab team directory','รายชื่อทีมในเว็บแล็บเดิม'),'text-link','out')}</section>
+        {link(self.url(SITE['peopleArchive']),t('Lab team directory','รายชื่อทีมวิจัย'),'text-link','right')}</section>
         <section id="join-the-lab"><p class="eyebrow">{t('Research opportunities','โอกาสร่วมวิจัย')}</p><h2>{t('Join the lab','ร่วมวิจัยกับเรา')}</h2><p>{t('We welcome inquiries from candidates interested in the following research roles:','เปิดรับการติดต่อจากผู้สนใจร่วมวิจัยในตำแหน่งต่อไปนี้:')}</p><ul><li>{t('Undergraduate Research Intern','นักศึกษาระดับปริญญาตรีฝึกงานวิจัย')}</li><li>{t('Master’s Student','นักศึกษาระดับปริญญาโท')}</li><li>{t('Doctoral Student (PhD)','นักศึกษาระดับปริญญาเอก (PhD)')}</li><li>{t('Postdoctoral Researcher','นักวิจัยหลังปริญญาเอก (Postdoc)')}</li></ul><p>{t('Email a short introduction, research interests and relevant project experience. Master’s and doctoral applicants can find application rounds and scholarship information on the graduate program website.','ส่งอีเมลแนะนำตัวโดยย่อ ระบุหัวข้อวิจัยที่สนใจ และประสบการณ์โครงการที่เกี่ยวข้อง สำหรับผู้สมัครระดับปริญญาโทและเอก สามารถตรวจสอบรอบรับสมัครและข้อมูลทุนได้ที่เว็บไซต์โครงการบัณฑิตศึกษาของคณะ')}</p>
         <div class="person-links">{link(MAIL,t('Contact the lab','ติดต่อแล็บ'),'text-link','out')}{link(SITE['graduate'],t('Graduate program','โครงการบัณฑิตศึกษา'),'text-link','out')}</div></section></div>
-        <section class="team-roster" aria-labelledby="team-roster-heading"><div class="team-roster-heading"><div><h2 id="team-roster-heading">{t('Lab team','สมาชิกทีมวิจัย')}</h2><p>{t('Members of our research team. Thank you for paddling our dream together for so long.','รายชื่อสมาชิกทีมวิจัยของแล็บ ขอบคุณที่ร่วมพายเรือไปสู่ความฝันของเราด้วยกันมาอย่างยาวนาน')}</p></div>{link(SITE['peopleArchive'],t('Original team roster','รายชื่อต้นฉบับ'),'text-link','out')}</div><ul class="team-roster-grid">{team_names}</ul></section>
+        <section class="team-roster" aria-labelledby="team-roster-heading"><div class="team-roster-heading"><div><h2 id="team-roster-heading">{t('Lab team','สมาชิกทีมวิจัย')}</h2><p>{t('Members of our research team. Thank you for paddling our dream together for so long.','รายชื่อสมาชิกทีมวิจัยของแล็บ ขอบคุณที่ร่วมพายเรือไปสู่ความฝันของเราด้วยกันมาอย่างยาวนาน')}</p></div></div><ul class="team-roster-grid">{team_names}</ul></section>
         <details class="credits" id="credits"><summary>{t('Image credits','ที่มาของภาพ')}</summary><ul>
-        <li>{t('HyBrid platform photograph and faculty portrait from the original lab website.','ภาพระบบ HyBrid และภาพหัวหน้าหน่วยวิจัยมาจากเว็บไซต์เดิมของแล็บ')} {link(LEGACY_RESEARCH,t('Research','งานวิจัย'))} · {link(SITE['peopleArchive'],t('People','ทีมวิจัย'))}</li>
+        <li>{t('HyBrid platform photograph and faculty portrait from the original lab website.','ภาพระบบ HyBrid และภาพหัวหน้าหน่วยวิจัยมาจากเว็บไซต์เดิมของแล็บ')} {t('Research · People','งานวิจัย · ทีมวิจัย')}</li>
         <li>{t('Humanoid photograph is a cropped still from the lab’s G1 video.','ภาพฮิวแมนนอยด์ครอบตัดจากวิดีโอ G1 ของแล็บ')} {link(SITE['gallery'][2]['link'],t('Original video','วิดีโอต้นฉบับ'))}</li>
         <li>{t('Helical swimmer inset cropped from Table 3, Energies (2020), L. Manamanchaiyaporn, T. Xu and X. Wu.','ภาพย่อยหุ่นยนต์ทรงเกลียวครอบตัดจากตารางที่ 3 วารสาร Energies (2020) โดย L. Manamanchaiyaporn, T. Xu และ X. Wu')} {link(SITE['gallery'][0]['link'],t('Article','บทความ'))} · {link(CC,'CC BY 4.0')}</li>
         <li>{t('Solenoid close-up cropped from Fig. 4, Energies (2024), L. Manamanchaiyaporn and X. Tang.','ภาพระยะใกล้ของโซลินอยด์ครอบตัดจากรูปที่ 4 วารสาร Energies (2024) โดย L. Manamanchaiyaporn และ X. Tang')} {link(SITE['gallery'][1]['link'],t('Article','บทความ'))} · {link(CC,'CC BY 4.0')}</li>
