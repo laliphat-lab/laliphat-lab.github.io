@@ -14,6 +14,11 @@ html[lang="th"] #lab-recruitment .recruit-title{letter-spacing:0;line-height:1.2
 #lab-recruitment .recruit-list li{display:list-item;margin:3px 0;padding:0;border:0;background:none;color:#fff;font-size:18px;font-weight:400;line-height:1.55;overflow-wrap:anywhere}#lab-recruitment .recruit-list li::marker{color:#c6dcff}
 #lab-recruitment .recruit-contact{margin:20px 0 0;font-size:15px;line-height:1.5;color:#dbe6fc;overflow-wrap:anywhere}
 #lab-recruitment .recruit-contact a{color:#fff;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#lab-recruitment .recruit-layout{display:grid;grid-template-columns:minmax(0,1fr) min(25%,126px);gap:clamp(12px,3vw,22px);align-items:start}
+#lab-recruitment .recruit-media{position:relative;min-width:0}
+#lab-recruitment .recruit-sound{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:36px;height:36px;border:1px solid #ffffff80;border-radius:50%;background:#07101de6;color:#fff;font-size:16px;line-height:1;cursor:pointer}
+#lab-recruitment .recruit-video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#07101c;border-radius:10px}
+@media(max-width:500px){#lab-recruitment .recruit-layout{grid-template-columns:minmax(0,1fr)}#lab-recruitment .recruit-media{width:min(100%,126px);justify-self:center}}
 #lab-recruitment :focus-visible{outline:3px solid #b8d9ff;outline-offset:3px}
 @media(max-width:470px){#lab-recruitment{width:calc(100% - 20px);max-height:calc(100% - 20px);max-height:calc(100dvh - 20px);border-radius:16px}#lab-recruitment .recruit-inner{padding:23px 17px}#lab-recruitment .recruit-list li{font-size:16px;line-height:1.5}#lab-recruitment .recruit-contact{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){#lab-recruitment::backdrop{backdrop-filter:none}}
@@ -87,11 +92,23 @@ html[lang="th"] #lab-recruitment .recruit-title{letter-spacing:0;line-height:1.2
         <div class="visit"><h3>เยี่ยมชมแล็บของเรา</h3><p>ห้องแล็บ 613 ชั้น 6<br>ภาควิชาวิศวกรรมเครื่องกล<br>มหาวิทยาลัยธรรมศาสตร์ ศูนย์รังสิต<br>จังหวัดปทุมธานี ประเทศไทย</p>
         <a href="https://maps.app.goo.gl/FVNMxugChLLVTq3D8" class="map-link" target="_blank" rel="noopener noreferrer" aria-label="เปิดที่ตั้งแล็บใน Google Maps"><span class="map-pin" aria-hidden="true"></span>Let me navigate<span aria-hidden="true" class="arrow">↗</span></a>
         <a class="light-link" href="https://graduate.engr.tu.ac.th/">การรับสมัครระดับบัณฑิตศึกษา <span aria-hidden="true" class="arrow">↗</span></a></div></div>
-        <div class="wrap footer-base"><span lang="en">Multiscale Robotics &amp; Applied Edge AI Lab</span><div><a class="" href="people.html#credits">ที่มาของภาพ</a><a class="" href="contributions.html">ผลงานวิจัย <span aria-hidden="true" class="arrow">→</span></a></div></div></footer><dialog id="lab-recruitment" aria-labelledby="lab-recruitment-title" aria-describedby="lab-recruitment-intro"><div class="recruit-inner"><button type="button" class="recruit-close" data-recruit-dismiss aria-label="ปิดประกาศรับสมัคร" autofocus>&times;</button><h2 class="recruit-title" id="lab-recruitment-title">เปิดรับสมัคร!</h2><p class="recruit-intro" id="lab-recruitment-intro">นักศึกษาฝึกงาน, ป.โท, ป.เอก, นักวิจัย Postdoc</p><h3 class="recruit-label">สาขาวิจัย</h3><ul class="recruit-list" lang="en"><li>Robotics</li><li>Human–Robot–AI Integration</li><li>Physical AI</li><li>AI-empowered Wearable Devices</li></ul><p class="recruit-contact"><strong>ติดต่อ:</strong> <a href="mailto:mlalipha@engr.tu.ac.th">mlalipha@engr.tu.ac.th</a></p></div></dialog>
+        <div class="wrap footer-base"><span lang="en">Multiscale Robotics &amp; Applied Edge AI Lab</span><div><a class="" href="people.html#credits">ที่มาของภาพ</a><a class="" href="contributions.html">ผลงานวิจัย <span aria-hidden="true" class="arrow">→</span></a></div></div></footer><dialog id="lab-recruitment" aria-labelledby="lab-recruitment-title" aria-describedby="lab-recruitment-intro"><div class="recruit-inner"><button type="button" class="recruit-close" data-recruit-dismiss aria-label="ปิดประกาศรับสมัคร" autofocus>&times;</button><h2 class="recruit-title" id="lab-recruitment-title">เปิดรับสมัคร!</h2><div class="recruit-layout"><div class="recruit-copy"><p class="recruit-intro" id="lab-recruitment-intro">นักศึกษาฝึกงาน, ป.โท, ป.เอก, นักวิจัย Postdoc</p><h3 class="recruit-label">สาขาวิจัย</h3><ul class="recruit-list" lang="en"><li>Robotics</li><li>Human–Robot–AI Integration</li><li>Physical AI</li><li>AI-empowered Wearable Devices</li></ul><p class="recruit-contact"><strong>ติดต่อ:</strong> <a href="mailto:mlalipha@engr.tu.ac.th">mlalipha@engr.tu.ac.th</a></p></div><div class="recruit-media"><video class="recruit-video" width="288" height="512" controls muted playsinline preload="none" poster="../assets/recruitment-robot-2027.webp" aria-label="วิดีโอหุ่นยนต์แล็บ: สวัสดีปีใหม่ 2570"><source src="../assets/recruitment-robot-2027.mp4" type="video/mp4"></video><button class="recruit-sound" type="button" aria-label="เปิดเสียง" title="เปิดเสียง" data-sound-on="เปิดเสียง" data-sound-off="ปิดเสียง"><span aria-hidden="true">🔇</span></button></div></div></div></dialog>
 <script id="lab-recruitment-script">
 (() => {
   const dialog = document.getElementById('lab-recruitment');
   if (!dialog || typeof dialog.showModal !== 'function') return;
+  const video = dialog.querySelector('.recruit-video');
+  const sound = dialog.querySelector('.recruit-sound');
+  if (video && sound) {
+    const syncSound = () => {
+      const label = video.muted ? sound.dataset.soundOn : sound.dataset.soundOff;
+      sound.setAttribute('aria-label', label);
+      sound.title = label;
+      sound.firstElementChild.textContent = video.muted ? '🔇' : '🔊';
+    };
+    sound.addEventListener('click', () => { video.muted = !video.muted; syncSound(); });
+    video.addEventListener('volumechange', syncSound);
+  }
   const key = 'mrlRecruitmentSeen-v4';
   const stores = ['sessionStorage'];
   const forcePreview = new URLSearchParams(window.location.search).get('recruit') === '1';
@@ -104,9 +121,12 @@ html[lang="th"] #lab-recruitment .recruit-title{letter-spacing:0;line-height:1.2
   dialog.querySelectorAll('[data-recruit-dismiss]').forEach(control => control.addEventListener('click', () => dialog.close()));
   dialog.addEventListener('click', event => { if(event.target === dialog){ const r = dialog.getBoundingClientRect(); if(event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); }});
   const previousOverflow = document.body.style.overflow;
-  dialog.addEventListener('close', () => { document.body.style.overflow = previousOverflow; });
+  dialog.addEventListener('close', () => { video?.pause(); document.body.style.overflow = previousOverflow; });
   if (forcePreview || !seen()) {
     dialog.showModal();
+    if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.play().catch(() => {});
+    }
     document.body.style.overflow = 'hidden';
     remember();
   }
